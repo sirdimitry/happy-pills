@@ -2416,7 +2416,26 @@ static final String STOCK="local.doseclock.STOCK";
   touchMotion(v);return v;
  }
  class DayScroll extends ScrollView {
-  float startX,startY;boolean canSwipe,horizontal;int touch;
+  float startX,startY;boolean canSwipe,horizontal,tabGesture;int touch;
+  View tabStrip;
+  final int[] tabLocation=new int[2],viewportLocation=new int[2];
+  boolean insideSwipeArea(float x){
+   int left=dp(28),right=dp(28);
+   WindowInsets window=getRootWindowInsets();
+   if(window!=null&&Build.VERSION.SDK_INT>=29){
+    android.graphics.Insets system=Build.VERSION.SDK_INT>=30?window.getInsets(WindowInsets.Type.systemGestures()):window.getSystemGestureInsets();
+    left=Math.max(left,system.left);right=Math.max(right,system.right);
+   }
+   return x>left&&x<getWidth()-right;
+  }
+  float longSwipeDistance(){return Math.max(dp(112),getWidth()*.48f);}
+  boolean startsOnTabs(MotionEvent e){
+   if(tabStrip==null||!tabStrip.isShown())return false;
+   tabStrip.getLocationOnScreen(tabLocation);
+   return e.getRawX()>=tabLocation[0]&&e.getRawX()<tabLocation[0]+tabStrip.getWidth()
+      &&e.getRawY()>=Math.max(tabLocation[1],getTopOnScreen())&&e.getRawY()<tabLocation[1]+tabStrip.getHeight();
+  }
+  int getTopOnScreen(){getLocationOnScreen(viewportLocation);return viewportLocation[1]+getPaddingTop();}
    DayScroll(){super(Main.this);touch=ViewConfiguration.get(Main.this).getScaledTouchSlop();
     setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY);setScrollbarFadingEnabled(true);
     if(Build.VERSION.SDK_INT>=29)setVerticalScrollbarThumbDrawable(box(EDGE,4));
@@ -2424,9 +2443,10 @@ static final String STOCK="local.doseclock.STOCK";
   @Override public boolean dispatchTouchEvent(MotionEvent e){
    int a=e.getActionMasked();if(sliding)return true;
    if(a==MotionEvent.ACTION_DOWN){
-    startX=e.getX();startY=e.getY();horizontal=false;canSwipe=!all&&!stockTab&&startX>dp(28)&&startX<getWidth()-dp(28);
+    startX=e.getX();startY=e.getY();horizontal=false;tabGesture=startsOnTabs(e);
+    canSwipe=(tabGesture||!all&&!stockTab)&&insideSwipeArea(startX);
    }
-   if(e.getPointerCount()>1||a==MotionEvent.ACTION_CANCEL){canSwipe=false;if(horizontal){horizontal=false;finishTurn(0,true);return true;}}
+   if(e.getPointerCount()>1||a==MotionEvent.ACTION_CANCEL){canSwipe=false;if(horizontal){horizontal=false;if(!tabGesture)finishTurn(0,true);return true;}}
    float dx=e.getX()-startX,dy=e.getY()-startY;
    if(canSwipe&&!horizontal&&a==MotionEvent.ACTION_MOVE){
     if(Math.abs(dy)>touch&&Math.abs(dy)>Math.abs(dx))canSwipe=false;
@@ -2435,8 +2455,20 @@ static final String STOCK="local.doseclock.STOCK";
     }
    }
    if(horizontal){
-    if(a==MotionEvent.ACTION_MOVE)moveCards(dx);
-    if(a==MotionEvent.ACTION_UP){horizontal=false;canSwipe=false;int step=Math.abs(dx)>=dp(60)&&Math.abs(dx)>1.35f*Math.abs(dy)?(dx<0?1:-1):0;post(()->finishTurn(step,true));}
+    if(a==MotionEvent.ACTION_MOVE&&!tabGesture){
+     float limit=longSwipeDistance()*.70f;
+     moveCards(Math.max(-limit,Math.min(limit,dx)));
+    }
+    if(a==MotionEvent.ACTION_UP){
+     horizontal=false;canSwipe=false;int step=Math.abs(dx)>=dp(60)&&Math.abs(dx)>1.35f*Math.abs(dy)?(dx<0?1:-1):0;
+     if(tabGesture||Math.abs(dx)>=longSwipeDistance()){
+      int next=(stockTab?2:all?1:0)+(getLayoutDirection()==View.LAYOUT_DIRECTION_RTL?-step:step);
+      if(step!=0&&next>=0&&next<=2)post(()->{
+       if(isAttachedToWindow()){performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);openMainTab(next,true);}
+      });
+      else if(!tabGesture)post(()->finishTurn(0,true));
+     }else post(()->finishTurn(step,true));
+    }
     return true;
    }
    return super.dispatchTouchEvent(e);
@@ -2516,11 +2548,20 @@ static final String STOCK="local.doseclock.STOCK";
    }
   });return eye;
  }
+ void openMainTab(int tab,boolean swipe){
+  stockTab=tab==2;all=tab==1;
+  if(stockTab)detailStock=-1;
+  draw();
+  if(swipe&&android.animation.ValueAnimator.areAnimatorsEnabled()&&page.getParent() instanceof DayScroll){
+   View strip=((DayScroll)page.getParent()).tabStrip;
+   if(strip!=null){strip.setAlpha(.72f);strip.animate().alpha(1f).setDuration(150).start();}
+  }
+ }
  void draw(){
   syncSystemBack();
   moveToken++;sliding=false;dayStage=null;dayPanel=null;previewPanel=null;previewStep=0;
   int inset=getResources().getIdentifier("status_bar_height","dimen","android");int top=inset>0?getResources().getDimensionPixelSize(inset):dp(24);
-  ScrollView s=new DayScroll();s.setBackgroundColor(BG);s.setFillViewport(true);
+  DayScroll s=new DayScroll();s.setBackgroundColor(BG);s.setFillViewport(true);
   if(all&&!stockTab){
    s.setClipToPadding(true);
    s.setPadding(0,top,0,dp(22));
@@ -2540,7 +2581,7 @@ static final String STOCK="local.doseclock.STOCK";
    LinearLayout.LayoutParams settingsParams=new LinearLayout.LayoutParams(dp(48),dp(48));settingsParams.setMarginStart(dp(6));
    mast.addView(settingsIcon(),settingsParams);add(page,mast,2);
   add(page,t(label(R.string.hp_medication_schedule_193),15,SUB,false),15);
-  LinearLayout nav=row();nav.setPadding(dp(4),dp(3),dp(4),dp(3));nav.setBackground(framed(NAV,EDGE,14));share(nav,tab(label(R.string.hp_schedule_194),!all&&!stockTab,()->{stockTab=false;all=false;draw();}),0);share(nav,tab(label(R.string.hp_all_entries_195),all&&!stockTab,()->{stockTab=false;all=true;draw();}),2);share(nav,tab(label(R.string.hp_cabinet_196),stockTab,()->{stockTab=true;detailStock=-1;draw();}),2);add(page,nav,16);
+  LinearLayout nav=row();s.tabStrip=nav;nav.setPadding(dp(4),dp(3),dp(4),dp(3));nav.setBackground(framed(NAV,EDGE,14));share(nav,tab(label(R.string.hp_schedule_194),!all&&!stockTab,()->openMainTab(0,false)),0);share(nav,tab(label(R.string.hp_all_entries_195),all&&!stockTab,()->openMainTab(1,false)),2);share(nav,tab(label(R.string.hp_cabinet_196),stockTab,()->openMainTab(2,false)),2);add(page,nav,16);
   if(!notifyAllowed(this)||!allowed(this)){LinearLayout p=col();p.setPadding(dp(14),dp(14),dp(14),dp(14));p.setBackground(box(SUR,20));add(p,t(label(R.string.hp_reminders_aren_t_ready_197),17,WARN,true),4);add(p,t(label(R.string.hp_allow_notifications_and_exact_alarms_to_receive_on_198),14,SUB,false),8);
    if(!notifyAllowed(this))add(p,btn(label(R.string.hp_allow_notifications_199),true,()->{if(Build.VERSION.SDK_INT>=33&&!prefs(this).getBoolean("asked",false)){prefs(this).edit().putBoolean("asked",true).apply();requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},7);}else startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName()));}),8);
    if(!allowed(this))add(p,btn(label(R.string.hp_allow_exact_alarms_200),true,()->startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,Uri.parse("package:"+getPackageName())))),0);add(page,p,16);}
