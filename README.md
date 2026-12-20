@@ -18,7 +18,7 @@ Then I decided to sort out my medicine cabinet. Why keep a list of medicines in 
 - Tracks stock and expiry for each pack, works out whether there is enough for the course, and reminds you to restock. For liquids, enter the total already used in mL or calibrated spoon measures.
 - Adds packs by barcode, package photo or manual entry. Check suggested details before saving.
 
-Happy Pills tracks the instructions you enter. It doesn't check drug interactions, recommend doses, or decide which medicines can be taken together.
+Happy Pills tracks the instructions you enter. It doesn't check drug interactions, recommend doses, or decide which medicines can be taken together. For questions about treatment, talk to your doctor. Neither AI advice nor Happy Pills is a substitute for medical care.
 
 ### From prescription to shopping list
 
