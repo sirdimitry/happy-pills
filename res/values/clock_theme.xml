@@ -1,0 +1,1 @@
+<resources><style name="ClockTheme" parent="android:style/Theme.Material.Light.NoActionBar"><item name="android:colorAccent">#544D87</item><item name="android:windowBackground">#F7F6FA</item><item name="android:windowLightStatusBar">true</item></style></resources>

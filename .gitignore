@@ -1,0 +1,11 @@
+/build/
+/.deps/
+/local.properties
+*.apk
+*.aab
+*.p12
+*.jks
+*.keystore
+*.idsig
+.env*
+migration-screen-*
