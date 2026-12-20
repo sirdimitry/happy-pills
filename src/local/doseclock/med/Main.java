@@ -2441,7 +2441,7 @@ static final String STOCK="local.doseclock.STOCK";
     if(Build.VERSION.SDK_INT>=29)setVerticalScrollbarThumbDrawable(box(EDGE,4));
    }
   @Override public boolean dispatchTouchEvent(MotionEvent e){
-   int a=e.getActionMasked();if(sliding)return true;
+   int a=e.getActionMasked();if(sliding||tabSlide!=null)return true;
    if(a==MotionEvent.ACTION_DOWN){
     startX=e.getX();startY=e.getY();horizontal=false;tabGesture=startsOnTabs(e);
     dayGesture=!tabGesture&&!all&&!stockTab; canSwipe=(tabGesture||!hasNestedScreen())&&insideSwipeArea(startX);
@@ -2548,16 +2548,47 @@ static final String STOCK="local.doseclock.STOCK";
    }
   });return eye;
  }
+ android.animation.ValueAnimator tabSlide;
  void openMainTab(int tab,boolean swipe){
+  int from=stockTab?2:all?1:0;
+  View old=page==null?null:(View)page.getParent();
+  boolean animate=from!=tab&&old!=null&&old.getWidth()>0&&android.animation.ValueAnimator.areAnimatorsEnabled();
+  int direction=Integer.signum(tab-from)*(old!=null&&old.getLayoutDirection()==View.LAYOUT_DIRECTION_RTL?-1:1);
+  int width=animate?old.getWidth():0;
+  if(animate&&dayPanel!=null){
+   dayPanel.setTranslationX(0f);removePreview();
+  }
   stockTab=tab==2;all=tab==1;
   if(stockTab)detailStock=-1;
   draw();
-  if(swipe&&android.animation.ValueAnimator.areAnimatorsEnabled()&&page.getParent() instanceof DayScroll){
-   View strip=((DayScroll)page.getParent()).tabStrip;
-   if(strip!=null){strip.setAlpha(.72f);strip.animate().alpha(1f).setDuration(150).start();}
-  }
+  if(!animate||!(page.getParent() instanceof DayScroll))return;
+  View incoming=(View)page.getParent();
+  if(!(incoming.getParent() instanceof FrameLayout)||old.getParent()!=null)return;
+  FrameLayout container=(FrameLayout)incoming.getParent();
+  old.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+  old.setFocusable(false);
+  container.addView(old,0,new FrameLayout.LayoutParams(-1,-1));
+  float offset=direction*width;
+  incoming.setTranslationX(offset);
+  android.animation.ValueAnimator motion=android.animation.ValueAnimator.ofFloat(0f,1f);
+  tabSlide=motion;
+  motion.setDuration(swipe?245:220);
+  motion.setInterpolator(new android.view.animation.PathInterpolator(.25f,.76f,.24f,1f));
+  motion.addUpdateListener(a->{
+   float progress=(Float)a.getAnimatedValue();
+   old.setTranslationX(-offset*progress);
+   incoming.setTranslationX(offset*(1f-progress));
+  });
+  motion.addListener(new android.animation.AnimatorListenerAdapter(){
+   @Override public void onAnimationEnd(android.animation.Animator a){
+    container.removeView(old);incoming.setTranslationX(0f);
+    if(tabSlide==motion)tabSlide=null;
+   }
+  });
+  motion.start();
  }
  void draw(){
+  if(tabSlide!=null)tabSlide.cancel();
   syncSystemBack();
   moveToken++;sliding=false;dayStage=null;dayPanel=null;previewPanel=null;previewStep=0;
   int inset=getResources().getIdentifier("status_bar_height","dimen","android");int top=inset>0?getResources().getDimensionPixelSize(inset):dp(24);
