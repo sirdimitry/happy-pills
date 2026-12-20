@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="entries_drafts">Черновики</string>
+    <string name="entries_draft_hint">Для черновиков напоминания не приходят.</string>
+    <string name="entries_empty">Пока нет записей</string>
+    <string name="entries_reminders">Напоминания</string>
+    <string name="entries_backups">Резервные копии</string>
+</resources>

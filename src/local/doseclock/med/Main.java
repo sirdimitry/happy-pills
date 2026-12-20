@@ -87,17 +87,15 @@ public class Main extends Activity {
  static String mark(int id,LocalDate d){return "taken_"+id+"_"+d;}
  static boolean allowed(Context c){return ((AlarmManager)c.getSystemService(ALARM_SERVICE)).canScheduleExactAlarms();}
  static boolean delivery(Context c){return prefs(c).getBoolean("delivery_enabled",false);}
- void deliveryControls(){
-  add(page,btn(delivery(this)?label(R.string.hp_pause_reminders_9):label(R.string.hp_enable_reminders_10),false,()->{
+ void deliveryControls(LinearLayout panel){
+  add(panel,entryAction(label(delivery(this)?R.string.hp_pause_reminders_9:R.string.hp_enable_reminders_10),15,()->{
    if(delivery(this)){prefs(this).edit().putBoolean("delivery_enabled",false).commit();sync(this);syncLive(this);draw();return;}
    pillDialog().setTitle(label(R.string.hp_enable_reminders_11))
     .setMessage(label(R.string.hp_you_ll_get_notifications_for_the_confirmed_schedule_12))
     .setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(label(R.string.hp_enable_14),(d,w)->{
      prefs(this).edit().putBoolean("delivery_enabled",true).commit();sync(this);syncLive(this);draw();
     }).show();
-  }),6);
-  add(page,btn(label(R.string.hp_save_a_backup_15),false,()->backupPicker(true)),6);
-  add(page,btn(label(R.string.hp_open_a_backup_16),false,()->backupPicker(false)),8);
+  }),0);
  }
  static final int EXPORT_BACKUP=5191, IMPORT_BACKUP=5192, COURSE_PHOTO=5193, STOCK_DOC=5194, CABINET_JSON=5195, CABINET_ZIP=5196, CABINET_IMPORT=5197;
  void pickCabinetImport(){
@@ -2171,13 +2169,14 @@ static final String STOCK="local.doseclock.STOCK";
    alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,at+LIVE_WINDOW,refresh);
   }catch(SecurityException ignored){}
  }
- void liveControls(){
+ void liveControls(LinearLayout panel){
   if(Build.VERSION.SDK_INT<36)return;
-  Switch toggle=new Switch(this);toggle.setText(label(R.string.hp_dose_time_in_now_bar_177));toggle.setTextColor(FG);toggle.setChecked(prefs(this).getBoolean("live_dose",true));
-  toggle.setOnCheckedChangeListener((w,on)->{prefs(this).edit().putBoolean("live_dose",on).apply();syncLive(this);draw();});add(page,toggle,5);
-  add(page,t(label(R.string.hp_from_20_minutes_before_to_20_minutes_after_a_dose_n_178),13,SUB,false),7);
+  entryRule(panel);
+  Switch toggle=new Switch(this);toggle.setMinHeight(dp(48));toggle.setTextSize(15);toggle.setPaddingRelative(dp(9),0,dp(9),0);toggle.setSwitchPadding(dp(10));toggle.setText(label(R.string.hp_dose_time_in_now_bar_177));toggle.setTextColor(FG);toggle.setChecked(prefs(this).getBoolean("live_dose",true));
+  toggle.setOnCheckedChangeListener((w,on)->{prefs(this).edit().putBoolean("live_dose",on).apply();syncLive(this);draw();});add(panel,toggle,0);
+  TextView info=t(label(R.string.hp_from_20_minutes_before_to_20_minutes_after_a_dose_n_178),13,SUB,false);info.setPaddingRelative(dp(9),0,dp(9),dp(6));add(panel,info,0);
   NotificationManager n=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
-  if(toggle.isChecked()&&!n.canPostPromotedNotifications())add(page,btn(label(R.string.hp_allow_live_notifications_179),false,()->{
+  if(toggle.isChecked()&&!n.canPostPromotedNotifications())add(panel,entryAction(label(R.string.hp_allow_live_notifications_179),15,()->{
    try{startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName()));}
    catch(ActivityNotFoundException missing){startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName()));}
   }),10);
@@ -2537,22 +2536,115 @@ static final String STOCK="local.doseclock.STOCK";
   }
   if(stockTab){drawStock();return;}
   if(!all){LinearLayout date=row();date.addView(dayArrow(false));TextView dd=t((selected.equals(LocalDate.now())?label(R.string.hp_today_202):selected.equals(LocalDate.now().plusDays(1))?label(R.string.hp_tomorrow_203):selected.equals(LocalDate.now().minusDays(1))?label(R.string.hp_yesterday_204):selected.format(DateTimeFormatter.ofPattern("d MMM",Copy.language(this)))),20,FG,true);dd.setGravity(Gravity.CENTER);share(date,dd,0);date.addView(dayArrow(true));add(page,date,14);}
-  if(all)add(page,t(label(R.string.hp_entries_and_drafts_205),21,FG,true),10);
+  if(all){drawEntries();return;}
   JSONArray a=rows(this);ArrayList<JSONObject> view=new ArrayList<>();int drafts=0;
-  for(int j=0;j<a.length();j++){JSONObject o=a.optJSONObject(j);if(o==null)continue;if(!o.optBoolean("on"))drafts++;if(all||o.optBoolean("on")&&applies(o,selected))view.add(o);}
+  for(int j=0;j<a.length();j++){JSONObject o=a.optJSONObject(j);if(o==null)continue;if(!o.optBoolean("on"))drafts++;if(o.optBoolean("on")&&applies(o,selected))view.add(o);}
   if(!all)view.sort(Comparator.comparing(o->o.optString("time")));
-  if(all){for(JSONObject o:view)card(o,page,false,selected);}else{dayStage=new FrameLayout(this);dayStage.setClipChildren(true);dayPanel=col();dayPanel.setBackgroundColor(BG);dayStage.addView(dayPanel,new FrameLayout.LayoutParams(-1,-2));add(page,dayStage,0);renderDay(view,s,dayPanel,selected);}
+  {dayStage=new FrameLayout(this);dayStage.setClipChildren(true);dayPanel=col();dayPanel.setBackgroundColor(BG);dayStage.addView(dayPanel,new FrameLayout.LayoutParams(-1,-2));add(page,dayStage,0);renderDay(view,s,dayPanel,selected);}
   if(view.isEmpty())add(page,t(label(R.string.hp_nothing_scheduled_for_this_day_185),17,SUB,false),16);
   if(!all&&drafts>0)add(page,btn(label(R.string.hp_review_drafts_206)+drafts,false,()->{all=true;draw();}),12);
   add(page,btn(label(R.string.hp_add_dose_207),true,()->edit(null)),12);
-  if(all){deliveryControls();liveControls();
-   add(page,tab(label(R.string.hp_happy_pills_on_github_208),false,()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/sirdimitry/happy-pills")));}catch(ActivityNotFoundException e){Toast.makeText(this,label(R.string.hp_no_browser_available_209),Toast.LENGTH_SHORT).show();}}),8);add(page,btn(label(R.string.hp_test_notification_210),false,()->{
+  add(page,t(label(R.string.hp_illustrations_are_for_reference_only_check_the_medi_214),13,SUB,false),0);
+ }
+
+ void drawEntries(){
+  LinearLayout header=row();
+  TextView title=t(label(R.string.hp_all_entries_195),22,FG,true);title.setAccessibilityHeading(true);share(header,title,0);
+  TextView create=btn(label(R.string.hp_add_dose_207),true,()->edit(null));
+  create.setMaxWidth(dp(160));
+  LinearLayout.LayoutParams action=new LinearLayout.LayoutParams(-2,-2);action.setMarginStart(dp(8));header.addView(create,action);add(page,header,12);
+
+  ArrayList<JSONObject> scheduled=new ArrayList<>(),drafts=new ArrayList<>();
+  JSONArray data=rows(this);
+  for(int i=0;i<data.length();i++){JSONObject item=data.optJSONObject(i);if(item!=null)(item.optBoolean("on")?scheduled:drafts).add(item);}
+  scheduled.sort(Comparator.comparing(o->o.optString("time")));
+  LinearLayout group=null;int lastPeriod=-1;String lastTime=null;
+  for(JSONObject item:scheduled){
+   String time=item.optString("time");int section=periodOf(time);
+   if(lastPeriod!=section){group=entrySection(label(PERIOD_LABELS[section]),periodFills[section]);lastPeriod=section;lastTime=null;}
+   if(lastTime!=null)entryRule(group);
+   if(!time.equals(lastTime)){
+    TextView stamp=t(time,13,MINT,true);stamp.setPadding(dp(9),dp(5),dp(9),0);stamp.setAccessibilityHeading(true);
+    add(group,stamp,0);lastTime=time;
+   }
+   entryItem(group,item);
+  }
+  if(!drafts.isEmpty()){
+   LinearLayout panel=entrySection(label(R.string.entries_drafts),SUR);
+   TextView help=t(label(R.string.entries_draft_hint),13,SUB,false);help.setPadding(dp(9),0,dp(9),dp(6));add(panel,help,0);
+   for(int i=0;i<drafts.size();i++){if(i>0)entryRule(panel);entryItem(panel,drafts.get(i));}
+  }
+  if(scheduled.isEmpty()&&drafts.isEmpty()){
+   LinearLayout empty=cabinetCard();add(empty,t(label(R.string.entries_empty),16,FG,true),0);add(page,empty,14);
+  }
+  LinearLayout reminders=entrySection(label(R.string.entries_reminders),SUR);
+  deliveryControls(reminders);liveControls(reminders);entryRule(reminders);
+  add(reminders,entryAction(label(R.string.hp_test_notification_210),15,this::testEntryNotification),0);
+  LinearLayout backups=entrySection(label(R.string.entries_backups),SUR);
+  add(backups,entryAction(label(R.string.hp_save_a_backup_15),15,()->backupPicker(true)),0);
+  entryRule(backups);add(backups,entryAction(label(R.string.hp_open_a_backup_16),15,()->backupPicker(false)),0);
+  add(page,entryAction(label(R.string.hp_happy_pills_on_github_208),14,()->{try{
+   startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/sirdimitry/happy-pills")));
+  }catch(ActivityNotFoundException e){Toast.makeText(this,label(R.string.hp_no_browser_available_209),Toast.LENGTH_SHORT).show();}}),8);
+  add(page,t(label(R.string.hp_illustrations_are_for_reference_only_check_the_medi_214),13,SUB,false),0);
+ }
+
+ LinearLayout entrySection(String name,int color){
+  LinearLayout panel=col();panel.setPadding(dp(7),dp(10),dp(7),dp(5));panel.setBackground(framed(color,EDGE,20));
+  TextView title=t(name,17,FG,true);title.setAccessibilityHeading(true);title.setPadding(dp(9),0,dp(9),0);add(panel,title,4);
+  add(page,panel,12);return panel;
+ }
+ void entryRule(LinearLayout panel){
+  View rule=new View(this);rule.setBackgroundColor(EDGE);
+  LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(1));lp.setMargins(dp(9),dp(2),dp(9),dp(2));panel.addView(rule,lp);
+ }
+ void entryFeedback(View v,Runnable action){
+  v.setBackground(new RippleDrawable(ColorStateList.valueOf(RIPPLE),null,box(Color.WHITE,12)));v.setFocusable(true);
+  v.setOnClickListener(tap->{tap.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);action.run();});
+ }
+ TextView entryAction(String text,int size,Runnable action){
+  TextView v=t(text,size,MINT,true);v.setMinHeight(dp(48));v.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);
+  v.setPaddingRelative(dp(9),dp(3),dp(9),dp(3));entryFeedback(v,action);return v;
+ }
+ View entryChevron(){
+  View arrow=new View(this){
+   final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
+   @Override protected void onDraw(Canvas c){
+    p.setColor(MINT);p.setStrokeWidth(dp(1.6f));p.setStrokeCap(Paint.Cap.ROUND);
+    float x=getWidth()/2f,y=getHeight()/2f,k=getLayoutDirection()==View.LAYOUT_DIRECTION_RTL?-1:1;
+    c.drawLine(x-k*dp(2),y-dp(5),x+k*dp(3),y,p);c.drawLine(x+k*dp(3),y,x-k*dp(2),y+dp(5),p);
+   }
+  };
+  arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);return arrow;
+ }
+ void entryItem(LinearLayout group,JSONObject item){
+  LinearLayout button=row();button.setGravity(Gravity.TOP);button.setPaddingRelative(dp(9),dp(6),dp(3),dp(6));button.setMinimumHeight(dp(48));
+  button.addView(new Pill(item.optInt("shape")),new LinearLayout.LayoutParams(dp(36),dp(36)));
+  LinearLayout details=col();share(button,details,10);
+  String name=item.optString("name"),dose=item.optString("dose"),note=item.optString("note");
+  add(details,privateText(name,17,FG,true),1);
+  if(!dose.isEmpty())add(details,t(dose,14,SUB,false),0);
+  if(!note.isEmpty())add(details,t(note,13,SUB,false),0);
+  button.addView(entryChevron(),new LinearLayout.LayoutParams(dp(26),dp(36)));
+  String spoken=hideNames()?label(R.string.hp_hidden_188):name;
+  if(!dose.isEmpty())spoken+=", "+dose;if(!note.isEmpty())spoken+=", "+note;
+  button.setContentDescription(spoken+", "+label(R.string.hp_edit_67));
+  details.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+  entryFeedback(button,()->edit(item));add(group,button,0);
+  String end=item.optString("end");
+  if(courseSlot(item)&&!end.isEmpty()){
+   String caption=label(R.string.hp_course_end_233);
+   try{caption+=" · "+LocalDate.parse(end).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));}catch(RuntimeException ignored){}
+   TextView course=entryAction(caption,13,()->courseOptions(item));course.setPaddingRelative(dp(55),0,dp(9),0);
+   course.setContentDescription(caption+label(R.string.hp_edit_the_date_manually_234));add(group,course,0);
+  }
+ }
+
+ void testEntryNotification(){
    if(!notifyAllowed(this)){Toast.makeText(this,label(R.string.hp_allow_notifications_first_211),Toast.LENGTH_LONG).show();return;}
    if(!allowed(this)){post(this,99999,label(R.string.hp_notification_test_183),label(R.string.hp_this_isn_t_a_dose_reminder_exact_alarms_aren_t_enab_212));return;}
    long stamp=System.currentTimeMillis()+8000;
    ((AlarmManager)getSystemService(ALARM_SERVICE)).setAlarmClock(new AlarmManager.AlarmClockInfo(stamp,opening(this)),alarm(this,99999,TEST,stamp));Toast.makeText(this,label(R.string.hp_test_notification_in_8_seconds_213),Toast.LENGTH_SHORT).show();
-  }),10);}
-  add(page,t(label(R.string.hp_illustrations_are_for_reference_only_check_the_medi_214),13,SUB,false),0);
  }
 
  static final int[] PERIOD_LABELS={R.string.hp_morning_215,R.string.hp_lunch_216,R.string.hp_dinner_217,R.string.hp_bedtime_218};
