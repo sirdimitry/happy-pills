@@ -32,6 +32,8 @@ Scroll to the bottom of **Cabinet** and choose **Export** or **Import**. Choose 
 
 The JSON format is `happy-pills-cabinet`, version `1`. Its `medicines` list contains each medicine's name and separate `packages` entries. Each entry can hold the unit (`pcs`, `ml`, `g`, `doses`, or `drops`), full pack size, remaining amount and expiry (`YYYY-MM` or `YYYY-MM-DD`), plus optional label details and barcode. Unknown quantities or dates can be `null`. In a ZIP, each optional `photo` field points to an image in `photos/`.
 
+In the Russian interface, enter an expiry as `MM.YYYY` or `DD.MM.YYYY`; the exported file uses ISO order. For example, `05.2028` becomes `2028-05`.
+
 You can use an export as a template for an AI chat to turn photos into a draft. Review the labels, quantities, and dates before importing. Happy Pills leaves possible duplicates unchecked and adds only the packs you select. It doesn't overwrite existing records. Treat these files as private and share them only if you choose.
 
 ## Reference data, OCR and privacy
