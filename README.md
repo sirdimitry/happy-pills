@@ -4,6 +4,14 @@
 
 **An Android app for keeping a complicated medication schedule straight.**
 
+## Screenshots
+
+| Schedule | All entries | Medicine cabinet |
+| :---: | :---: | :---: |
+| <a href="docs/screenshots/schedule.png"><img src="docs/screenshots/schedule.png" width="205" alt="Schedule"></a> | <a href="docs/screenshots/all-entries.png"><img src="docs/screenshots/all-entries.png" width="205" alt="All entries"></a> | <a href="docs/screenshots/cabinet.png"><img src="docs/screenshots/cabinet.png" width="205" alt="Medicine cabinet"></a> |
+
+*Demo data. Select an image to enlarge it.*
+
 ## Why I made it
 
 I got sick and came home with prescriptions for seven boxes of different pills. I couldn't take them all together. Some were due an hour or thirty minutes before a meal, some just before eating, some afterwards, and for others I had to wait two hours after taking the rest. Keeping track was getting out of hand.
