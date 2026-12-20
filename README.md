@@ -28,7 +28,7 @@ Happy Pills tracks the instructions you enter. It doesn't check drug interaction
 
 The reference catalog is for medicines. I don't have access to a supplement database I can integrate, so for now you'll need to enter supplements manually. Know of a public source with barcode data I can use? [Drop me a link in Issues](https://github.com/sirdimitry/happy-pills/issues).
 
-Happy Pills is free. If it saves you rummaging through the medicine cabinet, a GitHub star would make my day. Not on the prescription, of course.
+Happy Pills is free. If it helps you check your medicine cabinet, spot expired pills and clear them out, a GitHub star would make my day. Not on the prescription, of course.
 
 **[Download the Android APK](https://github.com/sirdimitry/happy-pills/releases/latest)**
 
