@@ -2416,9 +2416,7 @@ static final String STOCK="local.doseclock.STOCK";
   touchMotion(v);return v;
  }
  class DayScroll extends ScrollView {
-  float startX,startY;boolean canSwipe,horizontal,tabGesture,dayGesture;int touch;
-  View tabStrip;
-  final int[] tabLocation=new int[2],viewportLocation=new int[2];
+  float startX,startY;boolean canSwipe,horizontal,dayGesture;int touch;
   boolean insideSwipeArea(float x){
    int left=dp(28),right=dp(28);
    WindowInsets window=getRootWindowInsets();
@@ -2429,13 +2427,6 @@ static final String STOCK="local.doseclock.STOCK";
    return x>left&&x<getWidth()-right;
   }
   float longSwipeDistance(){return Math.max(dp(112),getWidth()*.48f);}
-  boolean startsOnTabs(MotionEvent e){
-   if(tabStrip==null||!tabStrip.isShown())return false;
-   tabStrip.getLocationOnScreen(tabLocation);
-   return e.getRawX()>=tabLocation[0]&&e.getRawX()<tabLocation[0]+tabStrip.getWidth()
-      &&e.getRawY()>=Math.max(tabLocation[1],getTopOnScreen())&&e.getRawY()<tabLocation[1]+tabStrip.getHeight();
-  }
-  int getTopOnScreen(){getLocationOnScreen(viewportLocation);return viewportLocation[1]+getPaddingTop();}
    DayScroll(){super(Main.this);touch=ViewConfiguration.get(Main.this).getScaledTouchSlop();
     setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY);setScrollbarFadingEnabled(true);
     if(Build.VERSION.SDK_INT>=29)setVerticalScrollbarThumbDrawable(box(EDGE,4));
@@ -2443,8 +2434,8 @@ static final String STOCK="local.doseclock.STOCK";
   @Override public boolean dispatchTouchEvent(MotionEvent e){
    int a=e.getActionMasked();if(sliding||tabSlide!=null)return true;
    if(a==MotionEvent.ACTION_DOWN){
-    startX=e.getX();startY=e.getY();horizontal=false;tabGesture=startsOnTabs(e);
-    dayGesture=!tabGesture&&!all&&!stockTab; canSwipe=(tabGesture||!hasNestedScreen())&&insideSwipeArea(startX);
+    startX=e.getX();startY=e.getY();horizontal=false;
+    dayGesture=!all&&!stockTab; canSwipe=!hasNestedScreen()&&insideSwipeArea(startX);
    }
    if(e.getPointerCount()>1||a==MotionEvent.ACTION_CANCEL){canSwipe=false;if(horizontal){horizontal=false;if(dayGesture)finishTurn(0,true);return true;}}
    float dx=e.getX()-startX,dy=e.getY()-startY;
@@ -2461,7 +2452,7 @@ static final String STOCK="local.doseclock.STOCK";
     }
     if(a==MotionEvent.ACTION_UP){
      horizontal=false;canSwipe=false;int step=Math.abs(dx)>=dp(60)&&Math.abs(dx)>1.35f*Math.abs(dy)?(dx<0?1:-1):0;
-     if(tabGesture||Math.abs(dx)>=longSwipeDistance()){
+     if(Math.abs(dx)>=longSwipeDistance()){
       int next=(stockTab?2:all?1:0)+(getLayoutDirection()==View.LAYOUT_DIRECTION_RTL?-step:step);
       if(step!=0&&next>=0&&next<=2)post(()->{
        if(isAttachedToWindow()){performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);openMainTab(next,true);}
@@ -2539,7 +2530,7 @@ static final String STOCK="local.doseclock.STOCK";
    final float target=hide?1f:0f;
    if(!android.animation.ValueAnimator.areAnimatorsEnabled())lid=target;
    draw();
-   final View newEye=page.findViewWithTag("privacy-eye");
+   final View newEye=findViewById(android.R.id.content).findViewWithTag("privacy-eye");
    if(page.getParent() instanceof ScrollView){ScrollView sc=(ScrollView)page.getParent();sc.post(()->sc.scrollTo(0,scrollY));}
    if(newEye!=null&&android.animation.ValueAnimator.areAnimatorsEnabled()){
     eyeAnimation=android.animation.ValueAnimator.ofFloat(lid,target);eyeAnimation.setDuration(220);
@@ -2547,6 +2538,49 @@ static final String STOCK="local.doseclock.STOCK";
     eyeAnimation.addUpdateListener(a->{lid=(Float)a.getAnimatedValue();newEye.invalidate();});eyeAnimation.start();
    }
   });return eye;
+ }
+ class MainShell extends LinearLayout {
+  View tabStrip;final int[] tabLocation=new int[2];
+  float downX,downY;boolean tracking,swiping;
+  MainShell(){super(Main.this);setOrientation(VERTICAL);}
+  @Override public boolean dispatchTouchEvent(MotionEvent e){
+   if(tabSlide!=null||sliding)return true;
+   int action=e.getActionMasked();
+   if(action==MotionEvent.ACTION_DOWN){
+    tracking=false;swiping=false;downX=e.getRawX();downY=e.getRawY();
+    if(tabStrip!=null){
+     tabStrip.getLocationOnScreen(tabLocation);
+     tracking=downX>=tabLocation[0]&&downX<tabLocation[0]+tabStrip.getWidth()
+       &&downY>=tabLocation[1]&&downY<tabLocation[1]+tabStrip.getHeight();
+    }
+   }
+   if(e.getPointerCount()>1||action==MotionEvent.ACTION_CANCEL){
+    tracking=false;if(swiping){swiping=false;return true;}
+   }
+   float dx=e.getRawX()-downX,dy=e.getRawY()-downY;
+   if(tracking&&!swiping&&action==MotionEvent.ACTION_MOVE){
+    int slop=ViewConfiguration.get(Main.this).getScaledTouchSlop();
+    if(Math.abs(dy)>slop&&Math.abs(dy)>Math.abs(dx))tracking=false;
+    else if(Math.abs(dx)>Math.max(dp(22),slop)&&Math.abs(dx)>1.65f*Math.abs(dy)){
+     MotionEvent cancel=MotionEvent.obtain(e);cancel.setAction(MotionEvent.ACTION_CANCEL);
+     super.dispatchTouchEvent(cancel);cancel.recycle();swiping=true;
+    }
+   }
+   if(swiping){
+    if(action==MotionEvent.ACTION_UP){
+     tracking=false;swiping=false;
+     if(Math.abs(dx)>=dp(60)&&Math.abs(dx)>1.35f*Math.abs(dy)){
+      int step=dx<0?1:-1;
+      int next=(stockTab?2:all?1:0)+(getLayoutDirection()==View.LAYOUT_DIRECTION_RTL?-step:step);
+      if(next>=0&&next<=2)post(()->{if(isAttachedToWindow()){
+       performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);openMainTab(next,true);
+      }});
+     }
+    }
+    return true;
+   }
+   return super.dispatchTouchEvent(e);
+  }
  }
  android.animation.ValueAnimator tabSlide;
  void openMainTab(int tab,boolean swipe){
@@ -2563,7 +2597,8 @@ static final String STOCK="local.doseclock.STOCK";
   draw();
   if(!animate||!(page.getParent() instanceof DayScroll))return;
   View incoming=(View)page.getParent();
-  if(!(incoming.getParent() instanceof FrameLayout)||old.getParent()!=null)return;
+  if(!(incoming.getParent() instanceof FrameLayout))return;
+  if(old.getParent() instanceof ViewGroup)((ViewGroup)old.getParent()).removeView(old);
   FrameLayout container=(FrameLayout)incoming.getParent();
   old.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
   old.setFocusable(false);
@@ -2591,28 +2626,30 @@ static final String STOCK="local.doseclock.STOCK";
   if(tabSlide!=null)tabSlide.cancel();
   syncSystemBack();
   moveToken++;sliding=false;dayStage=null;dayPanel=null;previewPanel=null;previewStep=0;
-  int inset=getResources().getIdentifier("status_bar_height","dimen","android");int top=inset>0?getResources().getDimensionPixelSize(inset):dp(24);
+  MainShell shell=new MainShell();shell.setBackgroundColor(BG);
+  shell.setOnApplyWindowInsetsListener((v,insets)->{
+   if(Build.VERSION.SDK_INT>=30){
+    android.graphics.Insets bars=insets.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
+    v.setPadding(bars.left,bars.top,bars.right,bars.bottom);
+   }else v.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),
+     insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());
+   return insets;
+  });
+  LinearLayout header=col();header.setPadding(dp(22),dp(14),dp(22),0);add(shell,header,0);
+  LinearLayout mast=row();
+  TextView brand=t("Happy Pills",34,FG,true);mast.addView(brand,new LinearLayout.LayoutParams(0,-2,1));
+  View eye=privacyEye();if(stockTab)eye.setVisibility(View.INVISIBLE);
+  mast.addView(eye,new LinearLayout.LayoutParams(dp(48),dp(48)));
+  LinearLayout.LayoutParams settingsParams=new LinearLayout.LayoutParams(dp(48),dp(48));settingsParams.setMarginStart(dp(6));
+  mast.addView(settingsIcon(),settingsParams);add(header,mast,2);
+  add(header,t(label(R.string.hp_medication_schedule_193),15,SUB,false),15);
+  LinearLayout nav=row();shell.tabStrip=nav;nav.setPadding(dp(4),dp(3),dp(4),dp(3));nav.setBackground(framed(NAV,EDGE,14));share(nav,tab(label(R.string.hp_schedule_194),!all&&!stockTab,()->openMainTab(0,false)),0);share(nav,tab(label(R.string.hp_all_entries_195),all&&!stockTab,()->openMainTab(1,false)),2);share(nav,tab(label(R.string.hp_cabinet_196),stockTab,()->openMainTab(2,false)),2);add(header,nav,16);
+  FrameLayout content=new FrameLayout(this);content.setClipChildren(true);content.setClipToPadding(true);
+  shell.addView(content,new LinearLayout.LayoutParams(-1,0,1));
   DayScroll s=new DayScroll();s.setBackgroundColor(BG);s.setFillViewport(true);
-  if(all&&!stockTab){
-   s.setClipToPadding(true);
-   s.setPadding(0,top,0,dp(22));
-   s.setOnApplyWindowInsetsListener((v,insets)->{
-    if(Build.VERSION.SDK_INT>=30){
-     android.graphics.Insets bars=insets.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
-     v.setPadding(bars.left,bars.top,bars.right,bars.bottom);
-    }else v.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),
-      insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());
-    return insets;
-   });
-  }
-  page=col();page.setPadding(dp(22),all&&!stockTab?dp(14):top+dp(14),dp(22),all&&!stockTab?dp(24):dp(68));s.addView(page);setContentView(s);
-   LinearLayout mast=row();
-   TextView brand=t("Happy Pills",34,FG,true);mast.addView(brand,new LinearLayout.LayoutParams(0,-2,1));
-   if(!stockTab)mast.addView(privacyEye(),new LinearLayout.LayoutParams(dp(48),dp(48)));
-   LinearLayout.LayoutParams settingsParams=new LinearLayout.LayoutParams(dp(48),dp(48));settingsParams.setMarginStart(dp(6));
-   mast.addView(settingsIcon(),settingsParams);add(page,mast,2);
-  add(page,t(label(R.string.hp_medication_schedule_193),15,SUB,false),15);
-  LinearLayout nav=row();s.tabStrip=nav;nav.setPadding(dp(4),dp(3),dp(4),dp(3));nav.setBackground(framed(NAV,EDGE,14));share(nav,tab(label(R.string.hp_schedule_194),!all&&!stockTab,()->openMainTab(0,false)),0);share(nav,tab(label(R.string.hp_all_entries_195),all&&!stockTab,()->openMainTab(1,false)),2);share(nav,tab(label(R.string.hp_cabinet_196),stockTab,()->openMainTab(2,false)),2);add(page,nav,16);
+  content.addView(s,new FrameLayout.LayoutParams(-1,-1));
+  page=col();page.setPadding(dp(22),0,dp(22),all&&!stockTab?dp(24):dp(68));s.addView(page);setContentView(shell);
+  shell.requestApplyInsets();
   if(!notifyAllowed(this)||!allowed(this)){LinearLayout p=col();p.setPadding(dp(14),dp(14),dp(14),dp(14));p.setBackground(box(SUR,20));add(p,t(label(R.string.hp_reminders_aren_t_ready_197),17,WARN,true),4);add(p,t(label(R.string.hp_allow_notifications_and_exact_alarms_to_receive_on_198),14,SUB,false),8);
    if(!notifyAllowed(this))add(p,btn(label(R.string.hp_allow_notifications_199),true,()->{if(Build.VERSION.SDK_INT>=33&&!prefs(this).getBoolean("asked",false)){prefs(this).edit().putBoolean("asked",true).apply();requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},7);}else startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName()));}),8);
    if(!allowed(this))add(p,btn(label(R.string.hp_allow_exact_alarms_200),true,()->startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,Uri.parse("package:"+getPackageName())))),0);add(page,p,16);}
