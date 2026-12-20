@@ -24,7 +24,7 @@ Happy Pills tracks the instructions you enter. It doesn't check drug interaction
 
 Add your doctor's instructions as a PDF, photo or pasted text. Happy Pills matches medicine names against what's already in your schedule and cabinet. Add new items manually; importing a document doesn't change doses, dates or reminders.
 
-If your schedule, course end date and remaining stock are known, the report shows what you have enough of, what to double-check and how much to buy: for example, 6 tablets, 2 ampoules or 40 mL of suspension. You can copy the list. Happy Pills does the maths. The pharmacy trip is still yours, preferably on foot if it's nearby.
+If your schedule, course end date and remaining stock are known, the report shows what is already in your medicine cabinet, what will last the full course, what to double-check and how much to buy: for example, 6 tablets, 2 ampoules or 300 mL of suspension. You can copy the list. Happy Pills does the maths. The pharmacy trip is still yours, preferably on foot if it's nearby.
 
 ## Reference data, OCR and privacy
 
