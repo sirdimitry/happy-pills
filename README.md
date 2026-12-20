@@ -10,6 +10,8 @@ I got sick and came home with prescriptions for seven boxes of different pills. 
 
 I asked AI to turn the instructions into a timetable I could check. Then I asked it to help me build an app around that timetable. That's how Happy Pills came about: I wanted to see what's next, mark what I'd already taken, and know when to get another pack before I ran out.
 
+Then I decided to sort out my medicine cabinet. Why keep a list of medicines in one place and dig through boxes to check what's left and when it expires? So I added a cabinet to Happy Pills. Now I can check what I already have before buying anything for a new course.
+
 ## What it does
 
 - Groups the daily medication schedule by time of day, sends reminders, and lets you mark or undo a dose.
@@ -17,6 +19,12 @@ I asked AI to turn the instructions into a timetable I could check. Then I asked
 - Adds packs by barcode, package photo or manual entry. Check suggested details before saving.
 
 Happy Pills tracks the instructions you enter. It doesn't check drug interactions, recommend doses, or decide which medicines can be taken together.
+
+### From prescription to shopping list
+
+Add your doctor's instructions as a PDF, photo or pasted text. Happy Pills matches medicine names against what's already in your schedule and cabinet. Add new items manually; importing a document doesn't change doses, dates or reminders.
+
+If your schedule, course end date and remaining stock are known, the report shows what you have enough of, what to double-check and how much to buy: for example, 6 tablets, 2 ampoules or 40 mL of suspension. You can copy the list. Happy Pills does the maths. The pharmacy trip is still yours, preferably on foot if it's nearby.
 
 ## Reference data, OCR and privacy
 
