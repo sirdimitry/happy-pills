@@ -24,6 +24,12 @@ Happy Pills tracks the instructions you enter. It doesn't check drug interaction
 - **On-device OCR:** PaddleOCR PP-OCRv5 Mobile finds text and reads Cyrillic on packaging, including imperfect photos. Tesseract is the fallback for Russian and English. No photo is sent to a cloud AI service.
 - **Privacy:** I wanted medication records, schedules and pack photos to stay on the phone. There's no account, cloud sync or analytics. Android app backup is disabled, exports are initiated by the user, and the schedule has an option to hide medicine names. A fresh install starts empty.
 
+## What about supplements?
+
+The reference catalog is for medicines. I don't have access to a supplement database I can integrate, so for now you'll need to enter supplements manually. Know of a public source with barcode data I can use? [Drop me a link in Issues](https://github.com/sirdimitry/happy-pills/issues).
+
+Happy Pills is free. If it saves you rummaging through the medicine cabinet, a GitHub star would make my day. Not on the prescription, of course.
+
 **[Download the Android APK](https://github.com/sirdimitry/happy-pills/releases/latest)**
 
 ## Build on Windows
