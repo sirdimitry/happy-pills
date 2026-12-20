@@ -2520,7 +2520,20 @@ static final String STOCK="local.doseclock.STOCK";
   syncSystemBack();
   moveToken++;sliding=false;dayStage=null;dayPanel=null;previewPanel=null;previewStep=0;
   int inset=getResources().getIdentifier("status_bar_height","dimen","android");int top=inset>0?getResources().getDimensionPixelSize(inset):dp(24);
-  ScrollView s=new DayScroll();s.setBackgroundColor(BG);s.setFillViewport(true);page=col();page.setPadding(dp(22),top+dp(14),dp(22),dp(68));s.addView(page);setContentView(s);
+  ScrollView s=new DayScroll();s.setBackgroundColor(BG);s.setFillViewport(true);
+  if(all&&!stockTab){
+   s.setClipToPadding(true);
+   s.setPadding(0,top,0,dp(22));
+   s.setOnApplyWindowInsetsListener((v,insets)->{
+    if(Build.VERSION.SDK_INT>=30){
+     android.graphics.Insets bars=insets.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
+     v.setPadding(bars.left,bars.top,bars.right,bars.bottom);
+    }else v.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),
+      insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());
+    return insets;
+   });
+  }
+  page=col();page.setPadding(dp(22),all&&!stockTab?dp(14):top+dp(14),dp(22),all&&!stockTab?dp(24):dp(68));s.addView(page);setContentView(s);
    LinearLayout mast=row();
    TextView brand=t("Happy Pills",34,FG,true);mast.addView(brand,new LinearLayout.LayoutParams(0,-2,1));
    if(!stockTab)mast.addView(privacyEye(),new LinearLayout.LayoutParams(dp(48),dp(48)));
