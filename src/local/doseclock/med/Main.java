@@ -99,7 +99,188 @@ public class Main extends Activity {
   add(page,btn(label(R.string.hp_save_a_backup_15),false,()->backupPicker(true)),6);
   add(page,btn(label(R.string.hp_open_a_backup_16),false,()->backupPicker(false)),8);
  }
- static final int EXPORT_BACKUP=5191, IMPORT_BACKUP=5192, COURSE_PHOTO=5193, STOCK_DOC=5194;
+ static final int EXPORT_BACKUP=5191, IMPORT_BACKUP=5192, COURSE_PHOTO=5193, STOCK_DOC=5194, CABINET_JSON=5195, CABINET_ZIP=5196, CABINET_IMPORT=5197;
+ void pickCabinetImport(){
+  Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+  i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"application/json","application/zip","application/x-zip-compressed","application/octet-stream","text/plain"});
+  startActivityForResult(i,CABINET_IMPORT);
+ }
+ void loadCabinetImport(Uri uri){
+  AlertDialog wait=processingPanel(label(R.string.cab_import),label(R.string.cab_reading));
+  PACK_OCR.execute(()->{
+   try{
+    CabinetTransfer.Draft draft=CabinetTransfer.read(getContentResolver().openInputStream(uri),getCacheDir());
+    runOnUiThread(()->{
+     if(isFinishing()||isDestroyed()){draft.close();return;}
+     wait.dismiss();reviewCabinetImport(draft);
+    });
+   }catch(Exception invalid){runOnUiThread(()->{
+    if(isFinishing()||isDestroyed())return;wait.dismiss();
+    Toast.makeText(this,label(R.string.cab_import_failed),Toast.LENGTH_LONG).show();
+   });}
+  });
+ }
+ static int cabinetTarget(JSONArray a,String name){
+  for(int i=0;i<a.length();i++){
+   JSONObject x=a.optJSONObject(i);
+   if(x!=null&&stockName(x).trim().equalsIgnoreCase(name.trim()))return i;
+  }
+  return -1;
+ }
+ static boolean cabinetConflict(JSONObject current,CabinetTransfer.Pack draft)throws JSONException{
+  JSONArray existing=packs(current);
+  for(int j=0;j<existing.length();j++){
+   JSONObject p=existing.getJSONObject(j);
+   if(packUnit(p).equals(StockMeasure.PCS)&&p.optInt("q",-1)<0&&p.optInt("pack",-1)<0
+      &&p.optString("pack_expiry").isEmpty()&&p.optString("photo").isEmpty()&&p.optString("gtin").isEmpty()
+      &&p.optJSONObject("product_profile")==null)continue;
+   if(!packUnit(p).equals(draft.unit))return true;
+   JSONObject profile=p.optJSONObject("product_profile");
+   if(profile!=null)for(String key:new String[]{"strength","form"}){
+    String before=profile.optString(key),now=draft.profile.optString(key);
+    if(!before.isEmpty()&&!now.isEmpty()&&!compareField(before).equals(compareField(now)))return true;
+   }
+  }
+  return false;
+ }
+ void reviewCabinetImport(CabinetTransfer.Draft data){
+  if(data.packs.isEmpty()){data.close();Toast.makeText(this,label(R.string.cab_import_empty),Toast.LENGTH_LONG).show();return;}
+  LinearLayout root=col();root.setPadding(dp(18),dp(8),dp(18),dp(10));
+  add(root,t(label(R.string.cab_import_review_help),14,SUB,false),8);
+  ArrayList<CheckBox> checks=new ArrayList<>();JSONArray inventory=stocks(this);
+  Set<String> seen=new HashSet<>();
+  for(CabinetTransfer.Pack p:data.packs){
+   boolean duplicate=!seen.add(p.name.toLowerCase(Locale.ROOT).replaceAll("\\s+"," "));
+   int target=cabinetTarget(inventory,p.name);boolean conflict=false;
+   if(target>=0){try{conflict=cabinetConflict(inventory.optJSONObject(target),p);}catch(JSONException invalid){conflict=true;}}
+   CheckBox c=new CheckBox(this);c.setTextColor(FG);c.setButtonTintList(ColorStateList.valueOf(MINT));c.setMinHeight(dp(52));c.setPadding(dp(3),dp(5),dp(6),dp(5));
+   String dose=p.profile.optString("strength"),form=p.profile.optString("form");
+   String content=p.name+(dose.isEmpty()?"":" · "+dose)+(form.isEmpty()?"":" · "+form);
+   content+="\n"+getString(R.string.cab_import_left,p.left<0?label(R.string.cab_unknown_short):amountText(p.left,p.unit));
+   if(p.full>=0)content+=" · "+getString(R.string.cab_import_full,amountText(p.full,p.unit));
+   if(!p.expiry.isEmpty())content+=" · "+getString(R.string.cab_import_expiry,p.expiry);
+   if(!p.photo.isEmpty())content+=" · "+label(R.string.cab_import_has_photo);
+   if(conflict)content+="\n"+label(R.string.cab_import_conflict);
+   else if(target>=0||duplicate)content+="\n"+label(R.string.cab_import_duplicate);
+   if(p.estimated)content+=" · "+label(R.string.cab_import_estimated);
+   c.setText(content);c.setEnabled(!conflict);c.setChecked(target<0&&!conflict&&!duplicate);checks.add(c);
+   LinearLayout panel=cabinetCard();add(panel,c,0);add(root,panel,6);
+  }
+  ScrollView sc=new ScrollView(this);sc.addView(root);
+  final boolean[] writing={false};
+  AlertDialog d=pillDialog().setTitle(label(R.string.cab_import_review)).setView(sc)
+    .setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(label(R.string.cab_import_add),null).create();
+  d.setOnDismissListener(x->{if(!writing[0])data.close();});d.show();
+  Runnable update=()->{int n=0;for(CheckBox c:checks)if(c.isChecked())n++;
+   Button add=d.getButton(AlertDialog.BUTTON_POSITIVE);add.setEnabled(n>0);add.setText(getString(R.string.cab_import_add_count,n));};
+  for(CheckBox c:checks)c.setOnCheckedChangeListener((v,checked)->update.run());update.run();
+  d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+   ArrayList<CabinetTransfer.Pack> chosen=new ArrayList<>();
+   for(int i=0;i<checks.size();i++)if(checks.get(i).isChecked())chosen.add(data.packs.get(i));
+   if(chosen.isEmpty())return;writing[0]=true;d.dismiss();commitCabinetImport(data,chosen);
+  });
+ }
+ void commitCabinetImport(CabinetTransfer.Draft data,List<CabinetTransfer.Pack> chosen){
+  AlertDialog wait=processingPanel(label(R.string.cab_import),label(R.string.cab_reading));
+  final String base=prefs(this).getString("stock_public_v1","");
+  PACK_OCR.execute(()->{
+   ArrayList<File> created=new ArrayList<>();String replacement=null;
+   try{
+    JSONArray next=base.isEmpty()?new JSONArray():new JSONArray(base);LocalDateTime now=LocalDateTime.now();
+    for(CabinetTransfer.Pack p:chosen){
+     int k=cabinetTarget(next,p.name);JSONObject m;
+     if(k<0){k=next.length();if(k>=250)throw new IOException("size");m=stockData(k,-1,0,"","",false).put("name",p.name).put("packs",new JSONArray());}
+     else{m=next.getJSONObject(k);if(cabinetConflict(m,p))throw new IOException("conflict");}
+     JSONArray list=packs(m);if(list.length()>=250)throw new IOException("size");
+     JSONObject batch=new JSONObject().put("batch_id",UUID.randomUUID().toString()).put("added",now.toString())
+       .put("from",p.left<0?"":now.toString()).put("pack_expiry",p.expiry);
+     if(StockMeasure.measured(p.unit))batch.put("measure",p.unit).put("measure_full",p.full).put("measure_left",p.left).put("q",-1).put("pack",-1);
+     else batch.put("q",p.left).put("pack",p.full);
+     if(p.estimated)batch.put("measure_estimate",true);
+     if(p.profile.length()>0)batch.put("product_profile",p.profile);
+     if(!p.gtin.isEmpty())batch.put("gtin",p.gtin);
+     if(!p.photo.isEmpty()){
+      File source=data.photos.get(p.photo);String id=UUID.randomUUID().toString();File dst=packagePhoto(id);
+      if(source==null||dst==null||!dst.getParentFile().isDirectory()&&!dst.getParentFile().mkdirs())throw new IOException("photo");
+      created.add(dst);CabinetTransfer.copyImage(source,dst);batch.put("photo",id);
+     }
+     list.put(batch);recountStock(m,list);next.put(k,m);
+    }
+    replacement=next.toString();
+   }catch(Exception invalid){}finally{data.close();}
+   final String fresh=replacement;
+   runOnUiThread(()->{
+    boolean gone=isFinishing()||isDestroyed();
+    boolean ok=!gone&&fresh!=null&&base.equals(prefs(this).getString("stock_public_v1",""))&&
+      prefs(this).edit().putString("stock_public_v1",fresh).commit();
+    if(!ok){for(File f:created)f.delete();}
+    if(gone)return;wait.dismiss();
+    if(ok){syncStock(this);draw();Toast.makeText(this,getString(R.string.cab_import_done,chosen.size()),Toast.LENGTH_LONG).show();}
+    else Toast.makeText(this,label(R.string.cab_import_failed),Toast.LENGTH_LONG).show();
+   });
+  });
+ }
+ void cabinetExportPicker(boolean zip){
+  Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+   .setType(zip?"application/zip":"application/json")
+   .putExtra(Intent.EXTRA_TITLE,zip?"happy-pills-cabinet.zip":"happy-pills-cabinet.json");
+  startActivityForResult(i,zip?CABINET_ZIP:CABINET_JSON);
+ }
+ void saveCabinetExport(Uri uri,boolean zip){
+  PACK_OCR.execute(()->{
+   boolean saved=false;
+   try{
+    JSONArray items=stocks(this), output=new JSONArray();
+    Map<String,File> photos=new LinkedHashMap<>();
+    Map<String,List<Batch>> cache=new HashMap<>();
+    LocalDateTime now=LocalDateTime.now();
+    for(int k=0;k<items.length();k++){
+     JSONObject medicine=items.optJSONObject(k);if(medicine==null)continue;
+     String name=stockName(medicine);if(name.trim().isEmpty())continue;
+     String key=stockKey(medicine);List<Batch> live=cache.get(key);
+     if(live==null){live=actualStock(this,medicine,now);cache.put(key,live);}
+     JSONArray result=new JSONArray(), source=packs(medicine);
+     for(int j=0;j<source.length();j++){
+      JSONObject pack=source.getJSONObject(j);String unit=packUnit(pack);
+      int amount=-1,original=pack.optInt(StockMeasure.measured(unit)?"measure_full":"pack",-1);
+      for(Batch b:live)if(b.stockIndex==medicine.optInt("i",-1)&&b.index==j){amount=b.q;break;}
+      JSONObject record=new JSONObject().put("unit",unit)
+       .put("remaining",exportQuantity(amount,unit)).put("full",exportQuantity(original,unit))
+       .put("expiry",pack.optString("pack_expiry").isEmpty()?JSONObject.NULL:pack.optString("pack_expiry"));
+      if(pack.optBoolean("measure_estimate"))record.put("estimated",true);
+      JSONObject profile=pack.optJSONObject("product_profile");
+      if(profile!=null)for(String field:PROFILE_KEYS){String val=profile.optString(field);if(!val.isEmpty())record.put(field,val);}
+      String gtin=pack.optString("gtin");if(gtin.matches("[0-9]{8,14}"))record.put("gtin",gtin);
+      if(zip){File image=packagePhoto(pack.optString("photo"));if(image!=null&&image.isFile()){
+       String path="photos/"+(k+1)+"-"+(j+1)+".jpg";photos.put(path,image);record.put("photo",path);
+      }}
+      result.put(record);
+     }
+     output.put(new JSONObject().put("name",name).put("packages",result));
+    }
+    JSONObject doc=new JSONObject().put("format","happy-pills-cabinet").put("version",1).put("medicines",output);
+    byte[] bytes=doc.toString(2).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+    try(OutputStream raw=getContentResolver().openOutputStream(uri,"wt")){
+     if(raw==null)throw new IOException();
+     if(!zip)raw.write(bytes);
+     else try(java.util.zip.ZipOutputStream archive=new java.util.zip.ZipOutputStream(raw)){
+      archive.putNextEntry(new java.util.zip.ZipEntry("cabinet.json"));archive.write(bytes);archive.closeEntry();
+      byte[] buffer=new byte[8192];
+      for(Map.Entry<String,File> image:photos.entrySet()){
+       archive.putNextEntry(new java.util.zip.ZipEntry(image.getKey()));
+       try(InputStream in=new FileInputStream(image.getValue())){int n;while((n=in.read(buffer))!=-1)archive.write(buffer,0,n);}
+       archive.closeEntry();
+      }
+     }
+    }
+    saved=true;
+   }catch(Exception failure){}
+   final boolean ok=saved;runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())Toast.makeText(this,label(ok?R.string.cab_export_ok:R.string.cab_export_failed),Toast.LENGTH_LONG).show();});
+  });
+ }
+ static Object exportQuantity(int n,String unit){
+  return n<0?JSONObject.NULL:(StockMeasure.scaled(unit)?java.math.BigDecimal.valueOf(n,3).stripTrailingZeros():Integer.valueOf(n));
+ }
  void backupPicker(boolean export){
   Intent i=new Intent(export?Intent.ACTION_CREATE_DOCUMENT:Intent.ACTION_OPEN_DOCUMENT);
   i.setType("application/json");i.addCategory(Intent.CATEGORY_OPENABLE);
@@ -597,6 +778,12 @@ static final String STOCK="local.doseclock.STOCK";
    add(p,t(label(R.string.hp_stock_not_entered_52),14,SUB,false),3);
    add(p,btn(label(R.string.hp_add_medication_47),false,()->addStock(name)),0);add(page,p,9);
   }
+  LinearLayout transfer=row();
+  share(transfer,btn(label(R.string.cab_import),false,this::pickCabinetImport),0);
+  share(transfer,btn(label(R.string.cab_export_short),false,()->pillDialog().setTitle(label(R.string.cab_export))
+   .setItems(new String[]{label(R.string.cab_export_json),label(R.string.cab_export_zip)},(d,i)->cabinetExportPicker(i==1))
+   .setNegativeButton(label(R.string.hp_cancel_13),null).show()),8);
+  add(page,transfer,10);
  }
  static final String[] PROFILE_KEYS={"trade","strength","form","maker","volume"};
  static final int[] PROFILE_LABELS={R.string.pack_trade,R.string.pack_strength,R.string.pack_form,R.string.pack_manufacturer,R.string.cab_volume};
@@ -1593,6 +1780,12 @@ static final String STOCK="local.doseclock.STOCK";
     else if(data!=null&&data.getExtras()!=null){Object thumb=data.getExtras().get("data");if(thumb instanceof Bitmap)expiryZoomPhoto=(Bitmap)thumb;}
    }}catch(Exception bad){Toast.makeText(this,label(R.string.hp_couldn_t_open_the_expiry_photo_144),Toast.LENGTH_SHORT).show();}
    finally{clearExpiryZoom();}return;
+  }
+  if(request==CABINET_IMPORT){
+   if(result==RESULT_OK&&data!=null&&data.getData()!=null)loadCabinetImport(data.getData());return;
+  }
+  if(request==CABINET_JSON||request==CABINET_ZIP){
+   if(result==RESULT_OK&&data!=null&&data.getData()!=null)saveCabinetExport(data.getData(),request==CABINET_ZIP);return;
   }
   if(request==EXPORT_BACKUP||request==IMPORT_BACKUP){
    if(result==RESULT_OK&&data!=null&&data.getData()!=null)backupResult(request==EXPORT_BACKUP,data.getData());return;

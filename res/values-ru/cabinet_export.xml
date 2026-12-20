@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cab_export">Экспорт аптечки</string>
+    <string name="cab_export_json">JSON — только лекарства</string>
+    <string name="cab_export_zip">ZIP — лекарства и фото упаковок</string>
+    <string name="cab_export_ok">Экспорт аптечки сохранён. Файл содержит личные данные.</string>
+    <string name="cab_export_failed">Не удалось сохранить экспорт аптечки.</string>
+    <string name="cab_import">Импорт</string>
+    <string name="cab_export_short">Экспорт</string>
+    <string name="cab_reading">Файл обрабатывается на телефоне.</string>
+    <string name="cab_import_failed">Не удалось импортировать файл. Записи не изменены.</string>
+    <string name="cab_import_empty">В файле нет упаковок.</string>
+    <string name="cab_import_review">Проверьте импорт аптечки</string>
+    <string name="cab_import_review_help">Отметьте упаковки для добавления. Текущие остатки, расписание и история не перезаписываются.</string>
+    <string name="cab_import_left">Остаток: %1$s</string>
+    <string name="cab_import_full">В упаковке: %1$s</string>
+    <string name="cab_import_expiry">Годен до: %1$s</string>
+    <string name="cab_unknown_short">неизвестно</string>
+    <string name="cab_import_has_photo">с фото</string>
+    <string name="cab_import_estimated">примерно</string>
+    <string name="cab_import_conflict">То же название, но другая дозировка, форма или единица. Не добавится.</string>
+    <string name="cab_import_duplicate">Возможный дубль. Отметьте только если это другая упаковка.</string>
+    <string name="cab_import_add">Добавить выбранное</string>
+    <string name="cab_import_add_count">Добавить выбранное (%1$d)</string>
+    <string name="cab_import_done">Добавлено упаковок: %1$d</string>
+</resources>

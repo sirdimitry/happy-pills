@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cab_export">Export medicine cabinet</string>
+    <string name="cab_export_json">JSON — medicines only</string>
+    <string name="cab_export_zip">ZIP — medicines and package photos</string>
+    <string name="cab_export_ok">Cabinet export saved. The file is private.</string>
+    <string name="cab_export_failed">Could not save the cabinet export.</string>
+    <string name="cab_import">Import</string>
+    <string name="cab_export_short">Export</string>
+    <string name="cab_reading">The file is processed on this phone.</string>
+    <string name="cab_import_failed">Could not import this file. No entries were changed.</string>
+    <string name="cab_import_empty">There are no packages in this file.</string>
+    <string name="cab_import_review">Review cabinet import</string>
+    <string name="cab_import_review_help">Select packages to add. Existing stock, schedules and records are not overwritten.</string>
+    <string name="cab_import_left">Left: %1$s</string>
+    <string name="cab_import_full">Full pack: %1$s</string>
+    <string name="cab_import_expiry">Expires: %1$s</string>
+    <string name="cab_unknown_short">unknown</string>
+    <string name="cab_import_has_photo">photo</string>
+    <string name="cab_import_estimated">estimated</string>
+    <string name="cab_import_conflict">Same name, different strength, form or unit. Not added.</string>
+    <string name="cab_import_duplicate">Possible duplicate. Select only if this is another package.</string>
+    <string name="cab_import_add">Add selected</string>
+    <string name="cab_import_add_count">Add selected (%1$d)</string>
+    <string name="cab_import_done">Packages added: %1$d</string>
+</resources>

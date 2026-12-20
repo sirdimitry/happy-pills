@@ -26,6 +26,14 @@ Add your doctor's instructions as a PDF, photo or pasted text. Happy Pills match
 
 If your schedule, course end date and remaining stock are known, the report shows what is already in your medicine cabinet, what will last the full course, what to double-check and how much to buy: for example, 6 tablets, 2 ampoules or 300 mL of suspension. You can copy the list. Happy Pills does the maths. The pharmacy trip is still yours, preferably on foot if it's nearby.
 
+### Import and export the cabinet
+
+Scroll to the bottom of **Cabinet** and choose **Export** or **Import**. Choose **JSON** for medicine and pack data only, or **ZIP** for the same data in `cabinet.json` plus saved pack photos in `photos/`. These files contain **only the medicine cabinet**, not your schedule, dose history, reminders, or doctor's documents. Nothing is sent automatically.
+
+The JSON format is `happy-pills-cabinet`, version `1`. Its `medicines` list contains each medicine's name and separate `packages` entries. Each entry can hold the unit (`pcs`, `ml`, `g`, `doses`, or `drops`), full pack size, remaining amount and expiry (`YYYY-MM` or `YYYY-MM-DD`), plus optional label details and barcode. Unknown quantities or dates can be `null`. In a ZIP, each optional `photo` field points to an image in `photos/`.
+
+You can use an export as a template for an AI chat to turn photos into a draft. Review the labels, quantities, and dates before importing. Happy Pills leaves possible duplicates unchecked and adds only the packs you select. It doesn't overwrite existing records. Treat these files as private and share them only if you choose.
+
 ## Reference data, OCR and privacy
 
 - **Medicine reference:** the bundled [Chestny ZNAK / MDLP public GTIN catalog](https://xn--80aaani3am7aog.xn--80ajghhoc2aj1c8b.xn--p1ai/bi/opendata/7731376812-MDLPGtins) matches product barcodes locally. It can download an updated public snapshot; it doesn't send barcode queries or medicine records. The app also links to the [Russian Ministry of Health's State Register of Medicines (GRLS)](https://grls.minzdrav.gov.ru/grls.aspx) for manual checks.
