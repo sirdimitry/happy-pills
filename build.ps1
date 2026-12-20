@@ -28,16 +28,30 @@ Get-Dependency 'https://jitpack.io/cz/adaptech/tesseract4android/tesseract4andro
 $data='https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd'
 Get-Dependency "$data/eng.traineddata" "$models\eng.traineddata" '7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2'
 Get-Dependency "$data/rus.traineddata" "$models\rus.traineddata" 'e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225'
+$zxing=Join-Path $deps 'zxing-3.5.4.jar'
+Get-Dependency 'https://repo.maven.apache.org/maven2/com/google/zxing/core/3.5.4/core-3.5.4.jar' $zxing '71DE5D89341B5FCF5DD89DA7F44E84D825D0E084CDF3EC77C9ABE26B0F0CEB13'
+
+$ort=Join-Path $deps 'onnxruntime-android-1.23.2.aar'
+Get-Dependency 'https://repo.maven.apache.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.23.2/onnxruntime-android-1.23.2.aar' $ort '82048D1F462218ADAE4BA76477089AB0BA76093D84F733540066DB1A8BA6B827'
+Get-Dependency 'https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/resolve/df0bd9d/inference.onnx' "$models\pack-det.onnx" 'A431985659DC921974177A95ADCFBB90FD9E51989A5E04D70D0B75F597B6E61D'
+Get-Dependency 'https://huggingface.co/PaddlePaddle/cyrillic_PP-OCRv5_mobile_rec_onnx/resolve/2cef881/inference.onnx' "$models\pack-rec.onnx" '5371EE1DDAA7983CC62D0818D99E982B6804638C85E4F960D59A574094E172E5'
 $java=Join-Path $env:JAVA_HOME 'bin'
 $tessJar=Join-Path $work 'classes.jar'
+$ortJar=Join-Path $work 'ort\classes.jar'
+Invoke-Step 'python' @('-c','import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extract("classes.jar",sys.argv[2])',$ort,"$work\ort")
 Invoke-Step 'python' @('-c','import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extract("classes.jar",sys.argv[2])',$aar,$work)
 Invoke-Step "$bt\aapt2.exe" @('compile','--dir','res','-o',"$work\res.zip")
-Invoke-Step "$bt\aapt2.exe" @('link','-I',$androidJar,'--manifest','AndroidManifest.xml','--java',"$work\gen",'-o',"$work\base.apk","$work\res.zip")
+$catalog="$deps\mdlp-20261217.csv"
+Get-Dependency 'https://xn--80aaani3am7aog.xn--80ajghhoc2aj1c8b.xn--p1ai/bi/api/opendata/7731376812-MDLPGtins/data/data-20261217-structure-20240611.csv' $catalog '03A41B8F090C1CA56DA2BCF10A29061DBCC0197FDB18048FB4A97850BFA09F16'
+if((Get-FileHash -LiteralPath $catalog).Hash -ne '03A41B8F090C1CA56DA2BCF10A29061DBCC0197FDB18048FB4A97850BFA09F16'){throw 'Public catalog checksum mismatch'}
+New-Item -ItemType Directory -Force "$work\assets" | Out-Null
+Invoke-Step 'python' @('tools/build_catalog.py',$catalog,"$work\assets\med-catalog.tsv.gz")
+Invoke-Step "$bt\aapt2.exe" @('link','-I',$androidJar,'--manifest','AndroidManifest.xml','--java',"$work\gen",'-A',"$work\assets",'-o',"$work\base.apk","$work\res.zip")
 $sources=@(Get-ChildItem 'src',"$work\gen" -Recurse -Filter *.java | ForEach-Object FullName)
-Invoke-Step "$java\javac.exe" (@('--release','8','-encoding','UTF-8','-cp',"$androidJar;$tessJar",'-d',"$work\classes")+$sources)
+Invoke-Step "$java\javac.exe" (@('--release','8','-encoding','UTF-8','-cp',"$androidJar;$tessJar;$zxing;$ortJar",'-d',"$work\classes")+$sources)
 Invoke-Step "$java\jar.exe" @('cf',"$work\program.jar",'-C',"$work\classes",'.')
-Invoke-Step "$bt\d8.bat" @('--lib',$androidJar,'--min-api','26','--output',"$work\dex","$work\program.jar",$tessJar)
-Invoke-Step 'python' @('tools/package_apk.py',"$work\base.apk","$work\dex",$aar,$models,"$work\unaligned.apk")
+Invoke-Step "$bt\d8.bat" @('--lib',$androidJar,'--min-api','26','--output',"$work\dex","$work\program.jar",$tessJar,$zxing,$ortJar)
+Invoke-Step 'python' @('tools/package_apk.py',"$work\base.apk","$work\dex",$aar,$models,"$work\unaligned.apk",$ort)
 Invoke-Step "$bt\zipalign.exe" @('-P','16','-f','4',"$work\unaligned.apk","$work\aligned.apk")
 Invoke-Step "$bt\zipalign.exe" @('-P','16','-c','4',"$work\aligned.apk")
 Copy-Item -LiteralPath "$work\aligned.apk" -Destination "$build\HappyPills-unsigned.apk" -Force

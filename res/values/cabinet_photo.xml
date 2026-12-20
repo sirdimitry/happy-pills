@@ -1,0 +1,8 @@
+<resources>
+    <string name="cab_add_pack_photo">Add from a package photo</string>
+    <string name="cab_add_pack_photo_hint">Read the label on a box, bottle or pouch</string>
+    <string name="cab_photo_review">Read from the photo. Check the suggestions before saving.</string>
+    <string name="cab_photo_no_text">Could not read the label. You can keep the photo and enter the details yourself.</string>
+    <string name="cab_pick_name_line">Choose name from photo</string>
+    <string name="cab_photo_units_hint">For a powder or liquid without separate doses, count containers. Enter weight or volume separately.</string>
+</resources>

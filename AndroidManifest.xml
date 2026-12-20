@@ -1,11 +1,19 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.doseclock.med" android:versionCode="16" android:versionName="1.15">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.doseclock.med.next" android:versionCode="46" android:versionName="1.45">
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.CAMERA"/>
+<uses-feature android:name="android.hardware.camera" android:required="false"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS"/>
 <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-<application android:label="Happy Pills" android:icon="@mipmap/clock_face" android:roundIcon="@mipmap/clock_face" android:allowBackup="false" android:theme="@style/ClockTheme">
-<activity android:name=".Main" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
-<provider android:name=".Main$Capture" android:authorities="local.doseclock.med.capture" android:exported="false" android:grantUriPermissions="true"/>
-<receiver android:name=".Main$Alerts" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter></receiver>
+<queries><package android:name="com.sec.android.app.magnifier"/></queries>
+<application android:enableOnBackInvokedCallback="true" android:label="Happy Pills" android:icon="@mipmap/clock_face" android:roundIcon="@mipmap/clock_face" android:allowBackup="false" android:theme="@style/ClockTheme">
+<activity android:name="local.doseclock.med.Main" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+<activity android:name="local.doseclock.med.CodeCamera" android:exported="false"/>
+<service android:name="local.doseclock.med.CabinetAudit" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+<service android:name="local.doseclock.med.CatalogUpdate" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+<provider android:name="local.doseclock.med.Main$Capture" android:authorities="local.doseclock.med.next.capture" android:exported="false" android:grantUriPermissions="true"/>
+<receiver android:name="local.doseclock.med.Main$Alerts" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.LOCALE_CHANGED"/><action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter></receiver>
 </application></manifest>

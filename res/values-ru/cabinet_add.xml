@@ -1,0 +1,22 @@
+<resources>
+    <string name="cab_add_intro">Выбери, как добавить упаковку.</string>
+    <string name="cab_scan">Сканировать код</string>
+    <string name="cab_scan_hint">Штрихкод или Data Matrix на упаковке</string>
+    <string name="cab_manual">Ввести вручную</string>
+    <string name="cab_manual_hint">Название, дозировка и количество</string>
+    <string name="cab_scan_unmatched">В коде нет подходящего номера товара. Введи данные с упаковки.</string>
+    <string name="cab_scan_unknown">В локальном справочнике нет этого кода. Введи данные с упаковки.</string>
+    <string name="cab_scan_catalog">Из локального справочника. Перед сохранением сверь данные с упаковкой.</string>
+    <string name="cab_camera_unavailable">Камера недоступна. Попробуй сделать фото или ввести данные вручную.</string>
+    <string name="cab_camera_permission">Нет доступа к камере. Можно сделать фото или ввести данные вручную.</string>
+    <string name="cab_camera_guide">Наведи рамку на один код и не двигай телефон.</string>
+    <string name="cab_photo">Сделать фото</string>
+    <string name="cab_torch">Фонарик</string>
+    <string name="cab_stock_only">Пачка добавится в аптечку. Расписание приёма не создаётся и не меняется.</string>
+    <string name="cab_volume">Вес или объём упаковки</string>
+    <string name="cab_existing_title">Добавить пачку к этому лекарству?</string>
+    <string name="cab_existing_msg">Такое название уже есть в аптечке. Объединяй только пачки одинаковой формы и дозировки.</string>
+    <string name="cab_different_variant">Другая дозировка или форма. Укажи её в названии, чтобы сохранить отдельно.</string>
+    <string name="cab_gallery">Выбрать фото кода</string>
+    <string name="cab_remaining_help">Укажи реальный остаток или подставь полный объём для закрытой пачки.</string>
+</resources>

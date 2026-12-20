@@ -1,0 +1,5 @@
+Happy Pills uses these unmodified offline models:
+PP-OCRv5_mobile_det, https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/tree/df0bd9d
+cyrillic_PP-OCRv5_mobile_rec, https://huggingface.co/PaddlePaddle/cyrillic_PP-OCRv5_mobile_rec_onnx/tree/2cef881
+Copyright (c) PaddlePaddle Authors; Apache License 2.0. pack-cyrillic.txt is the model character_dict from inference.yml converted to one UTF-8 character per line, with CTC blank and space.
+The Java/Android inference runtime is Microsoft ONNX Runtime 1.23.2 (MIT) with accompanying third-party notices.

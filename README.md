@@ -12,13 +12,19 @@ I asked AI to turn the instructions into a timetable I could check. Then I asked
 
 ## What it does
 
-- Shows a daily schedule grouped by time of day. Swipe between days and mark each dose as taken.
-- Sends reminders and lets you enter the last day of a course manually.
-- Tracks how many tablets or capsules are left and reminds you to restock before the supply runs out.
-- Reads the pack count from a photo on your device. Check the detected number before saving, or enter it by hand. You can also record the expiry date.
-- Keeps records on the phone and lets you hide medicine names on the schedule.
+- Groups the daily medication schedule by time of day, sends reminders, and lets you mark or undo a dose.
+- Tracks stock and expiry for each pack, works out whether there is enough for the course, and reminds you to restock. For liquids, enter the total already used in mL or calibrated spoon measures.
+- Adds packs by barcode, package photo or manual entry. Check suggested details before saving.
 
 Happy Pills tracks the instructions you enter. It doesn't check drug interactions, recommend doses, or decide which medicines can be taken together.
+
+## Reference data, OCR and privacy
+
+- **Medicine reference:** the bundled [Chestny ZNAK / MDLP public GTIN catalog](https://xn--80aaani3am7aog.xn--80ajghhoc2aj1c8b.xn--p1ai/bi/opendata/7731376812-MDLPGtins) matches product barcodes locally. It can download an updated public snapshot; it doesn't send barcode queries or medicine records. The app also links to the [Russian Ministry of Health's State Register of Medicines (GRLS)](https://grls.minzdrav.gov.ru/grls.aspx) for manual checks.
+- **On-device OCR:** PaddleOCR PP-OCRv5 Mobile finds text and reads Cyrillic on packaging, including imperfect photos. Tesseract is the fallback for Russian and English. No photo is sent to a cloud AI service.
+- **Privacy:** I wanted medication records, schedules and pack photos to stay on the phone. There's no account, cloud sync or analytics. Android app backup is disabled, exports are initiated by the user, and the schedule has an option to hide medicine names. A fresh install starts empty.
+
+**[Download the Android APK](https://github.com/sirdimitry/happy-pills/releases/latest)**
 
 ## Build on Windows
 
@@ -28,6 +34,6 @@ Install JDK 17 or newer, Python 3, PowerShell 7, and Android SDK Platform 36 wit
 pwsh -File ./build.ps1
 ```
 
-The build produces `build/HappyPills-unsigned.apk`. Sign it before installing. The public build starts with an empty schedule and inventory; it is not an update for the original personal installation. The app interface is in Russian. On the phone, allow notifications and exact alarms for reminders. Samsung Now Bar availability depends on the device and system settings.
+The build produces `build/HappyPills-unsigned.apk`. Sign it before installing. The public build starts with an empty schedule and inventory; it is not an update for the original personal installation. The app supports English and Russian. On the phone, allow notifications and exact alarms for reminders. Samsung Now Bar availability depends on the device and system settings.
 
-The build downloads [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android) and [OCR language data](https://github.com/tesseract-ocr/tessdata_fast) separately and verifies their checksums. Keep signing keys, passwords and personal data out of Git.
+The build downloads [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android), [OCR language data](https://github.com/tesseract-ocr/tessdata_fast), PaddleOCR models, ONNX Runtime, ZXing and the pinned MDLP snapshot separately and verifies their checksums. Keep signing keys, passwords and personal data out of Git.

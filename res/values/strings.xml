@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings" formatted="false">"Settings"</string>
+    <string name="language" formatted="false">"Language"</string>
+    <string name="theme" formatted="false">"Theme"</string>
+    <string name="follow_system" formatted="false">"Follow system"</string>
+    <string name="russian" formatted="false">"Русский"</string>
+    <string name="english" formatted="false">"English"</string>
+    <string name="light" formatted="false">"Light"</string>
+    <string name="dark" formatted="false">"Dark"</string>
+    <string name="forget" formatted="false">"Don’t forget"</string>
+    <string name="code_conflict" formatted="false">"The barcode and Data Matrix don’t match."</string>
+    <string name="qr_read" formatted="false">"QR read. Links aren’t opened. Enter pack details manually."</string>
+    <string name="barcode" formatted="false">"Barcode"</string>
+    <string name="barcode_and_dm" formatted="false">"Barcode + Data Matrix"</string>
+    <string name="recognized" formatted="false">" recognized"</string>
+    <string name="code_review" formatted="false">"\nCheck it against the pack. The code won’t change the name or dose."</string>
+    <string name="crop_hint" formatted="false">"Photo with a crop frame. Drag the corners or move the frame."</string>
+    <string name="time_ranges_noon" formatted="false">"Before 12:00"</string>
+    <string name="hp_not_specified_0" formatted="false">"Not specified"</string>
+    <string name="hp_round_1" formatted="false">"Round"</string>
+    <string name="hp_oval_2" formatted="false">"Oval"</string>
+    <string name="hp_cream_colored_capsule_3" formatted="false">"Cream-colored capsule"</string>
+    <string name="hp_pink_oval_4" formatted="false">"Pink oval"</string>
+    <string name="hp_small_round_5" formatted="false">"Small round"</string>
+    <string name="hp_scored_round_6" formatted="false">"Scored round"</string>
+    <string name="hp_large_almond_shaped_7" formatted="false">"Large almond-shaped"</string>
+    <string name="hp_pale_pink_oval_8" formatted="false">"Pale pink oval"</string>
+    <string name="hp_pause_reminders_9" formatted="false">"Pause reminders"</string>
+    <string name="hp_enable_reminders_10" formatted="false">"Enable reminders"</string>
+    <string name="hp_enable_reminders_11" formatted="false">"Enable reminders?"</string>
+    <string name="hp_you_ll_get_notifications_for_the_confirmed_schedule_12" formatted="false">"You’ll get notifications for the confirmed schedule."</string>
+    <string name="hp_cancel_13" formatted="false">"Cancel"</string>
+    <string name="hp_enable_14" formatted="false">"Enable"</string>
+    <string name="hp_save_a_backup_15" formatted="false">"Save a backup"</string>
+    <string name="hp_open_a_backup_16" formatted="false">"Open a backup"</string>
+    <string name="hp_backup_saved_the_file_contains_private_information_17" formatted="false">"Backup saved. The file contains private information."</string>
+    <string name="hp_extend_the_schedule_18" formatted="false">"Extend the schedule"</string>
+    <string name="hp_review_backup_19" formatted="false">"Review backup"</string>
+    <string name="hp_entries_after_import_20" formatted="false">"Entries after import: "</string>
+    <string name="hp_your_stock_and_dose_history_will_be_kept_reminders_21" formatted="false">". Your stock and dose history will be kept. Reminders will stay off."</string>
+    <string name="hp_entries_22" formatted="false">"Entries: "</string>
+    <string name="hp_packs_23" formatted="false">". Packs: "</string>
+    <string name="hp_dose_marks_24" formatted="false">". Dose marks: "</string>
+    <string name="hp_notifications_will_stay_off_25" formatted="false">". Notifications will stay off."</string>
+    <string name="hp_extend_26" formatted="false">"Extend"</string>
+    <string name="hp_import_27" formatted="false">"Import"</string>
+    <string name="hp_the_data_has_changed_open_the_backup_again_28" formatted="false">"The data has changed. Open the backup again."</string>
+    <string name="hp_couldn_t_save_the_backup_29" formatted="false">"Couldn’t save the backup"</string>
+    <string name="hp_couldn_t_open_the_backup_the_format_or_schedule_doe_30" formatted="false">"Couldn’t open the backup. The format or schedule doesn’t match. Your current entries were kept."</string>
+    <string name="hp_name_31" formatted="false">"Name"</string>
+    <string name="hp_medication_name_32" formatted="false">"Medication name"</string>
+    <string name="hp_add_a_medication_to_stock_33" formatted="false">"Add a medication to stock"</string>
+    <string name="hp_add_34" formatted="false">"Add"</string>
+    <string name="hp_enter_a_name_35" formatted="false">"Enter a name"</string>
+    <string name="hp_mmm_d_at_hh_mm_36" formatted="false">"MMM d \'at\' HH:mm"</string>
+    <string name="hp_running_low_39" formatted="false">"Running low: "</string>
+    <string name="hp_not_enough_for_the_next_full_dose_40" formatted="false">"Not enough for the next full dose."</string>
+    <string name="hp_last_full_dose_41" formatted="false">"Last full dose: "</string>
+    <string name="hp_pack_expired_42" formatted="false">"Pack expired"</string>
+    <string name="hp_pack_43" formatted="false">"Pack: "</string>
+    <string name="hp_it_no_longer_counts_toward_your_stock_44" formatted="false">". It no longer counts toward your stock."</string>
+    <string name="hp_my_medicine_cabinet_45" formatted="false">"My medicine cabinet"</string>
+    <string name="hp_get_a_reminder_24_hours_before_the_last_full_dose_y_46" formatted="false">"Get a reminder 24 hours before the last full dose your stock covers, based on the confirmed schedule."</string>
+    <string name="hp_add_medication_47" formatted="false">"＋ Add medication"</string>
+    <string name="hp_prescription_report_48" formatted="false">"Prescription report"</string>
+    <string name="hp_available_according_to_your_dose_history_49" formatted="false">"Available according to your dose history: "</string>
+    <string name="hp_units_50" formatted="false">" units"</string>
+    <string name="hp_previously_recorded_51" formatted="false">"Previously recorded: "</string>
+    <string name="hp_stock_not_entered_52" formatted="false">"Stock not entered"</string>
+    <string name="hp_no_confirmed_schedule_stock_only_53" formatted="false">"No confirmed schedule · stock only"</string>
+    <string name="hp_check_the_current_quantity_to_enable_automatic_fore_54" formatted="false">"Check the current quantity to enable automatic forecasts"</string>
+    <string name="hp_course_complete_55" formatted="false">"Course complete"</string>
+    <string name="hp_enough_for_the_course_56" formatted="false">"Enough for the course · "</string>
+    <string name="hp_remaining_57" formatted="false">" · remaining: "</string>
+    <string name="hp_not_enough_for_the_next_full_dose_58" formatted="false">"Not enough for the next full dose"</string>
+    <string name="hp_nfirst_dose_not_covered_59" formatted="false">"\nFirst dose not covered: "</string>
+    <string name="hp_pack_60" formatted="false">"Pack "</string>
+    <string name="hp_expired_61" formatted="false">"expired "</string>
+    <string name="hp_expiry_not_entered_62" formatted="false">"expiry not entered"</string>
+    <string name="hp_expires_63" formatted="false">"expires "</string>
+    <string name="hp_open_archived_photo_64" formatted="false">"Open archived photo"</string>
+    <string name="hp_view_photo_65" formatted="false">"View photo"</string>
+    <string name="hp_add_photo_to_pack_66" formatted="false">"Add photo to pack "</string>
+    <string name="hp_edit_67" formatted="false">"Edit"</string>
+    <string name="hp_delete_68" formatted="false">"Delete"</string>
+    <string name="hp_edit_pack_69" formatted="false">"Edit pack "</string>
+    <string name="hp_delete_pack_70" formatted="false">"Delete pack "</string>
+    <string name="hp_scan_71" formatted="false">"Scan"</string>
+    <string name="hp_scan_code_for_pack_72" formatted="false">"Scan code for pack "</string>
+    <string name="hp_new_pack_manually_73" formatted="false">"New pack manually"</string>
+    <string name="hp_new_pack_by_photo_74" formatted="false">"New pack by photo"</string>
+    <string name="hp_scan_barcode_qr_or_data_matrix_75" formatted="false">"Scan barcode, QR or Data Matrix"</string>
+    <string name="hp_the_pack_and_its_photo_will_be_removed_from_stock_y_76" formatted="false">". The pack and its photo will be removed from stock. Your dose schedule won’t change."</string>
+    <string name="hp_pack_removed_from_stock_77" formatted="false">"Pack removed from stock"</string>
+    <string name="hp_couldn_t_delete_this_pack_open_it_again_78" formatted="false">"Couldn’t delete this pack. Open it again."</string>
+    <string name="hp_choose_pdf_photo_or_text_79" formatted="false">"Choose PDF, photo, or text"</string>
+    <string name="hp_paste_text_80" formatted="false">"Paste text"</string>
+    <string name="hp_use_current_schedule_81" formatted="false">"Use current schedule"</string>
+    <string name="hp_review_the_extracted_text_this_report_does_not_chan_82" formatted="false">"Review the extracted text. This report does not change doses, dates, or reminders."</string>
+    <string name="hp_medications_from_the_prescription_83" formatted="false">"Medications from the prescription"</string>
+    <string name="hp_review_prescription_text_84" formatted="false">"Review prescription text"</string>
+    <string name="hp_view_report_85" formatted="false">"View report"</string>
+    <string name="hp_no_text_found_paste_the_instructions_manually_86" formatted="false">"No text found. Paste the instructions manually."</string>
+    <string name="hp_check_the_stock_dosage_form_and_schedule_87" formatted="false">" — check the stock, dosage form, and schedule."</string>
+    <string name="hp_enough_for_the_course_remaining_88" formatted="false">"enough for the course; remaining: "</string>
+    <string name="hp_first_dose_not_covered_89" formatted="false">"first dose not covered: "</string>
+    <string name="hp_get_90" formatted="false">" · get "</string>
+    <string name="hp_units_to_finish_the_course_91" formatted="false">" units to finish the course"</string>
+    <string name="hp_matched_by_name_check_the_dosage_form_strength_and_92" formatted="false">"Matched by name. Check the dosage form, strength, and dates against your prescription. Add any missing medications manually."</string>
+    <string name="hp_no_confirmed_entries_to_compare_93" formatted="false">"No confirmed entries to compare."</string>
+    <string name="hp_to_buy_94" formatted="false">"To buy"</string>
+    <string name="hp_enough_in_stock_95" formatted="false">"Enough in stock"</string>
+    <string name="hp_needs_review_96" formatted="false">"Needs review"</string>
+    <string name="hp_medicine_cabinet_report_97" formatted="false">"Medicine cabinet report"</string>
+    <string name="hp_close_98" formatted="false">"Close"</string>
+    <string name="hp_copy_list_99" formatted="false">"Copy list"</string>
+    <string name="hp_shopping_list_100" formatted="false">"Shopping list"</string>
+    <string name="hp_from_photo_101" formatted="false">"From photo: "</string>
+    <string name="hp_units_check_against_the_pack_102" formatted="false">" units. Check against the pack."</string>
+    <string name="hp_enter_the_number_manually_if_it_wasn_t_recognized_103" formatted="false">"Enter the number manually if it wasn’t recognized."</string>
+    <string name="hp_schedule_104" formatted="false">"Schedule: "</string>
+    <string name="hp_only_add_the_same_strength_and_dosage_form_105" formatted="false">". Only add the same strength and dosage form."</string>
+    <string name="hp_units_in_a_full_pack_106" formatted="false">"Units in a full pack"</string>
+    <string name="hp_units_remaining_107" formatted="false">"Units remaining"</string>
+    <string name="hp_expires_mm_yyyy_or_dd_mm_yyyy_108" formatted="false">"Expires (MM.YYYY or DD.MM.YYYY)"</string>
+    <string name="hp_magnify_109" formatted="false">"Magnify"</string>
+    <string name="hp_magnify_the_expiry_date_on_the_pack_110" formatted="false">"Magnify the expiry date on the pack"</string>
+    <string name="hp_expiry_not_known_yet_111" formatted="false">"Expiry not known yet"</string>
+    <string name="hp_use_full_pack_quantity_112" formatted="false">"Use full pack quantity"</string>
+    <string name="hp_this_pack_will_be_added_to_your_stock_if_it_s_open_113" formatted="false">"This pack will be added to your stock. If it’s open, enter how many are left."</string>
+    <string name="hp_only_this_pack_will_change_no_new_entry_will_be_cre_114" formatted="false">"Only this pack will change. No new entry will be created."</string>
+    <string name="hp_new_pack_115" formatted="false">"New pack"</string>
+    <string name="hp_add_pack_116" formatted="false">"Add pack"</string>
+    <string name="hp_save_changes_117" formatted="false">"Save changes"</string>
+    <string name="hp_enter_the_expiry_date_or_mark_it_as_unknown_118" formatted="false">"Enter the expiry date or mark it as unknown"</string>
+    <string name="hp_the_codes_dont_match_rescan_one_pack_at_a_time_119" formatted="false">"The codes don’t match. Rescan one pack at a time."</string>
+    <string name="hp_this_pack_is_already_in_stock_120" formatted="false">"This pack is already in stock"</string>
+    <string name="hp_the_code_differs_from_this_pack_s_saved_code_check_121" formatted="false">"The code differs from this pack’s saved code. Check the packaging."</string>
+    <string name="hp_this_code_is_already_linked_to_another_entry_check_122" formatted="false">"This code is already linked to another entry. Check the name and strength."</string>
+    <string name="hp_check_the_pack_quantity_and_the_number_remaining_123" formatted="false">"Check the pack quantity and the number remaining"</string>
+    <string name="hp_expiry_marking_124" formatted="false">"Expiry marking"</string>
+    <string name="hp_couldn_t_open_the_camera_125" formatted="false">"Couldn’t open the camera"</string>
+    <string name="hp_expiry_date_pinch_to_zoom_126" formatted="false">"Expiry date · pinch to zoom"</string>
+    <string name="hp_couldn_t_open_the_pack_list_127" formatted="false">"Couldn’t open the pack list"</string>
+    <string name="hp_update_pack_128" formatted="false">"Update pack "</string>
+    <string name="hp_add_a_new_pack_129" formatted="false">"Add a new pack"</string>
+    <string name="hp_which_pack_is_this_code_for_130" formatted="false">"Which pack is this code for?"</string>
+    <string name="hp_take_a_close_up_of_the_code_131" formatted="false">"Take a close-up of the code"</string>
+    <string name="hp_choose_a_code_photo_132" formatted="false">"Choose a code photo"</string>
+    <string name="hp_take_a_photo_133" formatted="false">"Take a photo"</string>
+    <string name="hp_choose_from_gallery_134" formatted="false">"Choose from gallery"</string>
+    <string name="hp_enter_without_a_photo_135" formatted="false">"Enter without a photo"</string>
+    <string name="hp_new_pack_code_136" formatted="false">"New pack code"</string>
+    <string name="hp_code_for_pack_137" formatted="false">"Code for pack "</string>
+    <string name="hp_new_pack_photo_138" formatted="false">"New pack photo"</string>
+    <string name="hp_pack_photo_139" formatted="false">"Pack photo"</string>
+    <string name="hp_couldn_t_open_the_camera_or_gallery_140" formatted="false">"Couldn’t open the camera or gallery"</string>
+    <string name="hp_couldn_t_save_this_photo_try_a_different_image_141" formatted="false">"Couldn’t save this photo. Try a different image."</string>
+    <string name="hp_photo_saved_the_stock_count_didn_t_change_142" formatted="false">"Photo saved. The stock count didn’t change."</string>
+    <string name="hp_couldn_t_attach_the_photo_to_this_pack_143" formatted="false">"Couldn’t attach the photo to this pack"</string>
+    <string name="hp_couldn_t_open_the_expiry_photo_144" formatted="false">"Couldn’t open the expiry photo"</string>
+    <string name="hp_reading_prescription_145" formatted="false">"Reading prescription"</string>
+    <string name="hp_this_file_is_processed_on_your_phone_146" formatted="false">"This file is processed on your phone."</string>
+    <string name="hp_couldn_t_read_this_file_147" formatted="false">"Couldn’t read this file"</string>
+    <string name="hp_no_photo_received_148" formatted="false">"No photo received"</string>
+    <string name="hp_couldn_t_open_the_photo_149" formatted="false">"Couldn’t open the photo"</string>
+    <string name="hp_frame_the_entire_code_leaving_a_small_margin_around_150" formatted="false">"Frame the entire code, leaving a small margin around it."</string>
+    <string name="hp_drag_the_corners_around_the_box_keep_the_printed_te_151" formatted="false">"Drag the corners around the box. Keep the printed text inside the frame."</string>
+    <string name="hp_keep_the_whole_photo_152" formatted="false">"Keep the whole photo"</string>
+    <string name="hp_select_the_code_in_the_photo_153" formatted="false">"Select the code in the photo"</string>
+    <string name="hp_crop_pack_photo_154" formatted="false">"Crop pack photo"</string>
+    <string name="hp_done_155" formatted="false">"Done"</string>
+    <string name="hp_reading_the_code_on_your_phone_156" formatted="false">"Reading the code on your phone…"</string>
+    <string name="hp_saving_photo_157" formatted="false">"Saving photo…"</string>
+    <string name="hp_reading_pack_quantity_158" formatted="false">"Reading pack quantity…"</string>
+    <string name="hp_code_not_recognized_159" formatted="false">"Code not recognized"</string>
+    <string name="hp_select_the_code_in_this_photo_or_take_a_closer_one_160" formatted="false">"Select the code in this photo or take a closer one without glare."</string>
+    <string name="hp_select_code_161" formatted="false">"Select code"</string>
+    <string name="hp_enter_manually_162" formatted="false">"Enter manually"</string>
+    <string name="hp_retake_163" formatted="false">"Retake"</string>
+    <string name="hp_this_photo_is_unavailable_on_this_phone_164" formatted="false">"This photo is unavailable on this phone"</string>
+    <string name="hp_the_pdf_is_password_protected_or_unavailable_choose_165" formatted="false">"The PDF is password-protected or unavailable. Choose an unencrypted file or paste the text."</string>
+    <string name="hp_choose_a_pdf_up_to_20_mb_and_20_pages_or_paste_the_166" formatted="false">"Choose a PDF up to 20 MB and 20 pages, or paste the instructions."</string>
+    <string name="hp_check_that_the_file_opens_on_your_phone_you_can_try_167" formatted="false">"Check that the file opens on your phone. You can try another PDF, a photo, or paste the text."</string>
+    <string name="hp_next_dose_on_the_lock_screen_174" formatted="false">"Next dose on the lock screen"</string>
+    <string name="hp_a_quiet_card_with_the_time_and_a_generic_message_no_175" formatted="false">"A quiet card with the time and a generic message. No medication names or doses."</string>
+    <string name="hp_turn_off_this_card_176" formatted="false">"Turn off this card"</string>
+    <string name="hp_dose_time_in_now_bar_177" formatted="false">"Dose time in Now Bar"</string>
+    <string name="hp_from_20_minutes_before_to_20_minutes_after_a_dose_n_178" formatted="false">"From 20 minutes before to 20 minutes after a dose. No medication names or doses. Regular reminders are separate."</string>
+    <string name="hp_allow_live_notifications_179" formatted="false">"Allow live notifications"</string>
+    <string name="hp_dose_reminders_180" formatted="false">"Dose reminders"</string>
+    <string name="hp_sound_and_vibration_for_scheduled_doses_181" formatted="false">"Sound and vibration for scheduled doses"</string>
+    <string name="hp_open_reminder_182" formatted="false">"Open reminder"</string>
+    <string name="hp_notification_test_183" formatted="false">"Notification test"</string>
+    <string name="hp_the_test_worked_this_isn_t_a_dose_reminder_184" formatted="false">"The test worked. This isn’t a dose reminder."</string>
+    <string name="hp_nothing_scheduled_for_this_day_185" formatted="false">"Nothing scheduled for this day."</string>
+    <string name="hp_next_day_186" formatted="false">"Next day"</string>
+    <string name="hp_previous_day_187" formatted="false">"Previous day"</string>
+    <string name="hp_hidden_188" formatted="false">"Hidden"</string>
+    <string name="hp_show_medication_names_189" formatted="false">"Show medication names"</string>
+    <string name="hp_hide_medication_names_190" formatted="false">"Hide medication names"</string>
+    <string name="hp_names_hidden_191" formatted="false">"Names hidden"</string>
+    <string name="hp_names_visible_192" formatted="false">"Names visible"</string>
+    <string name="hp_medication_schedule_193" formatted="false">"Medication schedule"</string>
+    <string name="hp_schedule_194" formatted="false">"Schedule"</string>
+    <string name="hp_all_entries_195" formatted="false">"All entries"</string>
+    <string name="hp_cabinet_196" formatted="false">"Cabinet"</string>
+    <string name="hp_reminders_aren_t_ready_197" formatted="false">"Reminders aren’t ready"</string>
+    <string name="hp_allow_notifications_and_exact_alarms_to_receive_on_198" formatted="false">"Allow notifications and exact alarms to receive on-time reminders."</string>
+    <string name="hp_allow_notifications_199" formatted="false">"Allow notifications"</string>
+    <string name="hp_allow_exact_alarms_200" formatted="false">"Allow exact alarms"</string>
+    <string name="hp_reminders_are_off_201" formatted="false">"Reminders are off"</string>
+    <string name="hp_today_202" formatted="false">"Today"</string>
+    <string name="hp_tomorrow_203" formatted="false">"Tomorrow"</string>
+    <string name="hp_yesterday_204" formatted="false">"Yesterday"</string>
+    <string name="hp_entries_and_drafts_205" formatted="false">"Entries and drafts"</string>
+    <string name="hp_review_drafts_206" formatted="false">"Review drafts · "</string>
+    <string name="hp_add_dose_207" formatted="false">"＋ Add dose"</string>
+    <string name="hp_happy_pills_on_github_208" formatted="false">"Happy Pills on GitHub ↗"</string>
+    <string name="hp_no_browser_available_209" formatted="false">"No browser available"</string>
+    <string name="hp_test_notification_210" formatted="false">"Test notification"</string>
+    <string name="hp_allow_notifications_first_211" formatted="false">"Allow notifications first"</string>
+    <string name="hp_this_isn_t_a_dose_reminder_exact_alarms_aren_t_enab_212" formatted="false">"This isn’t a dose reminder. Exact alarms aren’t enabled yet."</string>
+    <string name="hp_test_notification_in_8_seconds_213" formatted="false">"Test notification in 8 seconds"</string>
+    <string name="hp_illustrations_are_for_reference_only_check_the_medi_214" formatted="false">"Illustrations are for reference only. Check the medication and dose against the pack and prescription."</string>
+    <string name="hp_morning_215" formatted="false">"Morning"</string>
+    <string name="hp_lunch_216" formatted="false">"Lunch"</string>
+    <string name="hp_dinner_217" formatted="false">"Dinner"</string>
+    <string name="hp_bedtime_218" formatted="false">"Bedtime"</string>
+    <string name="hp_before_12_00_219" formatted="false">"Before 12:00"</string>
+    <string name="hp_from_22_00_220" formatted="false">"From 22:00"</string>
+    <string name="hp_next_dose_221" formatted="false">"Next dose  ·  "</string>
+    <string name="hp_next_dose_222" formatted="false">"Next dose "</string>
+    <string name="hp_go_to_medications_223" formatted="false">". Go to medications."</string>
+    <string name="hp_next_224" formatted="false">"  ·  next"</string>
+    <string name="hp_taken_225" formatted="false">"Taken · "</string>
+    <string name="hp_expand_226" formatted="false">". Expand"</string>
+    <string name="hp_collapse_227" formatted="false">". Collapse"</string>
+    <string name="hp_taken_228" formatted="false">"Taken"</string>
+    <string name="hp_taken_229" formatted="false">"  ·  Taken"</string>
+    <string name="hp_draft_no_reminders_230" formatted="false">"DRAFT · NO REMINDERS"</string>
+    <string name="hp_undo_231" formatted="false">"Undo"</string>
+    <string name="hp_mark_taken_232" formatted="false">"Mark taken"</string>
+    <string name="hp_course_end_233" formatted="false">"Course end"</string>
+    <string name="hp_edit_the_date_manually_234" formatted="false">". Edit the date manually"</string>
+    <string name="hp_the_last_day_can_t_be_earlier_than_the_first_dose_235" formatted="false">"The last day can’t be earlier than the first dose"</string>
+    <string name="hp_couldn_t_save_the_date_236" formatted="false">"Couldn’t save the date"</string>
+    <string name="hp_couldn_t_change_the_course_end_date_237" formatted="false">"Couldn’t change the course end date"</string>
+    <string name="hp_end_of_course_238" formatted="false">"End of course"</string>
+    <string name="hp_choose_a_date_manually_239" formatted="false">"Choose a date manually"</string>
+    <string name="hp_paste_prescription_instructions_240" formatted="false">"Paste prescription instructions"</string>
+    <string name="hp_choose_a_pdf_or_photo_of_the_prescription_241" formatted="false">"Choose a PDF or photo of the prescription"</string>
+    <string name="hp_text_recognition_runs_on_your_phone_242" formatted="false">"Text recognition runs on your phone."</string>
+    <string name="hp_keep_only_the_instruction_for_this_medication_check_243" formatted="false">"Keep only the instruction for this medication. Check the numbers. Nothing changes until you confirm."</string>
+    <string name="hp_enter_manually_244" formatted="false">"Enter manually"</string>
+    <string name="hp_find_date_245" formatted="false">"Find date"</string>
+    <string name="hp_no_clear_date_found_clarify_the_instructions_or_sel_246" formatted="false">"No clear date found. Clarify the instructions or select a date manually."</string>
+    <string name="hp_confirm_the_course_end_247" formatted="false">"Confirm the course end"</string>
+    <string name="hp_nproposed_last_dose_date_248" formatted="false">"\nProposed last dose date: "</string>
+    <string name="hp_check_it_against_your_prescription_249" formatted="false">". Check it against your prescription."</string>
+    <string name="hp_confirm_250" formatted="false">"Confirm"</string>
+    <string name="hp_last_dose_date_inclusive_251" formatted="false">"Last dose date (inclusive)"</string>
+    <string name="hp_no_end_date_252" formatted="false">"No end date"</string>
+    <string name="hp_remove_the_end_date_253" formatted="false">"Remove the end date?"</string>
+    <string name="hp_doses_will_continue_to_repeat_until_you_set_a_new_e_254" formatted="false">"Doses will continue to repeat until you set a new end date."</string>
+    <string name="hp_remove_date_255" formatted="false">"Remove date"</string>
+    <string name="hp_quantity_dose_e_g_1_tablet_10_mg_256" formatted="false">"Quantity / dose (e.g. 1 tablet · 10 mg)"</string>
+    <string name="hp_time_hh_mm_257" formatted="false">"Time · HH:MM"</string>
+    <string name="hp_from_yyyy_mm_dd_optional_258" formatted="false">"From · YYYY-MM-DD (optional)"</string>
+    <string name="hp_through_yyyy_mm_dd_inclusive_259" formatted="false">"Through · YYYY-MM-DD (inclusive)"</string>
+    <string name="hp_note_260" formatted="false">"Note"</string>
+    <string name="hp_enable_confirmed_reminder_261" formatted="false">"Enable confirmed reminder"</string>
+    <string name="hp_new_dose_262" formatted="false">"New dose"</string>
+    <string name="hp_edit_dose_263" formatted="false">"Edit dose"</string>
+    <string name="hp_save_264" formatted="false">"Save"</string>
+    <string name="hp_enter_a_name_265" formatted="false">"Enter a name"</string>
+    <string name="hp_check_and_enter_the_quantity_or_dose_266" formatted="false">"Check and enter the quantity or dose"</string>
+    <string name="hp_enter_a_time_e_g_07_00_267" formatted="false">"Enter a time, e.g. 07:00"</string>
+    <string name="hp_check_the_date_format_and_order_268" formatted="false">"Check the date format and order"</string>
+    <string name="hp_change_the_course_end_separately_to_update_all_its_269" formatted="false">"Change the course end separately to update all its doses."</string>
+    <string name="stock_now">In stock: %1$d</string>
+    <string name="course_need">Still need %1$d to finish the course</string>
+    <string name="course_exact">Exactly enough for the course</string>
+    <string name="course_extra">Enough for the course · %1$d left over</string>
+    <string name="course_date_missing">No end date set. The course total can’t be calculated.</string>
+    <string name="stock_next_missing">First dose not covered: %1$s</string>
+    <string name="stock_review">Check the current quantity and make sure the pack matches the prescribed strength.</string>
+    <string name="stock_back">‹ Cabinet</string>
+    <string name="stock_from_prescription">Your confirmed schedule</string>
+    <string name="stock_through">Through %1$s</string>
+    <string name="stock_packs">Packs and expiration dates</string>
+    <string name="pack_left">left: %1$d</string>
+    <string name="stock_reference">Medication details</string>
+    <string name="stock_scan_first">Scan a pack’s barcode to find its official catalog entry.</string>
+    <string name="stock_catalog_loading">Checking the offline catalog…</string>
+    <string name="stock_open_grls">Ministry of Health drug register ↗</string>
+    <string name="stock_mdlp_source">MDLP data source ↗</string>
+    <string name="stock_catalog_unavailable">The offline catalog is unavailable.</string>
+    <string name="stock_gtin_missing">No unambiguous entry for GTIN %1$s.</string>
+    <string name="stock_reg_and_gtin">Registration: %1$s · GTIN %2$s</string>
+    <string name="stock_catalog_date">MDLP snapshot: 17 Dec 2026. Package expiry comes from the pack, not the catalog.</string>
+    <string name="stock_gtin">Product barcode · GTIN %1$s</string>
+    <string name="stock_primary_count">Units in the primary pack (catalog): %1$s</string>
+    <string name="stock_primary_size">Primary pack weight / volume (catalog): %1$s</string>
+    <string name="catalog_snapshot">Catalog snapshot: %1$s. The pack’s expiration date comes from its label.</string>
+    <string name="pack_trade">Pack product name</string>
+    <string name="pack_strength">Pack strength (not your dose)</string>
+    <string name="pack_form">Dosage form</string>
+    <string name="pack_manufacturer">Manufacturer</string>
+    <string name="pack_fields_optional">Edit pack details (optional)</string>
+    <string name="catalog_field_long">Use no more than 440 characters.</string>
+    <string name="catalog_match_pack">Pack %1$d: no differences in comparable fields.</string>
+    <string name="catalog_compare_pack">Pack %1$d · Review differences</string>
+    <string name="catalog_before">Yours: %1$s</string>
+    <string name="catalog_not_entered">not entered</string>
+    <string name="catalog_official">Catalog: %1$s</string>
+    <string name="catalog_check_size">The listed pack size is below your recorded count. Check the physical pack before editing.</string>
+    <string name="catalog_choose_changes">Review and choose what to replace</string>
+    <string name="catalog_accept_selected">Apply selected</string>
+    <string name="catalog_confirm_scope">Your values take priority. Only the fields you select will change. Notes, expiry, actual stock, doses, and reminders stay as they are.</string>
+    <string name="catalog_pack_changed">The pack has changed. Open the comparison again.</string>
+    <string name="catalog_settings">Medication catalog</string>
+    <string name="catalog_network_scope">Checks use an unmetered connection and download only the public catalog. Nothing from your cabinet is sent.</string>
+    <string name="catalog_weekly">Every week</string>
+    <string name="catalog_monthly">Every month</string>
+    <string name="catalog_manual">Only when I ask</string>
+    <string name="catalog_check_now">Check for updates</string>
+    <string name="catalog_queued">Queued. Android will check when an unmetered network is available.</string>
+    <string name="catalog_refresh_failed">Couldn’t update. The previous catalog is still available.</string>
+    <string name="catalog_not_checked">No online check yet. The local catalog is available.</string>
+    <string name="catalog_last_checked">Last successful check: %1$s</string>
+    <string name="audit_title">Medicine cabinet check</string>
+    <string name="audit_body">Monthly reminder to look through your medicine cabinet</string>
+    <string name="audit_toggle">Monthly cabinet check reminder</string>
+    <string-array name="audit_lines">
+        <item>Detective Capsule is on the case: which pack is hiding its expiry date?</item>
+        <item>The capsule has a clipboard. The cabinet has some explaining to do.</item>
+        <item>Tick-tock. Check the dates before the dates catch up with the cabinet.</item>
+        <item>The capsule circled today on the calendar. Guess who’s getting a cabinet inspection?</item>
+        <item>Number crunching, capsule style: do the packs add up?</item>
+        <item>Tea for you, a cabinet check for the capsule. Fair deal?</item>
+        <item>The capsule brought a tiny kit. Time to see what’s actually in yours.</item>
+        <item>A little note from the capsule: the back of the shelf misses you.</item>
+        <item>The capsule has a ruler. No, we’re not measuring pills. Just checking what’s left.</item>
+        <item>A gold star from the capsule for finding a pack before it becomes an antique.</item>
+    </string-array>
+    <string name="stock_back_accessible">Back to medicine cabinet</string>
+<string name="pack_in_use">In use</string><string name="pack_added_on">Added %1$s</string><string name="stock_until_dose">Stock covers the dose at %1$s</string><string name="course_set_end">Set end date</string>    <string name="pack_collapse_all">Collapse all</string>
+    <string name="pack_expand_all">Expand all</string>
+    <string name="pack_drag_hint">Hold, then drag to reorder. Hold a little longer for pack options.</string>
+    <string name="pack_expired_badge">Expired</string>
+    <string name="pack_use_now">Use this pack</string>
+    <string name="pack_use_unavailable">This pack has no usable stock. Check the quantity and expiry.</string>
+    <string name="pack_grip">Pack %1$d: reorder or choose</string>
+    <string name="pack_move_up">Move pack up</string>
+    <string name="pack_move_down">Move pack down</string>
+    <string name="pack_order_not_saved">Could not save pack order. Please try again.</string>
+    <string name="pack_use_question">Use this pack first?</string>
+    <string name="pack_use_body">Pack %1$d will move to the top and be used first. Your schedule and past doses won’t change.</string>
+    <string name="pack_already_active">Already in use</string>
+    <string name="pack_already_active_body">This pack is already the first one used.</string>
+    <string name="pill_ok">OK</string>
+    <string name="pill_shape_title">Pill shape</string>
+</resources>

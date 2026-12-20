@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings" formatted="false">"Настройки"</string>
+    <string name="language" formatted="false">"Язык"</string>
+    <string name="theme" formatted="false">"Тема"</string>
+    <string name="follow_system" formatted="false">"Как в системе"</string>
+    <string name="russian" formatted="false">"Русский"</string>
+    <string name="english" formatted="false">"English"</string>
+    <string name="light" formatted="false">"Светлая"</string>
+    <string name="dark" formatted="false">"Тёмная"</string>
+    <string name="forget" formatted="false">"Не забудь"</string>
+    <string name="code_conflict" formatted="false">"Штрихкод и Data Matrix противоречат друг другу."</string>
+    <string name="qr_read" formatted="false">"QR прочитан. Ссылки не открываем; данные упаковки введи вручную."</string>
+    <string name="barcode" formatted="false">"Штрихкод"</string>
+    <string name="barcode_and_dm" formatted="false">"Штрихкод + Data Matrix"</string>
+    <string name="recognized" formatted="false">" распознан"</string>
+    <string name="code_review" formatted="false">"\nСверь с упаковкой. Название и дозу код не меняет."</string>
+    <string name="crop_hint" formatted="false">"Фото в рамке обрезки. Перетащи углы рамки или сдвинь её целиком."</string>
+    <string name="time_ranges_noon" formatted="false">"до 12:00"</string>
+    <string name="hp_not_specified_0" formatted="false">"Не указана"</string>
+    <string name="hp_round_1" formatted="false">"Круглая"</string>
+    <string name="hp_oval_2" formatted="false">"Овальная"</string>
+    <string name="hp_cream_colored_capsule_3" formatted="false">"Капсула кремовая"</string>
+    <string name="hp_pink_oval_4" formatted="false">"Овальная розовая"</string>
+    <string name="hp_small_round_5" formatted="false">"Маленькая круглая"</string>
+    <string name="hp_scored_round_6" formatted="false">"Круглая с риской"</string>
+    <string name="hp_large_almond_shaped_7" formatted="false">"Крупная миндалевидная"</string>
+    <string name="hp_pale_pink_oval_8" formatted="false">"Светло-розовая овальная"</string>
+    <string name="hp_pause_reminders_9" formatted="false">"Пауза напоминаний"</string>
+    <string name="hp_enable_reminders_10" formatted="false">"Включить напоминания"</string>
+    <string name="hp_enable_reminders_11" formatted="false">"Включить напоминания?"</string>
+    <string name="hp_you_ll_get_notifications_for_the_confirmed_schedule_12" formatted="false">"По подтверждённому расписанию будут приходить уведомления."</string>
+    <string name="hp_cancel_13" formatted="false">"Отмена"</string>
+    <string name="hp_enable_14" formatted="false">"Включить"</string>
+    <string name="hp_save_a_backup_15" formatted="false">"Сохранить резервную копию"</string>
+    <string name="hp_open_a_backup_16" formatted="false">"Открыть резервную копию"</string>
+    <string name="hp_backup_saved_the_file_contains_private_information_17" formatted="false">"Копия сохранена. Файл содержит личные сведения."</string>
+    <string name="hp_extend_the_schedule_18" formatted="false">"Дополнить расписание"</string>
+    <string name="hp_review_backup_19" formatted="false">"Проверить копию"</string>
+    <string name="hp_entries_after_import_20" formatted="false">"Записи после переноса: "</string>
+    <string name="hp_your_stock_and_dose_history_will_be_kept_reminders_21" formatted="false">". Твой текущий запас и отметки сохранятся. Напоминания останутся выключены."</string>
+    <string name="hp_entries_22" formatted="false">"Записи: "</string>
+    <string name="hp_packs_23" formatted="false">". Упаковки: "</string>
+    <string name="hp_dose_marks_24" formatted="false">". Отметки: "</string>
+    <string name="hp_notifications_will_stay_off_25" formatted="false">". Уведомления останутся выключены."</string>
+    <string name="hp_extend_26" formatted="false">"Дополнить"</string>
+    <string name="hp_import_27" formatted="false">"Импортировать"</string>
+    <string name="hp_the_data_has_changed_open_the_backup_again_28" formatted="false">"Данные изменились. Открой копию заново."</string>
+    <string name="hp_couldn_t_save_the_backup_29" formatted="false">"Не удалось сохранить копию"</string>
+    <string name="hp_couldn_t_open_the_backup_the_format_or_schedule_doe_30" formatted="false">"Копия не открыта. Формат или расписание не совпадают; текущие записи сохранены."</string>
+    <string name="hp_name_31" formatted="false">"Название"</string>
+    <string name="hp_medication_name_32" formatted="false">"Название препарата"</string>
+    <string name="hp_add_a_medication_to_stock_33" formatted="false">"Добавить упаковку"</string>
+    <string name="hp_add_34" formatted="false">"Добавить"</string>
+    <string name="hp_enter_a_name_35" formatted="false">"Нужно название"</string>
+    <string name="hp_mmm_d_at_hh_mm_36" formatted="false">"dd.MM \'в\' HH:mm"</string>
+    <string name="hp_running_low_39" formatted="false">"Заканчивается: "</string>
+    <string name="hp_not_enough_for_the_next_full_dose_40" formatted="false">"Запаса не хватает на следующий полный приём."</string>
+    <string name="hp_last_full_dose_41" formatted="false">"Последний полный приём: "</string>
+    <string name="hp_pack_expired_42" formatted="false">"Срок годности истёк"</string>
+    <string name="hp_pack_43" formatted="false">"Упаковка: "</string>
+    <string name="hp_it_no_longer_counts_toward_your_stock_44" formatted="false">". Она не учитывается в запасе."</string>
+    <string name="hp_my_medicine_cabinet_45" formatted="false">"Моя аптечка"</string>
+    <string name="hp_get_a_reminder_24_hours_before_the_last_full_dose_y_46" formatted="false">"По подтверждённому расписанию напомним за 24 часа до последнего полного приёма из запаса."</string>
+    <string name="hp_add_medication_47" formatted="false">"＋ Добавить лекарство"</string>
+    <string name="hp_prescription_report_48" formatted="false">"Отчёт по выписке"</string>
+    <string name="hp_available_according_to_your_dose_history_49" formatted="false">"В наличии по отметкам: "</string>
+    <string name="hp_units_50" formatted="false">" шт."</string>
+    <string name="hp_previously_recorded_51" formatted="false">"Записано ранее: "</string>
+    <string name="hp_stock_not_entered_52" formatted="false">"Остаток ещё не указан"</string>
+    <string name="hp_no_confirmed_schedule_stock_only_53" formatted="false">"Нет однозначной схемы приёма · храним запас без прогноза"</string>
+    <string name="hp_check_the_current_quantity_to_enable_automatic_fore_54" formatted="false">"Сверь фактический остаток, чтобы включить автоматический прогноз"</string>
+    <string name="hp_course_complete_55" formatted="false">"Курс завершён"</string>
+    <string name="hp_enough_for_the_course_56" formatted="false">"Хватает до конца курса · "</string>
+    <string name="hp_remaining_57" formatted="false">" · остаток "</string>
+    <string name="hp_not_enough_for_the_next_full_dose_58" formatted="false">"Запаса не хватает на следующий полный приём"</string>
+    <string name="hp_nfirst_dose_not_covered_59" formatted="false">"\nНе хватит к "</string>
+    <string name="hp_pack_60" formatted="false">"Упаковка "</string>
+    <string name="hp_expired_61" formatted="false">"срок истёк "</string>
+    <string name="hp_expiry_not_entered_62" formatted="false">"срок не указан"</string>
+    <string name="hp_expires_63" formatted="false">"до "</string>
+    <string name="hp_open_archived_photo_64" formatted="false">"Открыть архивное фото"</string>
+    <string name="hp_view_photo_65" formatted="false">"Посмотреть фото"</string>
+    <string name="hp_add_photo_to_pack_66" formatted="false">"Добавить фото к упаковке "</string>
+    <string name="hp_edit_67" formatted="false">"Изменить"</string>
+    <string name="hp_delete_68" formatted="false">"Удалить"</string>
+    <string name="hp_edit_pack_69" formatted="false">"Изменить упаковку "</string>
+    <string name="hp_delete_pack_70" formatted="false">"Удалить упаковку "</string>
+    <string name="hp_scan_71" formatted="false">"Код"</string>
+    <string name="hp_scan_code_for_pack_72" formatted="false">"Сканировать код упаковки "</string>
+    <string name="hp_new_pack_manually_73" formatted="false">"Новая пачка вручную"</string>
+    <string name="hp_new_pack_by_photo_74" formatted="false">"Новая пачка по фото"</string>
+    <string name="hp_scan_barcode_qr_or_data_matrix_75" formatted="false">"Сканировать штрихкод, QR или Data Matrix"</string>
+    <string name="hp_the_pack_and_its_photo_will_be_removed_from_stock_y_76" formatted="false">". Упаковка и её фото будут удалены из аптечки. Расписание приёма не изменится."</string>
+    <string name="hp_pack_removed_from_stock_77" formatted="false">"Упаковка удалена из запаса"</string>
+    <string name="hp_couldn_t_delete_this_pack_open_it_again_78" formatted="false">"Не удалось удалить упаковку. Открой её снова."</string>
+    <string name="hp_choose_pdf_photo_or_text_79" formatted="false">"Выбрать PDF, фото или текст"</string>
+    <string name="hp_paste_text_80" formatted="false">"Вставить текст"</string>
+    <string name="hp_use_current_schedule_81" formatted="false">"По текущему расписанию"</string>
+    <string name="hp_review_the_extracted_text_this_report_does_not_chan_82" formatted="false">"Сверь распознанный текст. Выписка не изменяет дозы, даты и напоминания."</string>
+    <string name="hp_medications_from_the_prescription_83" formatted="false">"Лекарства из выписки"</string>
+    <string name="hp_review_prescription_text_84" formatted="false">"Сверить текст выписки"</string>
+    <string name="hp_view_report_85" formatted="false">"Открыть отчёт"</string>
+    <string name="hp_no_text_found_paste_the_instructions_manually_86" formatted="false">"Не найден текст. Вставь назначения вручную."</string>
+    <string name="hp_check_the_stock_dosage_form_and_schedule_87" formatted="false">" — проверь остаток, форму и схему."</string>
+    <string name="hp_enough_for_the_course_remaining_88" formatted="false">"хватает до конца курса; остаток "</string>
+    <string name="hp_first_dose_not_covered_89" formatted="false">"не хватит к "</string>
+    <string name="hp_get_90" formatted="false">" · докупить "</string>
+    <string name="hp_units_to_finish_the_course_91" formatted="false">" шт. до конца курса"</string>
+    <string name="hp_matched_by_name_check_the_dosage_form_strength_and_92" formatted="false">"Сопоставление по названию. Сверь форму, дозировку и даты с выпиской. Позиции, которых ещё нет в приложении, добавляются вручную."</string>
+    <string name="hp_no_confirmed_entries_to_compare_93" formatted="false">"Нет подтверждённых записей для сравнения."</string>
+    <string name="hp_to_buy_94" formatted="false">"Докупить"</string>
+    <string name="hp_enough_in_stock_95" formatted="false">"Запаса хватает"</string>
+    <string name="hp_needs_review_96" formatted="false">"Нужно уточнить"</string>
+    <string name="hp_medicine_cabinet_report_97" formatted="false">"Отчёт аптечки"</string>
+    <string name="hp_close_98" formatted="false">"Закрыть"</string>
+    <string name="hp_copy_list_99" formatted="false">"Скопировать список"</string>
+    <string name="hp_shopping_list_100" formatted="false">"Список покупок"</string>
+    <string name="hp_from_photo_101" formatted="false">"С фото: "</string>
+    <string name="hp_units_check_against_the_pack_102" formatted="false">" шт. Сверь с упаковкой."</string>
+    <string name="hp_enter_the_number_manually_if_it_wasn_t_recognized_103" formatted="false">"Введи число вручную, если его не удалось прочитать."</string>
+    <string name="hp_schedule_104" formatted="false">"Схема: "</string>
+    <string name="hp_only_add_the_same_strength_and_dosage_form_105" formatted="false">". Добавляй только упаковку той же дозировки и формы."</string>
+    <string name="hp_units_in_a_full_pack_106" formatted="false">"Количество в полной пачке, шт."</string>
+    <string name="hp_units_remaining_107" formatted="false">"Фактический остаток, шт."</string>
+    <string name="hp_expires_mm_yyyy_or_dd_mm_yyyy_108" formatted="false">"Годен до (ММ.ГГГГ или ДД.ММ.ГГГГ)"</string>
+    <string name="hp_magnify_109" formatted="false">"Лупа"</string>
+    <string name="hp_magnify_the_expiry_date_on_the_pack_110" formatted="false">"Лупа для чтения срока годности на упаковке"</string>
+    <string name="hp_expiry_not_known_yet_111" formatted="false">"Срок пока неизвестен"</string>
+    <string name="hp_use_full_pack_quantity_112" formatted="false">"Взять полное количество"</string>
+    <string name="hp_this_pack_will_be_added_to_your_stock_if_it_s_open_113" formatted="false">"Новая пачка прибавится к запасу. Для открытой укажи остаток на сейчас."</string>
+    <string name="hp_only_this_pack_will_change_no_new_entry_will_be_cre_114" formatted="false">"Изменится только эта упаковка, новая запись не появится."</string>
+    <string name="hp_new_pack_115" formatted="false">"Новая пачка"</string>
+    <string name="hp_add_pack_116" formatted="false">"Добавить пачку"</string>
+    <string name="hp_save_changes_117" formatted="false">"Сохранить изменения"</string>
+    <string name="hp_enter_the_expiry_date_or_mark_it_as_unknown_118" formatted="false">"Укажи срок или отметь, что он неизвестен"</string>
+    <string name="hp_the_codes_dont_match_rescan_one_pack_at_a_time_119" formatted="false">"Коды относятся к разным упаковкам. Пересними одну упаковку."</string>
+    <string name="hp_this_pack_is_already_in_stock_120" formatted="false">"Эта упаковка уже добавлена"</string>
+    <string name="hp_the_code_differs_from_this_pack_s_saved_code_check_121" formatted="false">"Код отличается от кода этой пачки. Проверь упаковку."</string>
+    <string name="hp_this_code_is_already_linked_to_another_entry_check_122" formatted="false">"Этот код уже связан с другой записью. Проверь название и дозировку."</string>
+    <string name="hp_check_the_pack_quantity_and_the_number_remaining_123" formatted="false">"Проверь количество в пачке и фактический остаток"</string>
+    <string name="hp_expiry_marking_124" formatted="false">"Маркировка срока годности"</string>
+    <string name="hp_couldn_t_open_the_camera_125" formatted="false">"Не удалось открыть камеру"</string>
+    <string name="hp_expiry_date_pinch_to_zoom_126" formatted="false">"Срок годности · увеличь двумя пальцами"</string>
+    <string name="hp_couldn_t_open_the_pack_list_127" formatted="false">"Не удалось открыть список упаковок"</string>
+    <string name="hp_update_pack_128" formatted="false">"Обновить упаковку "</string>
+    <string name="hp_add_a_new_pack_129" formatted="false">"Добавить новую пачку"</string>
+    <string name="hp_which_pack_is_this_code_for_130" formatted="false">"К какой пачке относится код?"</string>
+    <string name="hp_take_a_close_up_of_the_code_131" formatted="false">"Снять код крупным планом"</string>
+    <string name="hp_choose_a_code_photo_132" formatted="false">"Код с фото из галереи"</string>
+    <string name="hp_take_a_photo_133" formatted="false">"Сфотографировать"</string>
+    <string name="hp_choose_from_gallery_134" formatted="false">"Выбрать из галереи"</string>
+    <string name="hp_enter_without_a_photo_135" formatted="false">"Ввести без фото"</string>
+    <string name="hp_new_pack_code_136" formatted="false">"Код новой пачки"</string>
+    <string name="hp_code_for_pack_137" formatted="false">"Код упаковки "</string>
+    <string name="hp_new_pack_photo_138" formatted="false">"Фото новой упаковки"</string>
+    <string name="hp_pack_photo_139" formatted="false">"Фото упаковки"</string>
+    <string name="hp_couldn_t_open_the_camera_or_gallery_140" formatted="false">"Не удалось открыть камеру или галерею"</string>
+    <string name="hp_couldn_t_save_this_photo_try_a_different_image_141" formatted="false">"Не удалось сохранить фото. Попробуй другое изображение."</string>
+    <string name="hp_photo_saved_the_stock_count_didn_t_change_142" formatted="false">"Фото сохранено. Остаток не изменён."</string>
+    <string name="hp_couldn_t_attach_the_photo_to_this_pack_143" formatted="false">"Не удалось прикрепить фото к этой пачке"</string>
+    <string name="hp_couldn_t_open_the_expiry_photo_144" formatted="false">"Не удалось открыть снимок срока"</string>
+    <string name="hp_reading_prescription_145" formatted="false">"Читаем выписку"</string>
+    <string name="hp_this_file_is_processed_on_your_phone_146" formatted="false">"Файл обрабатывается на телефоне."</string>
+    <string name="hp_couldn_t_read_this_file_147" formatted="false">"Не удалось прочитать файл"</string>
+    <string name="hp_no_photo_received_148" formatted="false">"Фото не получено"</string>
+    <string name="hp_couldn_t_open_the_photo_149" formatted="false">"Не удалось открыть фото"</string>
+    <string name="hp_frame_the_entire_code_leaving_a_small_margin_around_150" formatted="false">"Обведи весь код, оставив немного свободного места по краям."</string>
+    <string name="hp_drag_the_corners_around_the_box_keep_the_printed_te_151" formatted="false">"Перетащи углы рамки по краям коробки. Оставь надписи внутри."</string>
+    <string name="hp_keep_the_whole_photo_152" formatted="false">"Оставить всё фото"</string>
+    <string name="hp_select_the_code_in_the_photo_153" formatted="false">"Выделить код на фото"</string>
+    <string name="hp_crop_pack_photo_154" formatted="false">"Обрезать фото упаковки"</string>
+    <string name="hp_done_155" formatted="false">"Готово"</string>
+    <string name="hp_reading_the_code_on_your_phone_156" formatted="false">"Распознаю код на телефоне…"</string>
+    <string name="hp_saving_photo_157" formatted="false">"Сохраняю фото…"</string>
+    <string name="hp_reading_pack_quantity_158" formatted="false">"Ищу количество таблеток…"</string>
+    <string name="hp_code_not_recognized_159" formatted="false">"Код не прочитан"</string>
+    <string name="hp_select_the_code_in_this_photo_or_take_a_closer_one_160" formatted="false">"Выдели код на этом снимке или повтори съёмку ближе, без бликов."</string>
+    <string name="hp_select_code_161" formatted="false">"Выделить код"</string>
+    <string name="hp_enter_manually_162" formatted="false">"Ввести вручную"</string>
+    <string name="hp_retake_163" formatted="false">"Переснять"</string>
+    <string name="hp_this_photo_is_unavailable_on_this_phone_164" formatted="false">"Фото недоступно на этом телефоне"</string>
+    <string name="hp_the_pdf_is_password_protected_or_unavailable_choose_165" formatted="false">"PDF защищён паролем или больше недоступен. Выбери незашифрованный файл или вставь его текст."</string>
+    <string name="hp_choose_a_pdf_up_to_20_mb_and_20_pages_or_paste_the_166" formatted="false">"Выбери PDF до 20 МБ и не более 20 страниц или вставь текст назначения."</string>
+    <string name="hp_check_that_the_file_opens_on_your_phone_you_can_try_167" formatted="false">"Проверь, что файл открывается на телефоне. Можно выбрать другой PDF, фото или вставить текст."</string>
+    <string name="hp_next_dose_on_the_lock_screen_174" formatted="false">"Ближайший приём на экране блокировки"</string>
+    <string name="hp_a_quiet_card_with_the_time_and_a_generic_message_no_175" formatted="false">"Тихая карточка перед приёмом; только время, без названий и дозировок"</string>
+    <string name="hp_turn_off_this_card_176" formatted="false">"Отключить карточку"</string>
+    <string name="hp_dose_time_in_now_bar_177" formatted="false">"Время приёма в Now Bar"</string>
+    <string name="hp_from_20_minutes_before_to_20_minutes_after_a_dose_n_178" formatted="false">"За 20 минут до и до 20 минут после приёма · только значок и время. Обычные напоминания отдельно."</string>
+    <string name="hp_allow_live_notifications_179" formatted="false">"Разрешить живые уведомления"</string>
+    <string name="hp_dose_reminders_180" formatted="false">"Время приёма"</string>
+    <string name="hp_sound_and_vibration_for_scheduled_doses_181" formatted="false">"Звук и вибрация для расписания приёма"</string>
+    <string name="hp_open_reminder_182" formatted="false">"Открой напоминание"</string>
+    <string name="hp_notification_test_183" formatted="false">"Проверка уведомлений"</string>
+    <string name="hp_the_test_worked_this_isn_t_a_dose_reminder_184" formatted="false">"Всё сработало. Это не напоминание о приёме."</string>
+    <string name="hp_nothing_scheduled_for_this_day_185" formatted="false">"На этот день записей нет."</string>
+    <string name="hp_next_day_186" formatted="false">"Следующий день"</string>
+    <string name="hp_previous_day_187" formatted="false">"Предыдущий день"</string>
+    <string name="hp_hidden_188" formatted="false">"Скрыто"</string>
+    <string name="hp_show_medication_names_189" formatted="false">"Показать названия лекарств"</string>
+    <string name="hp_hide_medication_names_190" formatted="false">"Скрыть названия лекарств"</string>
+    <string name="hp_names_hidden_191" formatted="false">"Названия скрыты"</string>
+    <string name="hp_names_visible_192" formatted="false">"Названия видны"</string>
+    <string name="hp_medication_schedule_193" formatted="false">"Расписание лекарств"</string>
+    <string name="hp_schedule_194" formatted="false">"Расписание"</string>
+    <string name="hp_all_entries_195" formatted="false">"Все записи"</string>
+    <string name="hp_cabinet_196" formatted="false">"Аптечка"</string>
+    <string name="hp_reminders_aren_t_ready_197" formatted="false">"Напоминания ещё не готовы"</string>
+    <string name="hp_allow_notifications_and_exact_alarms_to_receive_on_198" formatted="false">"Разреши уведомления и точные напоминания. Пока доступы выключены, расписание не звенит."</string>
+    <string name="hp_allow_notifications_199" formatted="false">"Разрешить уведомления"</string>
+    <string name="hp_allow_exact_alarms_200" formatted="false">"Разрешить точное время"</string>
+    <string name="hp_reminders_are_off_201" formatted="false">"Напоминания выключены"</string>
+    <string name="hp_today_202" formatted="false">"Сегодня"</string>
+    <string name="hp_tomorrow_203" formatted="false">"Завтра"</string>
+    <string name="hp_yesterday_204" formatted="false">"Вчера"</string>
+    <string name="hp_entries_and_drafts_205" formatted="false">"Записи и черновики"</string>
+    <string name="hp_review_drafts_206" formatted="false">"Проверить черновики · "</string>
+    <string name="hp_add_dose_207" formatted="false">"＋ Добавить приём"</string>
+    <string name="hp_happy_pills_on_github_208" formatted="false">"Happy Pills на GitHub ↗"</string>
+    <string name="hp_no_browser_available_209" formatted="false">"Браузер недоступен"</string>
+    <string name="hp_test_notification_210" formatted="false">"Проверить уведомление"</string>
+    <string name="hp_allow_notifications_first_211" formatted="false">"Сначала разреши уведомления"</string>
+    <string name="hp_this_isn_t_a_dose_reminder_exact_alarms_aren_t_enab_212" formatted="false">"Это не напоминание о приёме. Точное время пока не разрешено."</string>
+    <string name="hp_test_notification_in_8_seconds_213" formatted="false">"Тестовое уведомление через 8 секунд"</string>
+    <string name="hp_illustrations_are_for_reference_only_check_the_medi_214" formatted="false">"Рисунки условные. Сверяй препарат и дозу с упаковкой и назначением."</string>
+    <string name="hp_morning_215" formatted="false">"Утро"</string>
+    <string name="hp_lunch_216" formatted="false">"Обед"</string>
+    <string name="hp_dinner_217" formatted="false">"Ужин"</string>
+    <string name="hp_bedtime_218" formatted="false">"Перед сном"</string>
+    <string name="hp_before_12_00_219" formatted="false">"до 12:00"</string>
+    <string name="hp_from_22_00_220" formatted="false">"с 22:00"</string>
+    <string name="hp_next_dose_221" formatted="false">"Ближайший приём  ·  "</string>
+    <string name="hp_next_dose_222" formatted="false">"Ближайший приём "</string>
+    <string name="hp_go_to_medications_223" formatted="false">". Перейти к лекарствам."</string>
+    <string name="hp_next_224" formatted="false">"  ·  ближайший"</string>
+    <string name="hp_taken_225" formatted="false">"Принято · "</string>
+    <string name="hp_expand_226" formatted="false">". Развернуть"</string>
+    <string name="hp_collapse_227" formatted="false">". Свернуть"</string>
+    <string name="hp_taken_228" formatted="false">"Принято"</string>
+    <string name="hp_taken_229" formatted="false">"  ·  Принято"</string>
+    <string name="hp_draft_no_reminders_230" formatted="false">"ЧЕРНОВИК · БЕЗ УВЕДОМЛЕНИЙ"</string>
+    <string name="hp_undo_231" formatted="false">"Отменить отметку"</string>
+    <string name="hp_mark_taken_232" formatted="false">"Принял"</string>
+    <string name="hp_course_end_233" formatted="false">"Конец курса"</string>
+    <string name="hp_edit_the_date_manually_234" formatted="false">". Изменить дату вручную"</string>
+    <string name="hp_the_last_day_can_t_be_earlier_than_the_first_dose_235" formatted="false">"Последний день не может быть раньше начала приёма"</string>
+    <string name="hp_couldn_t_save_the_date_236" formatted="false">"Не удалось сохранить дату"</string>
+    <string name="hp_couldn_t_change_the_course_end_date_237" formatted="false">"Не удалось изменить дату курса"</string>
+    <string name="hp_end_of_course_238" formatted="false">"Окончание курса"</string>
+    <string name="hp_choose_a_date_manually_239" formatted="false">"Выбрать дату вручную"</string>
+    <string name="hp_paste_prescription_instructions_240" formatted="false">"Вставить текст назначения"</string>
+    <string name="hp_choose_a_pdf_or_photo_of_the_prescription_241" formatted="false">"Выбрать PDF или фото назначения"</string>
+    <string name="hp_text_recognition_runs_on_your_phone_242" formatted="false">"Распознавание идёт на телефоне."</string>
+    <string name="hp_keep_only_the_instruction_for_this_medication_check_243" formatted="false">"Оставь только строку назначения для этого препарата. Проверь распознанные цифры. Ничего не изменится без подтверждения."</string>
+    <string name="hp_enter_manually_244" formatted="false">"Вручную"</string>
+    <string name="hp_find_date_245" formatted="false">"Найти дату"</string>
+    <string name="hp_no_clear_date_found_clarify_the_instructions_or_sel_246" formatted="false">"Нет однозначной даты. Уточни строку или выбери дату вручную."</string>
+    <string name="hp_confirm_the_course_end_247" formatted="false">"Подтверди конец курса"</string>
+    <string name="hp_nproposed_last_dose_date_248" formatted="false">"\nПредлагаемая дата последнего приёма: "</string>
+    <string name="hp_check_it_against_your_prescription_249" formatted="false">". Сверь её с назначением."</string>
+    <string name="hp_confirm_250" formatted="false">"Подтвердить"</string>
+    <string name="hp_last_dose_date_inclusive_251" formatted="false">"Последний день приёма (включительно)"</string>
+    <string name="hp_no_end_date_252" formatted="false">"Без даты окончания"</string>
+    <string name="hp_remove_the_end_date_253" formatted="false">"Убрать дату окончания?"</string>
+    <string name="hp_doses_will_continue_to_repeat_until_you_set_a_new_e_254" formatted="false">"Приёмы этого курса продолжат повторяться, пока ты не укажешь новую дату."</string>
+    <string name="hp_remove_date_255" formatted="false">"Убрать дату"</string>
+    <string name="hp_quantity_dose_e_g_1_tablet_10_mg_256" formatted="false">"Количество / дозировка (например, 1 таб. · 10 мг)"</string>
+    <string name="hp_time_hh_mm_257" formatted="false">"Время · ЧЧ:ММ"</string>
+    <string name="hp_from_yyyy_mm_dd_optional_258" formatted="false">"С даты · ГГГГ-ММ-ДД (необязательно)"</string>
+    <string name="hp_through_yyyy_mm_dd_inclusive_259" formatted="false">"По дату включительно · ГГГГ-ММ-ДД"</string>
+    <string name="hp_note_260" formatted="false">"Заметка"</string>
+    <string name="hp_enable_confirmed_reminder_261" formatted="false">"Включить подтверждённое напоминание"</string>
+    <string name="hp_new_dose_262" formatted="false">"Новый приём"</string>
+    <string name="hp_edit_dose_263" formatted="false">"Изменить приём"</string>
+    <string name="hp_save_264" formatted="false">"Сохранить"</string>
+    <string name="hp_enter_a_name_265" formatted="false">"Введи название"</string>
+    <string name="hp_check_and_enter_the_quantity_or_dose_266" formatted="false">"Сверь количество или дозу и введи её"</string>
+    <string name="hp_enter_a_time_e_g_07_00_267" formatted="false">"Введи время, например 07:00"</string>
+    <string name="hp_check_the_date_format_and_order_268" formatted="false">"Проверь формат и порядок дат"</string>
+    <string name="hp_change_the_course_end_separately_to_update_all_its_269" formatted="false">"Измени конец курса отдельно, чтобы пересчитать все его приёмы."</string>
+    <string name="stock_now">В наличии: %1$d</string>
+    <string name="course_need">До конца курса не хватает: %1$d</string>
+    <string name="course_exact">Хватит ровно на курс</string>
+    <string name="course_extra">Хватит на курс · останется %1$d</string>
+    <string name="course_date_missing">Дата окончания не указана. Остаток до конца курса не рассчитать.</string>
+    <string name="stock_next_missing">Первый приём, на который не хватит: %1$s</string>
+    <string name="stock_review">Сверь количество в пачке и дозировку в расписании.</string>
+    <string name="stock_back">‹ Аптечка</string>
+    <string name="stock_from_prescription">Приём по подтверждённому расписанию</string>
+    <string name="stock_through">По %1$s включительно</string>
+    <string name="stock_packs">Упаковки и сроки годности</string>
+    <string name="pack_left">осталось: %1$d</string>
+    <string name="stock_reference">Сведения о лекарстве</string>
+    <string name="stock_scan_first">Отсканируй код на пачке, чтобы найти запись в справочнике.</string>
+    <string name="stock_catalog_loading">Сверяем с офлайн-справочником…</string>
+    <string name="stock_open_grls">Госреестр лекарств Минздрава ↗</string>
+    <string name="stock_mdlp_source">Источник: открытые данные МДЛП ↗</string>
+    <string name="stock_catalog_unavailable">Офлайн-справочник недоступен.</string>
+    <string name="stock_gtin_missing">Нет однозначной записи для GTIN %1$s.</string>
+    <string name="stock_reg_and_gtin">Регистрация: %1$s · GTIN %2$s</string>
+    <string name="stock_catalog_date">Снимок МДЛП на 17.12.2026. Срок годности берётся с пачки, не из справочника.</string>
+    <string name="stock_gtin">Штрихкод товара · GTIN %1$s</string>
+    <string name="stock_primary_count">Количество в первичной упаковке (справочник): %1$s</string>
+    <string name="stock_primary_size">Масса / объём первичной упаковки (справочник): %1$s</string>
+    <string name="catalog_snapshot">Версия справочника: %1$s. Срок годности конкретной пачки берётся с упаковки.</string>
+    <string name="pack_trade">Название на упаковке</string>
+    <string name="pack_strength">Дозировка на упаковке (не доза приёма)</string>
+    <string name="pack_form">Лекарственная форма</string>
+    <string name="pack_manufacturer">Производитель</string>
+    <string name="pack_fields_optional">Сведения с упаковки (необязательно)</string>
+    <string name="catalog_field_long">Не больше 440 символов.</string>
+    <string name="catalog_match_pack">Пачка %1$d: в сравнимых полях нет расхождений.</string>
+    <string name="catalog_compare_pack">Пачка %1$d · Что отличается</string>
+    <string name="catalog_before">У тебя: %1$s</string>
+    <string name="catalog_not_entered">не указано</string>
+    <string name="catalog_official">Справочник: %1$s</string>
+    <string name="catalog_check_size">Размер из справочника меньше записанного количества. Сначала сверь цифры с пачкой.</string>
+    <string name="catalog_choose_changes">Посмотреть и выбрать, что заменить</string>
+    <string name="catalog_accept_selected">Заменить выбранное</string>
+    <string name="catalog_confirm_scope">Твои данные главные. Изменятся только отмеченные поля. Срок годности, фактический запас, дозы и напоминания не меняются.</string>
+    <string name="catalog_pack_changed">Запись изменилась. Открой сравнение заново.</string>
+    <string name="catalog_settings">Справочник лекарств</string>
+    <string name="catalog_network_scope">Проверка идёт по сети без лимита и скачивает только публичный справочник. Данные аптечки не отправляются.</string>
+    <string name="catalog_weekly">Раз в неделю</string>
+    <string name="catalog_monthly">Раз в месяц</string>
+    <string name="catalog_manual">Только вручную</string>
+    <string name="catalog_check_now">Проверить обновления</string>
+    <string name="catalog_queued">Проверка в очереди. Нужна сеть без лимита.</string>
+    <string name="catalog_refresh_failed">Не удалось обновить. Предыдущая версия доступна.</string>
+    <string name="catalog_not_checked">Проверки ещё не было. Локальный справочник доступен.</string>
+    <string name="catalog_last_checked">Последняя успешная проверка: %1$s</string>
+    <string name="audit_title">Ревизия аптечки</string>
+    <string name="audit_body">Раз в месяц напоминает проверить домашнюю аптечку</string>
+    <string name="audit_toggle">Напоминать о ревизии раз в месяц</string>
+    <string-array name="audit_lines">
+        <item>Капсула-детектив на выезде: кто спрятал срок годности мелким шрифтом?</item>
+        <item>Капсула взяла блокнот. У аптечки накопились показания.</item>
+        <item>Тик-так. Проверим сроки, пока сроки не проверили аптечку.</item>
+        <item>Капсула обвела дату в календаре. Угадай, к кому сегодня ревизор?</item>
+        <item>Капсула достала калькулятор. Пачки, по порядку рассчитайсь!</item>
+        <item>Тебе чай, капсуле ревизия. По-моему, честный обмен.</item>
+        <item>Капсула собрала мини-аптечку. Теперь очередь твоей.</item>
+        <item>Записка от капсулы: дальний угол полки по тебе скучает.</item>
+        <item>Капсула с линейкой. Таблетки не меряем, только сверяем, сколько осталось.</item>
+        <item>Звёздочка от капсулы за пачку, найденную до того, как она стала антиквариатом.</item>
+    </string-array>
+    <string name="stock_back_accessible">Назад в аптечку</string>
+<string name="pack_in_use">Сейчас используется</string><string name="pack_added_on">Добавлена %1$s</string><string name="stock_until_dose">Запаса хватит до приёма %1$s включительно</string><string name="course_set_end">Задать дату окончания</string>    <string name="pack_collapse_all">Свернуть все</string>
+    <string name="pack_expand_all">Развернуть все</string>
+    <string name="pack_drag_hint">Зажмите и потяните пачку. Подержите дольше, чтобы открыть меню.</string>
+    <string name="pack_expired_badge">Просрочена</string>
+    <string name="pack_use_now">Использовать эту пачку</string>
+    <string name="pack_use_unavailable">В этой пачке нет годного остатка. Проверьте количество и срок годности.</string>
+    <string name="pack_grip">Пачка %1$d: изменить порядок или выбрать</string>
+    <string name="pack_move_up">Переместить пачку выше</string>
+    <string name="pack_move_down">Переместить пачку ниже</string>
+    <string name="pack_order_not_saved">Не удалось сохранить порядок пачек. Попробуйте ещё раз.</string>
+    <string name="pack_use_question">Использовать эту пачку первой?</string>
+    <string name="pack_use_body">Пачка № %1$d поднимется первой. Расписание и уже отмеченные приёмы не изменятся.</string>
+    <string name="pack_already_active">Эта пачка уже в работе</string>
+    <string name="pack_already_active_body">Лекарство уже списывается из этой пачки в первую очередь.</string>
+    <string name="pill_ok">ОК</string>
+    <string name="pill_shape_title">Форма лекарства</string>
+</resources>

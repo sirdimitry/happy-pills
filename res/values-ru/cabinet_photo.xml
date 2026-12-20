@@ -1,0 +1,8 @@
+<resources>
+    <string name="cab_add_pack_photo">По фото упаковки</string>
+    <string name="cab_add_pack_photo_hint">Распознать надписи на коробке, банке или пакете</string>
+    <string name="cab_photo_review">Данные с фото. Проверь распознанные поля перед сохранением.</string>
+    <string name="cab_photo_no_text">Этикетку не удалось прочитать. Можно сохранить фото и заполнить поля вручную.</string>
+    <string name="cab_pick_name_line">Выбрать название с фото</string>
+    <string name="cab_photo_units_hint">Для порошка или жидкости без отдельных доз укажи число банок или флаконов. Вес или объём внеси отдельно.</string>
+</resources>
