@@ -2416,7 +2416,7 @@ static final String STOCK="local.doseclock.STOCK";
   touchMotion(v);return v;
  }
  class DayScroll extends ScrollView {
-  float startX,startY;boolean canSwipe,horizontal,tabGesture;int touch;
+  float startX,startY;boolean canSwipe,horizontal,tabGesture,dayGesture;int touch;
   View tabStrip;
   final int[] tabLocation=new int[2],viewportLocation=new int[2];
   boolean insideSwipeArea(float x){
@@ -2444,9 +2444,9 @@ static final String STOCK="local.doseclock.STOCK";
    int a=e.getActionMasked();if(sliding)return true;
    if(a==MotionEvent.ACTION_DOWN){
     startX=e.getX();startY=e.getY();horizontal=false;tabGesture=startsOnTabs(e);
-    canSwipe=(tabGesture||!all&&!stockTab)&&insideSwipeArea(startX);
+    dayGesture=!tabGesture&&!all&&!stockTab; canSwipe=(tabGesture||!hasNestedScreen())&&insideSwipeArea(startX);
    }
-   if(e.getPointerCount()>1||a==MotionEvent.ACTION_CANCEL){canSwipe=false;if(horizontal){horizontal=false;if(!tabGesture)finishTurn(0,true);return true;}}
+   if(e.getPointerCount()>1||a==MotionEvent.ACTION_CANCEL){canSwipe=false;if(horizontal){horizontal=false;if(dayGesture)finishTurn(0,true);return true;}}
    float dx=e.getX()-startX,dy=e.getY()-startY;
    if(canSwipe&&!horizontal&&a==MotionEvent.ACTION_MOVE){
     if(Math.abs(dy)>touch&&Math.abs(dy)>Math.abs(dx))canSwipe=false;
@@ -2455,7 +2455,7 @@ static final String STOCK="local.doseclock.STOCK";
     }
    }
    if(horizontal){
-    if(a==MotionEvent.ACTION_MOVE&&!tabGesture){
+    if(a==MotionEvent.ACTION_MOVE&&dayGesture){
      float limit=longSwipeDistance()*.70f;
      moveCards(Math.max(-limit,Math.min(limit,dx)));
     }
@@ -2466,8 +2466,8 @@ static final String STOCK="local.doseclock.STOCK";
       if(step!=0&&next>=0&&next<=2)post(()->{
        if(isAttachedToWindow()){performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);openMainTab(next,true);}
       });
-      else if(!tabGesture)post(()->finishTurn(0,true));
-     }else post(()->finishTurn(step,true));
+      else if(dayGesture)post(()->finishTurn(0,true));
+     }else if(dayGesture)post(()->finishTurn(step,true));
     }
     return true;
    }
