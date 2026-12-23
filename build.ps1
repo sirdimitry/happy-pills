@@ -33,8 +33,9 @@ Get-Dependency 'https://repo.maven.apache.org/maven2/com/google/zxing/core/3.5.4
 
 $ort=Join-Path $deps 'onnxruntime-android-1.23.2.aar'
 Get-Dependency 'https://repo.maven.apache.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.23.2/onnxruntime-android-1.23.2.aar' $ort '82048D1F462218ADAE4BA76477089AB0BA76093D84F733540066DB1A8BA6B827'
-Get-Dependency 'https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/resolve/df0bd9d/inference.onnx' "$models\pack-det.onnx" 'A431985659DC921974177A95ADCFBB90FD9E51989A5E04D70D0B75F597B6E61D'
-Get-Dependency 'https://huggingface.co/PaddlePaddle/cyrillic_PP-OCRv5_mobile_rec_onnx/resolve/2cef881/inference.onnx' "$models\pack-rec.onnx" '5371EE1DDAA7983CC62D0818D99E982B6804638C85E4F960D59A574094E172E5'
+Get-Dependency 'https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_det_onnx/resolve/2ba1506/inference.onnx' "$models\pack-tiny-det.onnx" '193BAB7A04FCA699A6C82E6ABB5B81BDB28177F0ABD4062552B04908DAFB19F8'
+Get-Dependency 'https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec_onnx/resolve/2612ab3/inference.onnx' "$models\pack-tiny-rec.onnx" '9EF676D6ED3C88256A2D92C640C44F25B0C40947E111B14B8BE8F594091563E6'
+Get-Dependency 'https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/rec/eslav_PP-OCRv5_rec_mobile.onnx' "$models\pack-eslav-rec.onnx" '08705D6721849B1347D26187F15A5E362C431963A2A62BFFF4FEAC578C489AAB'
 $java=Join-Path $env:JAVA_HOME 'bin'
 $tessJar=Join-Path $work 'classes.jar'
 $ortJar=Join-Path $work 'ort\classes.jar'

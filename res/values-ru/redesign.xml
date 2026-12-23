@@ -1,0 +1,7 @@
+<resources>
+    <string name="redesign_day_progress">Приёмы за день</string>
+    <string name="redesign_marked_count">Отмечено %1$d из %2$d</string>
+    <string name="redesign_next_title">Следующий приём</string>
+    <string name="redesign_next_open">К расписанию</string>
+    <string name="redesign_plan_tools">Назначения</string>
+</resources>

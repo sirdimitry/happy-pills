@@ -1,0 +1,7 @@
+<resources>
+    <string name="redesign_day_progress">Day progress</string>
+    <string name="redesign_marked_count">%1$d of %2$d marked</string>
+    <string name="redesign_next_title">Next intake</string>
+    <string name="redesign_next_open">View in schedule</string>
+    <string name="redesign_plan_tools">Prescription tools</string>
+</resources>

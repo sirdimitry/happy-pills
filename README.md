@@ -51,7 +51,7 @@ Settings shows the installed version and a **Check for updates** button. Happy P
 ## Reference data, OCR and privacy
 
 - **Medicine reference:** the bundled [Chestny ZNAK / MDLP public GTIN catalog](https://xn--80aaani3am7aog.xn--80ajghhoc2aj1c8b.xn--p1ai/bi/opendata/7731376812-MDLPGtins) matches product barcodes locally. It can download an updated public snapshot; it doesn't send barcode queries or medicine records. The app also links to the [Russian Ministry of Health's State Register of Medicines (GRLS)](https://grls.minzdrav.gov.ru/grls.aspx) for manual checks.
-- **On-device OCR:** PaddleOCR PP-OCRv5 Mobile finds text and reads Cyrillic on packaging, including imperfect photos. Tesseract is the fallback for Russian and English. No photo is sent to a cloud AI service.
+- **On-device OCR:** a compact hybrid uses PaddleOCR PP-OCRv6 Tiny for text detection and Latin script, and PP-OCRv5 East-Slavic for Cyrillic. Tesseract remains a Russian/English fallback. Recognized names, printed strength and package quantities are suggestions to verify before saving; conflicting or unreadable values remain unfilled. No photo is sent to a cloud AI service.
 - **Privacy:** I wanted medication records, schedules and pack photos to stay on the phone. There's no account, cloud sync or analytics. Android app backup is disabled, exports are initiated by the user, and the schedule has an option to hide medicine names. A fresh install starts empty.
 
 ## What about supplements?

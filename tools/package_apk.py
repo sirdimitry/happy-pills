@@ -11,9 +11,9 @@ with ZipFile(base) as resources, ZipFile(aar) as dependency, ZipFile(output, "w"
         apk.write(file, file.name, compress_type=ZIP_DEFLATED)
     for model in sorted(models.glob("*.traineddata")):
         apk.write(model, f"assets/{model.name}", compress_type=ZIP_DEFLATED)
-    for name in ("pack-det.onnx", "pack-rec.onnx"):
+    for name in ("pack-tiny-det.onnx", "pack-tiny-rec.onnx", "pack-eslav-rec.onnx"):
         apk.write(models / name, f"assets/{name}", compress_type=ZIP_DEFLATED)
-    for name in ("pack-cyrillic.txt", "pack-models-notice.txt", "pack-models-apache.txt", "onnxruntime-license.txt", "onnxruntime-notices.txt"):
+    for name in ("pack-tiny-dict.txt", "pack-eslav-dict.txt", "pack-models-notice.txt", "pack-models-apache.txt", "onnxruntime-license.txt", "onnxruntime-notices.txt"):
         apk.write(Path("ocr-assets") / name, f"assets/{name}", compress_type=ZIP_DEFLATED)
     with ZipFile(ort) as runtime:
         supported = {p.split("/")[1] for p in dependency.namelist() if p.startswith("jni/") and p.endswith(".so")}

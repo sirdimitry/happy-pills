@@ -1,8 +1,8 @@
 <resources><style name="PillDialogTheme" parent="android:style/Theme.Material.Light.Dialog.Alert">
-    <item name="android:colorAccent">#544D87</item>
-    <item name="android:textColorPrimary">#222435</item>
-    <item name="android:textColorSecondary">#51566F</item>
-    <item name="android:colorBackground">#FFFFFF</item>
+    <item name="android:colorAccent">#52427B</item>
+    <item name="android:textColorPrimary">#252334</item>
+    <item name="android:textColorSecondary">#595568</item>
+    <item name="android:colorBackground">#FFFEFD</item>
     <item name="android:backgroundDimAmount">0.58</item>
     <item name="android:windowElevation">18dp</item>
     <item name="android:windowSoftInputMode">adjustResize|stateUnchanged</item>

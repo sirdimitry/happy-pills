@@ -14,7 +14,9 @@ final class PackPhotoOcr {
   final Set<Integer> quantities=new LinkedHashSet<>();
   final LinkedHashMap<String,Candidate> candidates=new LinkedHashMap<>();
   final Set<String> names=new LinkedHashSet<>(),strengths=new LinkedHashSet<>(),volumes=new LinkedHashSet<>();
+  boolean strengthConflict=false;
   void accept(PhotoPack p){
+   strengthConflict|=p.strengthConflict;
    quantities.addAll(p.quantities);if(!p.fields[0].isEmpty())names.add(p.fields[0]);
    if(!p.fields[1].isEmpty())strengths.add(p.fields[1]);if(!p.fields[4].isEmpty())volumes.add(p.fields[4]);
   }
@@ -38,7 +40,8 @@ final class PackPhotoOcr {
     Candidate a=list.get(0);float second=list.size()>1?list.get(1).score:0;
     if(a.score>=74&&(a.seen>=2||neural)&&a.score>=second+9)name=a.text;
    }
-   return new PhotoPack(visible,new String[]{name,unique(strengths),"","",unique(volumes)},quantities);
+   boolean conflict=strengthConflict||PhotoPack.conflictingStrengths(strengths);
+   return new PhotoPack(visible,new String[]{name,conflict?"":PhotoPack.uniqueStrength(strengths),"","",unique(volumes)},quantities,conflict);
   }
  }
  static PhotoPack runLatin(TessBaseAPI tess,Bitmap photo){
