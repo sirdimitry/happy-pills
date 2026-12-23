@@ -23,7 +23,7 @@ public final class CodeCamera extends Activity implements SurfaceHolder.Callback
  private int generation;
  private boolean surface,resumed,done;
  private TextView status,torch;
- private SurfaceView preview;
+ private SurfaceView preview;private View scanOverlay;
  private final ExecutorService worker=Executors.newSingleThreadExecutor();
  @Override protected void attachBaseContext(Context base){super.attachBaseContext(Copy.appearance(base));}
  @Override public void onCreate(Bundle b){
@@ -36,13 +36,25 @@ public final class CodeCamera extends Activity implements SurfaceHolder.Callback
   FrameLayout viewport=new FrameLayout(this);viewport.setBackgroundColor(Color.BLACK);
   LinearLayout.LayoutParams area=new LinearLayout.LayoutParams(-1,0,1);area.setMargins(0,dp(8),0,dp(6));root.addView(viewport,area);
   preview=new SurfaceView(this);viewport.addView(preview,new FrameLayout.LayoutParams(-1,-1));preview.getHolder().addCallback(this);
-  viewport.addView(new View(this){
+  scanOverlay=new View(this){
+   final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
    @Override protected void onDraw(Canvas c){
-    Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);p.setColor(0xffe6dcff);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(2));
+    p.setColor(0xffe6dcff);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(2));
     float w=getWidth(),h=getHeight(),half=Math.min(w*.41f,h*.38f);
-    c.drawRoundRect(w/2-half,h/2-half,w/2+half,h/2+half,dp(17),dp(17),p);
+    c.drawRoundRect(w/2-half,h/2-half,w/2+half,h/2+half,dp(7),dp(7),p);
+    // A scanner sweep only means the live camera is searching, not recognition progress.
+    if(camera!=null&&resumed&&!done&&MotionFeedback.enabled()){
+     float phase=(android.os.SystemClock.elapsedRealtime()%1800L)/1800f;
+     float f=phase<.5f?phase*2f:(1f-phase)*2f;
+     float y=h/2-half+dp(8)+(2*half-dp(16))*f;
+     p.setStrokeWidth(dp(1.5f));p.setColor(0x99d5c6fc);
+     c.drawLine(w/2-half+dp(7),y,w/2+half-dp(7),y,p);
+     postInvalidateOnAnimation();
+    }
    }
-  },new FrameLayout.LayoutParams(-1,-1));
+  };
+  scanOverlay.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+  viewport.addView(scanOverlay,new FrameLayout.LayoutParams(-1,-1));
   LinearLayout actions=new LinearLayout(this);
   root.addView(actions);
   torch=action(R.string.cab_torch,()->toggleTorch());torch.setVisibility(View.GONE);
@@ -63,7 +75,7 @@ public final class CodeCamera extends Activity implements SurfaceHolder.Callback
   TextView v=label(res,14);v.setGravity(Gravity.CENTER);v.setMinHeight(dp(48));v.setPadding(dp(8),dp(4),dp(8),dp(4));v.setFocusable(true);
   GradientDrawable bg=new GradientDrawable();bg.setColor(0xff302c47);bg.setCornerRadius(dp(12));
   v.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x50c9bff1),bg,null));
-  v.setOnClickListener(w->press.run());return v;
+  v.setOnClickListener(w->{MotionFeedback.tap(w);press.run();});MotionFeedback.bind(v,MotionFeedback.BUTTON);return v;
  }
  private void result(int mode,PackCodes.Result code){
   if(done)return;done=true;
@@ -98,7 +110,7 @@ public final class CodeCamera extends Activity implements SurfaceHolder.Callback
    int rotation=getWindowManager().getDefaultDisplay().getRotation();
    int degrees=rotation==Surface.ROTATION_90?90:rotation==Surface.ROTATION_180?180:rotation==Surface.ROTATION_270?270:0;
    camera.setDisplayOrientation((cameraInfo.orientation-degrees+360)%360);
-   camera.setPreviewDisplay(preview.getHolder());camera.startPreview();
+   camera.setPreviewDisplay(preview.getHolder());camera.startPreview();if(scanOverlay!=null)scanOverlay.invalidate();
    status.setText(R.string.cab_camera_guide);
    List<String> modes=p.getSupportedFlashModes();
    torch.setVisibility(modes!=null&&modes.contains(Camera.Parameters.FLASH_MODE_TORCH)?View.VISIBLE:View.GONE);
@@ -117,7 +129,7 @@ public final class CodeCamera extends Activity implements SurfaceHolder.Callback
      final PackCodes.Result code=decoded;
      runOnUiThread(()->{
       if(done||camera!=from||tag!=generation||!resumed)return;
-      if(code!=null&&!code.gtin.isEmpty()&&!code.conflict){status.performHapticFeedback(HapticFeedbackConstants.CONFIRM);result(0,code);}
+      if(code!=null&&!code.gtin.isEmpty()&&!code.conflict){MotionFeedback.confirm(status);result(0,code);}
       else preview.postDelayed(()->next(from,tag),125);
      });
     });
@@ -131,5 +143,5 @@ public final class CodeCamera extends Activity implements SurfaceHolder.Callback
    p.setFlashMode(enable?Camera.Parameters.FLASH_MODE_TORCH:Camera.Parameters.FLASH_MODE_OFF);camera.setParameters(p);torch.setSelected(enable);
   }catch(RuntimeException invalid){}
  }
- private void closeCamera(){generation++;if(camera!=null){Camera previous=camera;camera=null;try{previous.setPreviewCallback(null);previous.stopPreview();}catch(RuntimeException ignored){}previous.release();}}
+ private void closeCamera(){generation++;if(camera!=null){Camera previous=camera;camera=null;if(scanOverlay!=null)scanOverlay.invalidate();try{previous.setPreviewCallback(null);previous.stopPreview();}catch(RuntimeException ignored){}previous.release();}}
 }

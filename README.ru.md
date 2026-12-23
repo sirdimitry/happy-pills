@@ -6,9 +6,9 @@
 
 ## Скриншоты
 
-| Расписание | Все записи | Аптечка |
-| :---: | :---: | :---: |
-| <a href="docs/screenshots/schedule.png"><img src="docs/screenshots/schedule.png" width="205" alt="Расписание"></a> | <a href="docs/screenshots/all-entries.png"><img src="docs/screenshots/all-entries.png" width="205" alt="Все записи"></a> | <a href="docs/screenshots/cabinet.png"><img src="docs/screenshots/cabinet.png" width="205" alt="Аптечка"></a> |
+| Расписание | Все записи | Аптечка | Тёмная тема |
+| :---: | :---: | :---: | :---: |
+| <a href="docs/screenshots/schedule.png"><img src="docs/screenshots/schedule.png" width="155" alt="Расписание"></a> | <a href="docs/screenshots/all-entries.png"><img src="docs/screenshots/all-entries.png" width="155" alt="Все записи"></a> | <a href="docs/screenshots/cabinet.png"><img src="docs/screenshots/cabinet.png" width="155" alt="Аптечка"></a> | <a href="docs/screenshots/dark.png"><img src="docs/screenshots/dark.png" width="155" alt="Тёмная тема"></a> |
 
 *Демонстрационные данные. Нажмите на скриншот, чтобы увеличить.*
 

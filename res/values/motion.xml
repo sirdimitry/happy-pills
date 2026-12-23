@@ -1,0 +1,10 @@
+<resources>
+  <style name="HappyMotionDialog" parent="@android:style/Animation.Dialog">
+    <item name="android:windowEnterAnimation">@anim/happy_dialog_enter</item>
+    <item name="android:windowExitAnimation">@anim/happy_dialog_exit</item>
+  </style>
+  <style name="HappyMotionNone" parent="@android:style/Animation.Dialog">
+    <item name="android:windowEnterAnimation">@anim/happy_dialog_none</item>
+    <item name="android:windowExitAnimation">@anim/happy_dialog_none</item>
+  </style>
+</resources>

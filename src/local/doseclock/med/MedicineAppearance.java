@@ -197,7 +197,7 @@ public final class MedicineAppearance {
                     line.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_SELECTED);
                 }).setNegativeButton(host.label(R.string.hp_cancel_13),null).show();
         });
-        return line;
+        host.rowMotion(line);return line;
     }
 
     /** Compact responsive swatch grid. A readable label identifies the current choice. */
@@ -225,11 +225,11 @@ public final class MedicineAppearance {
                 final int option=i;
                 Swatch chip=new Swatch(host,COLORS[i],host.label(COLOR_LABELS[i]));
                 chip.setOnClickListener(v->{
-                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-                    state.color=COLORS[option];updateSelection();refresh.run();if(state.onColorChange!=null)state.onColorChange.run();
+                    MotionFeedback.tick(v);
+                    state.color=COLORS[option];updateSelection();refresh.run();if(state.onColorChange!=null)state.onColorChange.run();MotionFeedback.pulse(v);
                     v.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_SELECTED);
                 });
-                addView(chip,new LayoutParams(-2,-2));
+                MotionFeedback.bind(chip,MotionFeedback.ICON);addView(chip,new LayoutParams(-2,-2));
             }
             updateSelection();
         }

@@ -6,9 +6,9 @@
 
 ## Screenshots
 
-| Schedule | All entries | Medicine cabinet |
-| :---: | :---: | :---: |
-| <a href="docs/screenshots/schedule.png"><img src="docs/screenshots/schedule.png" width="205" alt="Schedule"></a> | <a href="docs/screenshots/all-entries.png"><img src="docs/screenshots/all-entries.png" width="205" alt="All entries"></a> | <a href="docs/screenshots/cabinet.png"><img src="docs/screenshots/cabinet.png" width="205" alt="Medicine cabinet"></a> |
+| Schedule | All entries | Medicine cabinet | Dark theme |
+| :---: | :---: | :---: | :---: |
+| <a href="docs/screenshots/schedule.png"><img src="docs/screenshots/schedule.png" width="155" alt="Schedule"></a> | <a href="docs/screenshots/all-entries.png"><img src="docs/screenshots/all-entries.png" width="155" alt="All entries"></a> | <a href="docs/screenshots/cabinet.png"><img src="docs/screenshots/cabinet.png" width="155" alt="Medicine cabinet"></a> | <a href="docs/screenshots/dark.png"><img src="docs/screenshots/dark.png" width="155" alt="Dark theme"></a> |
 
 *Demo data. Select an image to enlarge it.*
 
