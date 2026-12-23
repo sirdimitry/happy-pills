@@ -1,0 +1,10 @@
+<resources>
+<string name="app_version">Version %1$s</string>
+<string name="app_update_check">Check for updates</string>
+<string name="app_update_checking">Checking GitHub…</string>
+<string name="app_update_current">You have the latest version.</string>
+<string name="app_update_failed">Could not check for updates. Try again when online.</string>
+<string name="app_update_available">Happy Pills %1$s is available</string>
+<string name="app_update_open">Download from GitHub</string>
+<string name="app_update_dismiss">Dismiss update notice</string>
+</resources>

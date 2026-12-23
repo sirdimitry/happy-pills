@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clear_plan">Clear all prescriptions</string>
+    <string name="clear_plan_description">All doses, drafts and reminders for this treatment will be removed. The medicine cabinet and recorded doses will stay. This only changes the app: follow your doctor’s instructions.</string>
+    <string name="clear_plan_confirm">Clear prescriptions</string>
+    <string name="clear_plan_done">Prescriptions cleared</string>
+    <string name="clear_plan_failed">Could not clear prescriptions</string>
+</resources>

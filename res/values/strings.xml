@@ -295,6 +295,7 @@
     <string name="stock_scan_first">Scan a pack’s barcode to find its official catalog entry.</string>
     <string name="stock_catalog_loading">Checking the offline catalog…</string>
     <string name="stock_open_grls">Ministry of Health drug register ↗</string>
+    <string name="stock_price_registry_source">Retail EAN source: GRLS price register ↗</string>
     <string name="stock_mdlp_source">MDLP data source ↗</string>
     <string name="stock_catalog_unavailable">The offline catalog is unavailable.</string>
     <string name="stock_gtin_missing">No unambiguous entry for GTIN %1$s.</string>
@@ -303,7 +304,7 @@
     <string name="stock_gtin">Product barcode · GTIN %1$s</string>
     <string name="stock_primary_count">Units in the primary pack (catalog): %1$s</string>
     <string name="stock_primary_size">Primary pack weight / volume (catalog): %1$s</string>
-    <string name="catalog_snapshot">Catalog snapshot: %1$s. The pack’s expiration date comes from its label.</string>
+    <string name="catalog_snapshot">MDLP snapshot: %1$s. The pack’s expiration date comes from its label.</string>
     <string name="pack_trade">Pack product name</string>
     <string name="pack_strength">Pack strength (not your dose)</string>
     <string name="pack_form">Dosage form</string>

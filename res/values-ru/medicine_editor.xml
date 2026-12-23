@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cab_pill_shape">Внешний вид таблетки</string>
+ <string name="cab_shape_hint">Только внешний вид, не дозировка.</string>
+ <string name="cab_choose_photo_pack">Выберите упаковку для фото</string>
+ <string name="cab_edit_retry">Не удалось сохранить. Откройте лекарство снова и повторите.</string>
+ <string name="cab_pack_edit_hint">Сведения и остаток — в упаковках.</string>
+ <string name="cab_edit_medicine">Редактировать лекарство</string>
+ <string name="cab_name_exists">Это название уже связано с другим лекарством или приёмом. Выберите отличающееся название.</string>
+ <string name="cab_rename_confirm">Изменить название лекарства?</string>
+ <string name="cab_rename_explain">Название изменится в аптечке и связанных приёмах. Так исправляйте название того же лекарства, а не заменяйте один препарат другим. Дозы, время, даты и остатки не меняются.</string>
+ <string name="cab_edit_saved">Лекарство сохранено</string>
+ <string name="cab_save_choose_photo">Сохранить и выбрать фото</string>
+ <string name="cab_replace_pack_photo">Заменить фото упаковки</string>
+ <string name="cab_schedule_name_hint">Название и внешний вид лекарства редактируются в аптечке.</string>
+ <string name="cab_edit_short">Изменить</string>
+</resources>

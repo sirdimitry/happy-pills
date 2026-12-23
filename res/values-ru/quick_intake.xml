@@ -1,0 +1,12 @@
+<resources>
+    <string name="quick_intake">Отметить разовый приём</string>
+    <string name="quick_hint">Укажи, сколько уже принял. Напоминание не создаётся.</string>
+    <string name="quick_amount">Сколько принял (%1$s)</string>
+    <string name="quick_invalid">Укажи количество больше нуля.</string>
+    <string name="quick_unavailable">Не удалось изменить запись о приёме. Проверь остаток в аптечке.</string>
+    <string name="quick_not_enough">Не хватает доступного остатка. Проверь количество и сроки годности упаковок.</string>
+    <string name="quick_saved">Приём записан, остаток обновлён.</string>
+    <string name="quick_undo_hint">Убрать запись о приёме и вернуть количество в аптечку?</string>
+    <string name="quick_undone">Отметка снята, остаток восстановлен.</string>
+    <string name="quick_latest">Последний разовый приём сегодня · %1$s · %2$s</string>
+</resources>

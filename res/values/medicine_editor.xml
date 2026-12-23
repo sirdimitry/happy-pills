@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cab_pill_shape">Tablet appearance</string>
+ <string name="cab_shape_hint">Visual only; does not change doses.</string>
+ <string name="cab_choose_photo_pack">Choose a package for its photo</string>
+ <string name="cab_edit_retry">Could not save. Open the medicine again and retry.</string>
+ <string name="cab_pack_edit_hint">Package details are under each package.</string>
+ <string name="cab_edit_medicine">Edit medicine</string>
+ <string name="cab_name_exists">This name is already linked to another medicine or intake. Choose a distinct name.</string>
+ <string name="cab_rename_confirm">Change the medicine name?</string>
+ <string name="cab_rename_explain">The name will change in the cabinet and linked intakes. Only correct the name of the same medicine; do not use this to replace one medicine with another. Doses, times, dates and stock are unchanged.</string>
+ <string name="cab_edit_saved">Medicine saved</string>
+ <string name="cab_save_choose_photo">Save and add photo</string>
+ <string name="cab_replace_pack_photo">Replace package photo</string>
+ <string name="cab_schedule_name_hint">Medicine name and appearance are edited in the cabinet.</string>
+ <string name="cab_edit_short">Edit</string>
+</resources>

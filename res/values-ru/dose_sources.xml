@@ -1,0 +1,9 @@
+<resources>
+    <string name="dose_from_cabinet">Из аптечки</string>
+    <string name="dose_from_cabinet_hint">Выбрать лекарство, которое уже есть в аптечке.</string>
+    <string name="dose_scan_hint">Отсканировать упаковку, затем указать количество и время.</string>
+    <string name="dose_photo_hint">Добавить упаковку по фото, затем указать количество и время.</string>
+    <string name="dose_manual_hint">Ввести название и расписание вручную.</string>
+    <string name="dose_empty_cabinet">В аптечке пока нет лекарств.</string>
+    <string name="dose_choose_other">Выбрать другой способ</string>
+</resources>

@@ -44,6 +44,10 @@ In the Russian interface, enter an expiry as `MM.YYYY` or `DD.MM.YYYY`; the expo
 
 You can use an export as a template for an AI chat to turn photos into a draft. Review the labels, quantities, and dates before importing. Happy Pills leaves possible duplicates unchecked and adds only the packs you select. It doesn't overwrite existing records. Treat these files as private and share them only if you choose.
 
+### App updates
+
+Settings shows the installed version and a **Check for updates** button. Happy Pills checks the public GitHub release when opened or resumed after about an hour, without keeping a background timer running. If a newer stable release has an uploaded APK, a yellow notice offers to open the release page. An interrupted or unavailable check is retried on a later return. Older releases are never offered as updates. The app does not download or install APKs itself, and no cabinet, schedule or health data is included in the release request. Android asks you to confirm installation.
+
 ## Reference data, OCR and privacy
 
 - **Medicine reference:** the bundled [Chestny ZNAK / MDLP public GTIN catalog](https://xn--80aaani3am7aog.xn--80ajghhoc2aj1c8b.xn--p1ai/bi/opendata/7731376812-MDLPGtins) matches product barcodes locally. It can download an updated public snapshot; it doesn't send barcode queries or medicine records. The app also links to the [Russian Ministry of Health's State Register of Medicines (GRLS)](https://grls.minzdrav.gov.ru/grls.aspx) for manual checks.

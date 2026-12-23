@@ -1,0 +1,9 @@
+<resources>
+    <string name="dose_from_cabinet">From medicine cabinet</string>
+    <string name="dose_from_cabinet_hint">Pick an existing medicine and use its stock.</string>
+    <string name="dose_scan_hint">Scan the package, then set the dose and time.</string>
+    <string name="dose_photo_hint">Use a package photo, then set the dose and time.</string>
+    <string name="dose_manual_hint">Enter the medicine and schedule yourself.</string>
+    <string name="dose_empty_cabinet">There are no medicines in the cabinet yet.</string>
+    <string name="dose_choose_other">Choose another way</string>
+</resources>

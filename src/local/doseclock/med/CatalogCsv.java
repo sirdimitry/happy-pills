@@ -29,7 +29,7 @@ final class CatalogCsv {
    if(field.length()>32768)throw new IOException("Unexpected field length");
   }
  }
- static final String[] KEYS={"prod_sell_name","prod_name","prod_d_name","prod_form_name","glf_name","reg_id","prod_desc","prod_pack_1_2","prod_pack_1_size"};
+ static final String[] KEYS={"prod_sell_name","prod_name","prod_d_name","prod_form_name","glf_name","reg_id","prod_desc","prod_pack_1_2","prod_pack_1_size","prod_pack_1_name"};
  static String clean(String s){s=s.replaceAll("[\\p{Z}\\s]+"," ").trim();return s.substring(0,Math.min(440,s.length()));}
  static boolean gtin(String s){
   if(!s.matches("[0-9]{14}")||"00000000000000".equals(s))return false;
@@ -51,7 +51,7 @@ final class CatalogCsv {
    String[] record=new String[indices.length];for(int i=0;i<record.length;i++)record[i]=clean(row.get(indices[i]));
    if(record[5].isEmpty()||(record[0].isEmpty()&&record[6].isEmpty()))continue;
    String[] prev=index.get(key);
-   if(prev!=null&&(!prev[0].equals(record[0])||!prev[1].equals(record[1])||!prev[2].equals(record[2])||!prev[3].equals(record[3])||!prev[5].equals(record[5])||!prev[7].equals(record[7])||!prev[8].equals(record[8]))){
+   if(prev!=null&&(!prev[0].equals(record[0])||!prev[1].equals(record[1])||!prev[2].equals(record[2])||!prev[3].equals(record[3])||!prev[5].equals(record[5])||!prev[7].equals(record[7])||!prev[8].equals(record[8])||!prev[9].equals(record[9]))){
     index.remove(key);blocked.add(key);continue;
    }
    if(prev==null||rating(record)>rating(prev))index.put(key,record);

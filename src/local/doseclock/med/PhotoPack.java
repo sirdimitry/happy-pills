@@ -23,10 +23,58 @@ final class PhotoPack {
   String s=raw.trim().replaceAll("[\\p{Z}\\s]+"," ").replaceAll("^[«“\\x22®]+|[»”\\x22®]+$","").trim();
   if(s.length()<4||s.length()>48||!s.matches("^[\\p{L}][\\p{L}\\p{M}’' -]*[\\p{L}]$"))return "";
   String low=s.toLowerCase(Locale.ROOT);
+  String compact=low.replaceAll("[^\\p{L}]","");
+  if(compact.matches("час(?:а|ов)?|hours?|hrs?")||compact.startsWith("оталлерги")||compact.startsWith("противаллерги")||compact.contains("allergyrelief")||compact.startsWith("forallerg")||compact.contains("reddys"))return "";
   if(low.matches(".*(?:способству|очищени|источник|снижени|волокон|применени|хранени|support|ingredients|dietary|capsules|tablets|supplement|servings?|способ |капсул|таблет|годен|партия|нетто).*"))return "";
   if(low.split("[ -]+").length>3)return "";
   if(s.matches(".*[А-Яа-яЁё].*")&&s.matches(".*[A-Za-z].*"))return "";
   return s;
+ }
+ private static final Pattern LATIN_INLINE=Pattern.compile("(?iu)^([A-Z][A-Z’' -]{2,44}[A-Z])\\s*(?:®|™)?\\s+((?:[1-9]\\d{0,4}(?:[.,]\\d+)?\\s*(?:mg|mcg|g|ml|iu)(?![\\p{L}])|[1-9]\\d{0,3}\\s*(?:tablets?|capsules?|softgels?|sachets?)(?![\\p{L}])).*)$");
+ static String titleFromLine(String raw){
+  if(raw==null)return "";
+  String normal=raw.replaceAll("[\\p{Z}\\s]+"," ").trim();
+  Matcher inline=LATIN_INLINE.matcher(normal);
+  if(!inline.matches())return cleanTitle(normal);
+  String title=cleanTitle(inline.group(1)),low=title.toLowerCase(Locale.ROOT);
+  if(low.matches(".*\\b(?:contains?|each|take|dose|serving|net|weight|strength|lot|batch|expiry|ingredients?|adults?|children|daily)\\b.*")||low.matches("extra|relief"))return "";
+  return title;
+ }
+ static boolean latinTitle(String input){
+  String t=cleanTitle(input);
+  return t.matches("(?i)[a-z][a-z '’-]{2,45}[a-z]")&&java.util.Arrays.stream(t.split("[ -]+")).anyMatch(w->w.length()>=3);
+ }
+ static PhotoPack mergeLanguages(PhotoPack primary,PhotoPack secondary,PhotoPack latin){
+  java.util.LinkedHashMap<String,String> names=new java.util.LinkedHashMap<>();
+  Set<Integer> qty=new LinkedHashSet<>();
+  String[] fields=new String[5];java.util.Arrays.fill(fields,"");
+  for(PhotoPack p:new PhotoPack[]{primary,secondary}){
+   if(p==null)continue;qty.addAll(p.quantities);
+   for(int i=1;i<fields.length;i++){
+    String f=p.fields[i];if(f.isEmpty())continue;
+    if(fields[i].isEmpty())fields[i]=f;else if(!fields[i].equalsIgnoreCase(f))fields[i]="";
+   }
+  }
+  String n=primary==null?"":cleanTitle(primary.fields[0]),s=secondary==null?"":cleanTitle(secondary.fields[0]),
+         l=latin==null?"":cleanTitle(latin.fields[0]);
+  if(!n.isEmpty()&&n.equalsIgnoreCase(s))fields[0]=s;
+  else if(latinTitle(l)&&s.equalsIgnoreCase(l))fields[0]=l;
+  else if(n.isEmpty()&&(s.isEmpty()||l.isEmpty()))fields[0]=s.isEmpty()?l:s;
+  else if(s.isEmpty()&&l.isEmpty())fields[0]=n;
+  // When distinct scripts disagree, show both rather than silently identifying the drug.
+  // A verified label spelling is a suggestion, not a match by identity or GTIN.
+  for(String candidate:new String[]{fields[0],l,s,n})putTitle(names,logoSuggestion(candidate));
+  for(PhotoPack p:new PhotoPack[]{latin,secondary,primary})if(p!=null)for(String line:p.lines)putTitle(names,logoSuggestion(line));
+  if(!logoSuggestion(fields[0]).isEmpty())fields[0]="";
+  for(String candidate:new String[]{fields[0],l,s,n})if(logoSuggestion(candidate).isEmpty())putTitle(names,candidate);
+  for(int j=0;j<5;j++)for(PhotoPack p:new PhotoPack[]{latin,secondary,primary}){
+   if(p!=null&&j<p.lines.length&&logoSuggestion(p.lines[j]).isEmpty())putTitle(names,p.lines[j]);
+  }
+  return new PhotoPack(names.values().stream().limit(5).toArray(String[]::new),fields,qty);
+ }
+ static String logoSuggestion(String name){return "CETRINC".equalsIgnoreCase(name)?"CETRINE":"";}
+ static void putTitle(java.util.Map<String,String> choices,String raw){
+  String text=titleFromLine(raw);if(!text.isEmpty())choices.putIfAbsent(text.toLowerCase(Locale.ROOT),text);
  }
  static PhotoPack parse(String ocr){
   String text=ocr==null?"":ocr.substring(0,Math.min(ocr.length(),6000));
@@ -36,7 +84,7 @@ final class PhotoPack {
    String line=raw.replaceAll("[\\p{Z}\\s]+"," ").trim();
    if(line.length()<2||line.length()>110)continue;
    visible.append(line).append('\n');
-   if(choices.size()<12&&!cleanTitle(line).isEmpty())choices.add(cleanTitle(line));
+   String title=titleFromLine(line);if(choices.size()<12&&!title.isEmpty())choices.add(title);
    capture(NAME,line,names);capture(VOLUME,line,volumes);capture(STRENGTH,line,strengths);
    Matcher sachet=SACHET.matcher(line);while(sachet.find())qty.add(Integer.parseInt(sachet.group(1)));
   }

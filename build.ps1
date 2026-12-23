@@ -46,6 +46,7 @@ Get-Dependency 'https://xn--80aaani3am7aog.xn--80ajghhoc2aj1c8b.xn--p1ai/bi/api/
 if((Get-FileHash -LiteralPath $catalog).Hash -ne '03A41B8F090C1CA56DA2BCF10A29061DBCC0197FDB18048FB4A97850BFA09F16'){throw 'Public catalog checksum mismatch'}
 New-Item -ItemType Directory -Force "$work\assets" | Out-Null
 Invoke-Step 'python' @('tools/build_catalog.py',$catalog,"$work\assets\med-catalog.tsv.gz")
+Invoke-Step 'python' @('tools/build_retail_catalog.py','tools/retail-ean.tsv',"$work\assets\retail-ean.tsv.gz")
 Invoke-Step "$bt\aapt2.exe" @('link','-I',$androidJar,'--manifest','AndroidManifest.xml','--java',"$work\gen",'-A',"$work\assets",'-o',"$work\base.apk","$work\res.zip")
 $sources=@(Get-ChildItem 'src',"$work\gen" -Recurse -Filter *.java | ForEach-Object FullName)
 Invoke-Step "$java\javac.exe" (@('--release','8','-encoding','UTF-8','-cp',"$androidJar;$tessJar;$zxing;$ortJar",'-d',"$work\classes")+$sources)

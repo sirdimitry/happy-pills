@@ -15,8 +15,8 @@ final class CabinetTransfer {
  static final int PACK_LIMIT=500;
  static final String[] PROFILE={"trade","strength","form","maker","volume"};
  static final class Pack {
-  String name,unit,expiry,photo,gtin;
-  int full,left;
+  String name,unit,expiry,photo,gtin,color,form,category,bottle;
+  int full,left,shape=-1;
   boolean estimated;
   JSONObject profile;
  }
@@ -77,6 +77,11 @@ final class CabinetTransfer {
      if(out.packs.size()>=PACK_LIMIT)throw new JSONException("size");
      JSONObject p=packages.getJSONObject(j);
      Pack x=new Pack();x.name=name;
+     if(med.has("pill_color"))x.color=MedicineAppearance.normalizeColor(clean(med,"pill_color",40));
+     if(med.has("bottle_color"))x.bottle=MedicineAppearance.normalizeColor(clean(med,"bottle_color",40));
+     if(med.has("med_form"))x.form=MedicineAppearance.normalizeForm(clean(med,"med_form",40));
+     if(med.has("med_category"))x.category=MedicineAppearance.normalizeCategory(clean(med,"med_category",40));
+     if(med.has("shape")&&!med.isNull("shape")){Object rawShape=med.opt("shape");if(!(rawShape instanceof Number)||((Number)rawShape).doubleValue()!=((Number)rawShape).intValue()||((Number)rawShape).intValue()<0||((Number)rawShape).intValue()>8)throw new JSONException("shape");x.shape=((Number)rawShape).intValue();}
      x.unit=clean(p,"unit",12);
      if(!StockMeasure.PCS.equals(x.unit)&&!StockMeasure.measured(x.unit))throw new JSONException("unit");
      x.full=quantity(p,"full",x.unit);x.left=quantity(p,"remaining",x.unit);

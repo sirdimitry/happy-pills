@@ -295,6 +295,7 @@
     <string name="stock_scan_first">Отсканируй код на пачке, чтобы найти запись в справочнике.</string>
     <string name="stock_catalog_loading">Сверяем с офлайн-справочником…</string>
     <string name="stock_open_grls">Госреестр лекарств Минздрава ↗</string>
+    <string name="stock_price_registry_source">Источник розничных штрихкодов: реестр цен ГРЛС ↗</string>
     <string name="stock_mdlp_source">Источник: открытые данные МДЛП ↗</string>
     <string name="stock_catalog_unavailable">Офлайн-справочник недоступен.</string>
     <string name="stock_gtin_missing">Нет однозначной записи для GTIN %1$s.</string>
@@ -303,7 +304,7 @@
     <string name="stock_gtin">Штрихкод товара · GTIN %1$s</string>
     <string name="stock_primary_count">Количество в первичной упаковке (справочник): %1$s</string>
     <string name="stock_primary_size">Масса / объём первичной упаковки (справочник): %1$s</string>
-    <string name="catalog_snapshot">Версия справочника: %1$s. Срок годности конкретной пачки берётся с упаковки.</string>
+    <string name="catalog_snapshot">Версия МДЛП: %1$s. Срок годности конкретной пачки берётся с упаковки.</string>
     <string name="pack_trade">Название на упаковке</string>
     <string name="pack_strength">Дозировка на упаковке (не доза приёма)</string>
     <string name="pack_form">Лекарственная форма</string>

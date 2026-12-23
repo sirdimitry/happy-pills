@@ -1,0 +1,4 @@
+<resources>
+    <string name="intake_undone_short">Отменено</string>
+    <string name="intake_save_failed">Не удалось сохранить отметку. Попробуйте ещё раз.</string>
+</resources>

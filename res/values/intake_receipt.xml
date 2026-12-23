@@ -1,0 +1,4 @@
+<resources>
+    <string name="intake_undone_short">Undone</string>
+    <string name="intake_save_failed">Could not save this dose mark. Try again.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+<string name="app_version">Версия %1$s</string>
+<string name="app_update_check">Проверить обновления</string>
+<string name="app_update_checking">Проверяем GitHub…</string>
+<string name="app_update_current">У вас актуальная версия.</string>
+<string name="app_update_failed">Не удалось проверить обновления. Попробуйте позже.</string>
+<string name="app_update_available">Вышла Happy Pills %1$s</string>
+<string name="app_update_open">Скачать на GitHub</string>
+<string name="app_update_dismiss">Закрыть сообщение об обновлении</string>
+</resources>

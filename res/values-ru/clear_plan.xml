@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clear_plan">Снять все назначения</string>
+    <string name="clear_plan_description">Приложение уберёт все назначения, черновики и напоминания о приёме. Аптечка и история приёма сохранятся. Это изменение только в приложении: следуй указаниям врача.</string>
+    <string name="clear_plan_confirm">Снять назначения</string>
+    <string name="clear_plan_done">Назначения сняты</string>
+    <string name="clear_plan_failed">Не удалось снять назначения</string>
+</resources>

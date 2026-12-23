@@ -19,7 +19,7 @@ final class PackPhotoOcr {
    if(!p.fields[1].isEmpty())strengths.add(p.fields[1]);if(!p.fields[4].isEmpty())volumes.add(p.fields[4]);
   }
   void line(String raw,float confidence,float size){
-   String t=PhotoPack.cleanTitle(raw);if(t.isEmpty()||confidence<39f)return;
+   String t=PhotoPack.titleFromLine(raw);if(t.isEmpty()||confidence<39f)return;
    String k=t.toLowerCase(Locale.ROOT);
    float letters=0,upper=0;for(int i=0;i<t.length();i++)if(Character.isLetter(t.charAt(i))){letters++;if(Character.isUpperCase(t.charAt(i)))upper++;}
    float score=confidence*.55f+Math.min(size,.16f)*260f+((letters>0&&upper/letters>.8f)?8f:0f);
@@ -40,6 +40,21 @@ final class PackPhotoOcr {
    }
    return new PhotoPack(visible,new String[]{name,unique(strengths),"","",unique(volumes)},quantities);
   }
+ }
+ static PhotoPack runLatin(TessBaseAPI tess,Bitmap photo){
+  Acc a=new Acc();
+  Bitmap whole=prepare(photo,0,0,1,1,1250,false);
+  try{pass(tess,whole,11,1,a,true);}finally{whole.recycle();}
+  for(float[] patch:new float[][]{
+   {.10f,.32f,.89f,.60f,11},{.12f,.33f,.76f,.58f,7},
+   {.12f,.35f,.76f,.57f,7},{.03f,.25f,.96f,.55f,11},
+   {.05f,.43f,.95f,.71f,11}}){
+   if(Thread.currentThread().isInterrupted())break;
+   Bitmap tile=prepare(photo,patch[0],patch[1],patch[2],patch[3],1200,false);
+   try{pass(tess,tile,(int)patch[4],patch[3]-patch[1],a,true);}finally{tile.recycle();}
+  }
+  a.candidates.values().removeIf(x->!PhotoPack.latinTitle(x.text));
+  return a.finish();
  }
  static PhotoPack run(TessBaseAPI tess,Bitmap photo){
   Acc a=new Acc();

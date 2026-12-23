@@ -1,0 +1,12 @@
+<resources>
+    <string name="quick_intake">Log one-time dose</string>
+    <string name="quick_hint">Enter only what you already took. No reminder will be created.</string>
+    <string name="quick_amount">Amount taken (%1$s)</string>
+    <string name="quick_invalid">Enter an amount greater than zero.</string>
+    <string name="quick_unavailable">Could not change the dose log. Check this medicine’s stock.</string>
+    <string name="quick_not_enough">Not enough usable stock. Check the remaining amount and expiry dates.</string>
+    <string name="quick_saved">Dose logged and stock updated.</string>
+    <string name="quick_undo_hint">Remove this dose log and return the amount to your cabinet?</string>
+    <string name="quick_undone">Dose removed and stock restored.</string>
+    <string name="quick_latest">Last logged today · %1$s · %2$s</string>
+</resources>
