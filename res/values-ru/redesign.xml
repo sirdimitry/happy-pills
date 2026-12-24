@@ -4,4 +4,7 @@
     <string name="redesign_next_title">Следующий приём</string>
     <string name="redesign_next_open">К расписанию</string>
     <string name="redesign_plan_tools">Назначения</string>
+    <string name="redesign_appearance_details">Внешний вид и категория</string>
+    <string name="redesign_schedule_short">Приёмы</string>
+    <string name="redesign_entries_short">Записи</string>
 </resources>

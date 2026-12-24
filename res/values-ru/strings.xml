@@ -50,7 +50,7 @@
     <string name="hp_couldn_t_open_the_backup_the_format_or_schedule_doe_30" formatted="false">"Копия не открыта. Формат или расписание не совпадают; текущие записи сохранены."</string>
     <string name="hp_name_31" formatted="false">"Название"</string>
     <string name="hp_medication_name_32" formatted="false">"Название препарата"</string>
-    <string name="hp_add_a_medication_to_stock_33" formatted="false">"Добавить упаковку"</string>
+    <string name="hp_add_a_medication_to_stock_33" formatted="false">"Добавить лекарство"</string>
     <string name="hp_add_34" formatted="false">"Добавить"</string>
     <string name="hp_enter_a_name_35" formatted="false">"Нужно название"</string>
     <string name="hp_mmm_d_at_hh_mm_36" formatted="false">"dd.MM \'в\' HH:mm"</string>
@@ -60,7 +60,7 @@
     <string name="hp_pack_expired_42" formatted="false">"Срок годности истёк"</string>
     <string name="hp_pack_43" formatted="false">"Упаковка: "</string>
     <string name="hp_it_no_longer_counts_toward_your_stock_44" formatted="false">". Она не учитывается в запасе."</string>
-    <string name="hp_my_medicine_cabinet_45" formatted="false">"Моя аптечка"</string>
+    <string name="hp_my_medicine_cabinet_45" formatted="false">"Аптечка"</string>
     <string name="hp_get_a_reminder_24_hours_before_the_last_full_dose_y_46" formatted="false">"По подтверждённому расписанию напомним за 24 часа до последнего полного приёма из запаса."</string>
     <string name="hp_add_medication_47" formatted="false">"＋ Добавить лекарство"</string>
     <string name="hp_prescription_report_48" formatted="false">"Отчёт по выписке"</string>
@@ -284,7 +284,7 @@
     <string name="course_exact">Хватит ровно на курс</string>
     <string name="course_extra">Хватит на курс · останется %1$d</string>
     <string name="course_date_missing">Дата окончания не указана. Остаток до конца курса не рассчитать.</string>
-    <string name="stock_next_missing">Первый приём, на который не хватит: %1$s</string>
+    <string name="stock_next_missing">Не хватит на приём %1$s</string>
     <string name="stock_review">Сверь количество в пачке и дозировку в расписании.</string>
     <string name="stock_back">‹ Аптечка</string>
     <string name="stock_from_prescription">Приём по подтверждённому расписанию</string>
@@ -347,7 +347,7 @@
         <item>Звёздочка от капсулы за пачку, найденную до того, как она стала антиквариатом.</item>
     </string-array>
     <string name="stock_back_accessible">Назад в аптечку</string>
-<string name="pack_in_use">Сейчас используется</string><string name="pack_added_on">Добавлена %1$s</string><string name="stock_until_dose">Запаса хватит до приёма %1$s включительно</string><string name="course_set_end">Задать дату окончания</string>    <string name="pack_collapse_all">Свернуть все</string>
+<string name="pack_in_use">Сейчас используется</string><string name="pack_added_on">Добавлена %1$s</string><string name="stock_until_dose">Запас до %1$s включительно</string><string name="course_set_end">Задать дату окончания</string>    <string name="pack_collapse_all">Свернуть все</string>
     <string name="pack_expand_all">Развернуть все</string>
     <string name="pack_drag_hint">Зажмите и потяните пачку. Подержите дольше, чтобы открыть меню.</string>
     <string name="pack_expired_badge">Просрочена</string>

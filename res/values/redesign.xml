@@ -4,4 +4,7 @@
     <string name="redesign_next_title">Next intake</string>
     <string name="redesign_next_open">View in schedule</string>
     <string name="redesign_plan_tools">Prescription tools</string>
+    <string name="redesign_appearance_details">Appearance and category</string>
+    <string name="redesign_schedule_short">Intakes</string>
+    <string name="redesign_entries_short">Entries</string>
 </resources>

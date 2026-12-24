@@ -50,7 +50,7 @@
     <string name="hp_couldn_t_open_the_backup_the_format_or_schedule_doe_30" formatted="false">"Couldn’t open the backup. The format or schedule doesn’t match. Your current entries were kept."</string>
     <string name="hp_name_31" formatted="false">"Name"</string>
     <string name="hp_medication_name_32" formatted="false">"Medication name"</string>
-    <string name="hp_add_a_medication_to_stock_33" formatted="false">"Add a medication to stock"</string>
+    <string name="hp_add_a_medication_to_stock_33" formatted="false">"Add medication"</string>
     <string name="hp_add_34" formatted="false">"Add"</string>
     <string name="hp_enter_a_name_35" formatted="false">"Enter a name"</string>
     <string name="hp_mmm_d_at_hh_mm_36" formatted="false">"MMM d \'at\' HH:mm"</string>
@@ -60,7 +60,7 @@
     <string name="hp_pack_expired_42" formatted="false">"Pack expired"</string>
     <string name="hp_pack_43" formatted="false">"Pack: "</string>
     <string name="hp_it_no_longer_counts_toward_your_stock_44" formatted="false">". It no longer counts toward your stock."</string>
-    <string name="hp_my_medicine_cabinet_45" formatted="false">"My medicine cabinet"</string>
+    <string name="hp_my_medicine_cabinet_45" formatted="false">"Medicine cabinet"</string>
     <string name="hp_get_a_reminder_24_hours_before_the_last_full_dose_y_46" formatted="false">"Get a reminder 24 hours before the last full dose your stock covers, based on the confirmed schedule."</string>
     <string name="hp_add_medication_47" formatted="false">"＋ Add medication"</string>
     <string name="hp_prescription_report_48" formatted="false">"Prescription report"</string>

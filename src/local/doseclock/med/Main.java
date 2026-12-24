@@ -62,13 +62,32 @@ public class Main extends Activity {
  LinearLayout page; boolean all=false,stockTab=false;
  private int detailStock=-1,listY=0,resumeY=0;
  private boolean recapOpen=false;private int recapYear=LocalDate.now().getYear();
- private String resumeKey="";
+ private String resumeKey="",displayedKey="";
+ private final LinkedHashMap<String,Integer> viewportPositions=new LinkedHashMap<>();
+ private void saveViewport(){
+  if(page==null||displayedKey.isEmpty())return;
+  viewportPositions.remove(displayedKey);viewportPositions.put(displayedKey,scrollY());
+  while(viewportPositions.size()>64)viewportPositions.remove(viewportPositions.keySet().iterator().next());
+ }
+ private void restoreViewportState(Bundle b){
+  if(b==null)return;Bundle positions=b.getBundle("viewportPositions");
+  if(positions!=null)for(String key:positions.keySet())viewportPositions.put(key,Math.max(0,positions.getInt(key)));
+ }
+ private void saveViewportState(Bundle b){
+  saveViewport();Bundle positions=new Bundle();
+  for(Map.Entry<String,Integer> entry:viewportPositions.entrySet())positions.putInt(entry.getKey(),entry.getValue());
+  b.putBundle("viewportPositions",positions);
+ }
  private int scrollY(){return page!=null&&page.getParent() instanceof ScrollView?((ScrollView)page.getParent()).getScrollY():0;}
  private String where(){return stockTab?(recapOpen?"recap:"+recapYear:"cabinet:"+detailStock):all?"all":"day:"+selected;}
- private void rememberScroll(){if(page!=null){resumeY=scrollY();resumeKey=where();}}
+ private void rememberScroll(){if(page!=null){saveViewport();resumeY=scrollY();resumeKey=displayedKey;}}
  private void restoreScroll(int y){
   if(page==null||!(page.getParent() instanceof ScrollView))return;
-  ScrollView s=(ScrollView)page.getParent();if(y>0)s.post(()->{if(page.getParent()==s)s.scrollTo(0,y);});
+  ScrollView s=(ScrollView)page.getParent();if(y>0){
+   Runnable restore=()->{if(page!=null&&page.getParent()==s)s.scrollTo(0,y);};
+   if(s.isLaidOut())s.post(restore);
+   else s.addOnLayoutChangeListener(new View.OnLayoutChangeListener(){public void onLayoutChange(View v,int l,int t,int r,int b,int ol,int ot,int or,int ob){s.removeOnLayoutChangeListener(this);restore.run();}});
+  }
  }
  @Override protected void onPause(){releaseForeground=false;rememberScroll();backgroundAt=android.os.SystemClock.elapsedRealtime();super.onPause();}
  private boolean courseJustEnded=false;
@@ -83,7 +102,7 @@ public class Main extends Activity {
  }
  private void defaultTab(){
   all=false;stockTab=endedCourse();detailStock=-1;recapOpen=false;selected=LocalDate.now();courseJustEnded=stockTab;
-  resumeKey="";resumeY=0;listY=0;
+  resumeKey="";resumeY=0;listY=0;viewportPositions.clear();
  }
  float lid=-1f; android.animation.ValueAnimator eyeAnimation;
  boolean hideNames(){return prefs(this).getBoolean("privacy_eye",false);} LocalDate selected=LocalDate.now();
@@ -209,14 +228,14 @@ public class Main extends Activity {
  static final String[] PURCHASE_CURRENCIES={"RUB","USD","EUR","KZT","GBP","INR","CNY","AED","JPY","BYN","TRY"};
  static boolean allowed(Context c){return ((AlarmManager)c.getSystemService(ALARM_SERVICE)).canScheduleExactAlarms();}
  static boolean delivery(Context c){return prefs(c).getBoolean("delivery_enabled",false);}
- void deliveryControls(LinearLayout panel){
+ void deliveryControls(LinearLayout panel,AlertDialog parent,Runnable refresh){
   add(panel,entryAction(label(delivery(this)?R.string.hp_pause_reminders_9:R.string.hp_enable_reminders_10),15,()->{
-   if(delivery(this)){prefs(this).edit().putBoolean("delivery_enabled",false).commit();sync(this);syncLive(this);draw();return;}
-   pillDialog().setTitle(label(R.string.hp_enable_reminders_11))
+   if(delivery(this)){prefs(this).edit().putBoolean("delivery_enabled",false).commit();sync(this);syncLive(this);draw();refresh.run();return;}
+   showStep(parent,pillDialog().setTitle(label(R.string.hp_enable_reminders_11))
     .setMessage(label(R.string.hp_you_ll_get_notifications_for_the_confirmed_schedule_12))
     .setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(label(R.string.hp_enable_14),(d,w)->{
-     prefs(this).edit().putBoolean("delivery_enabled",true).commit();sync(this);syncLive(this);draw();
-    }).show();
+     prefs(this).edit().putBoolean("delivery_enabled",true).commit();sync(this);syncLive(this);draw();refresh.run();
+    }).create());
   }),0);
  }
  static final int EXPORT_BACKUP=5191, IMPORT_BACKUP=5192, COURSE_PHOTO=5193, STOCK_DOC=5194, CABINET_JSON=5195, CABINET_ZIP=5196, CABINET_IMPORT=5197, PLAN_DOC=5198;
@@ -590,11 +609,11 @@ static final String STOCK="local.doseclock.STOCK";
    bottleLabel.setText(getString(R.string.med_bottle_color,MedicineAppearance.colorLabel(this,appearance.bottle)));bottleRow.setContentDescription(bottleLabel.getText());};
   appearance.onColorChange=refresh;appearance.onFormChange=refresh;appearance.onBottleChange=refresh;
   bottleRow.setOnClickListener(v->{MotionFeedback.tap(v);MedicineAppearance.State picker=new MedicineAppearance.State(appearance.bottle,null,null);LinearLayout palette=col();palette.setPadding(dp(18),dp(8),dp(18),dp(12));add(palette,MedicineAppearance.colorPicker(this,picker),0);
-   pillDialog().setTitle(label(R.string.med_bottle_title)).setView(palette).setNegativeButton(label(R.string.hp_cancel_13),null)
-    .setPositiveButton(label(R.string.hp_save_changes_117),(d,w)->{appearance.bottle=picker.color;refresh.run();}).show();});
-  line.setOnClickListener(v->{if(MedicineAppearance.specialForm(effective.get()))return;MotionFeedback.tap(v);pillDialog().setTitle(label(R.string.cab_pill_shape)).setSingleChoiceItems(labels,validShape(shape[0]),(d,which)->{
-   shape[0]=which;changed[0]=true;refresh.run();d.dismiss();
-  }).setNegativeButton(label(R.string.hp_cancel_13),null).show();});rowMotion(line);rowMotion(bottleRow);refresh.run();return area;
+   showStep(dialogFor(v),pillDialog().setTitle(label(R.string.med_bottle_title)).setView(palette).setNegativeButton(label(R.string.hp_cancel_13),null)
+    .setPositiveButton(label(R.string.hp_save_changes_117),(d,w)->{appearance.bottle=picker.color;refresh.run();}).create());});
+  line.setOnClickListener(v->{if(MedicineAppearance.specialForm(effective.get()))return;MotionFeedback.tap(v);selectInline(line,labels,validShape(shape[0]),which->{
+   shape[0]=which;changed[0]=true;refresh.run();
+  });});rowMotion(line);rowMotion(bottleRow);refresh.run();return area;
  }
  void medicinePhoto(int k){
   JSONObject medicine=stocks(this).optJSONObject(k);if(medicine==null)return;
@@ -626,7 +645,7 @@ static final String STOCK="local.doseclock.STOCK";
   add(fields,t(label(R.string.med_appearance_group_hint),12,SUB,false),6);
   add(fields,t(label(R.string.cab_shape_hint),13,SUB,false),10);
   add(fields,t(label(R.string.cab_pack_edit_hint),13,SUB,false),8);
-  AlertDialog d=pillDialog().setTitle(label(R.string.cab_edit_medicine)).setView(sc).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(label(R.string.hp_save_changes_117),null).create();
+  AlertDialog d=formDialog().setTitle(label(R.string.cab_edit_medicine)).setView(sc).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(label(R.string.hp_save_changes_117),null).create();
   final String[] confirmed={""};
   java.util.function.Consumer<Boolean> commit=new java.util.function.Consumer<Boolean>(){public void accept(Boolean photo){
    String next=name.getText().toString().trim();String key=next.toLowerCase(Locale.ROOT);
@@ -639,8 +658,8 @@ static final String STOCK="local.doseclock.STOCK";
    }
    if(!next.equals(oldName)&&!next.equals(confirmed[0])){
     final boolean openPhoto=photo;
-    pillDialog().setTitle(label(R.string.cab_rename_confirm)).setMessage(label(R.string.cab_rename_explain)).setNegativeButton(label(R.string.hp_cancel_13),null)
-     .setPositiveButton(label(R.string.hp_save_changes_117),(q,w)->{confirmed[0]=next;accept(openPhoto);}).show();return;
+    showStep(d,pillDialog().setTitle(label(R.string.cab_rename_confirm)).setMessage(label(R.string.cab_rename_explain)).setNegativeButton(label(R.string.hp_cancel_13),null)
+     .setPositiveButton(label(R.string.hp_save_changes_117),(q,w)->{confirmed[0]=next;accept(openPhoto);}).create());return;
    }
    try{
     for(int j=0;j<cabinet.length();j++){JSONObject v=cabinet.optJSONObject(j);if(v!=null&&oldKey.equals(stockKey(v))){v.put("name",next);if(changed[0])v.put("shape",validShape(shape[0]));appearance.writeChangedTo(v);}}
@@ -661,7 +680,6 @@ static final String STOCK="local.doseclock.STOCK";
   scheduleFromNewPack=false;
   LinearLayout fields=col();fields.setPadding(dp(18),0,dp(18),0);
   ScrollView menuScroll=new ScrollView(this);menuScroll.addView(fields);
-  add(fields,t(label(R.string.cab_add_intro),14,SUB,false),12);
   AlertDialog d=pillDialog().setTitle(label(R.string.hp_add_a_medication_to_stock_33)).setView(menuScroll)
    .setNegativeButton(label(R.string.hp_cancel_13),null).create();
   add(fields,cabinetRoute(1,R.string.cab_scan,R.string.cab_scan_hint,()->{
@@ -979,14 +997,14 @@ static final String STOCK="local.doseclock.STOCK";
   return label(R.string.course_date_missing);
  }
  void stockSummary(LinearLayout card,JSONObject o){
-  add(card,t(stockCount(o),15,MINT,true),4);
+  add(card,t(stockCount(o),15,FG,true),4);
   if(!hasCurrentPlan(this,stockName(o)))return;
   StockForecast f=precise(this,o);
   if(f==null){add(card,t(label(StockMeasure.measured(stockUnit(o))?R.string.measure_dose_label:R.string.stock_review),13,SUB,false),3);return;}
   if(f.approximate)add(card,t(label(R.string.measure_estimate_info),13,SUB,false),4);
   if(f.courseBound)add(card,t(courseResult(f),15,f.shortage>0||f.missing!=null?WARN:FG,true),3);
   else if(f.last!=null)add(card,t(getString(R.string.stock_until_dose,f.last.format(stockClock(this))),15,FG,true),3);
-  if(f.missing!=null)add(card,t(getString(R.string.stock_next_missing,f.missing.format(stockClock(this))),13,SUB,false),2);
+  if(f.missing!=null)add(card,t(getString(R.string.stock_next_missing,f.missing.format(stockClock(this))),13,f.courseBound&&f.shortage>0||!f.missing.isAfter(LocalDateTime.now().plusHours(24))?WARN:SUB,false),2);
   if(f.courseBound&&f.last!=null&&f.missing!=null)add(card,t(label(R.string.hp_last_full_dose_41)+f.last.format(stockClock(this)),13,SUB,false),2);
  }
  LinearLayout cabinetCard(){
@@ -1110,8 +1128,8 @@ static final String STOCK="local.doseclock.STOCK";
   if(detailStock>=0){JSONObject o=a.optJSONObject(detailStock);if(o!=null){drawStockDetail(detailStock,o);return;}detailStock=-1;}
   add(page,t(label(R.string.hp_my_medicine_cabinet_45),24,FG,true),10);
   add(page,btn(label(R.string.hp_add_medication_47),true,this::addStock),8);
-  LinearLayout reports=adaptiveActions();putAction(reports,btn(label(R.string.hp_prescription_report_48),false,this::documentOptions),0);
-  putAction(reports,btn(label(R.string.recap_title),false,()->{View previous=currentPageView();listY=scrollY();recapOpen=true;recapYear=LocalDate.now().getYear();draw();animatePageChange(previous,1,false);}),8);add(page,reports,13);
+  LinearLayout reports=adaptiveActions();TextView report=entryAction(label(R.string.hp_prescription_report_48),14,this::documentOptions);report.setGravity(Gravity.CENTER);putAction(reports,report,0);
+  TextView stats=entryAction(label(R.string.recap_title),14,()->{View previous=currentPageView();listY=scrollY();recapOpen=true;recapYear=LocalDate.now().getYear();draw();animatePageChange(previous,1,false);});stats.setGravity(Gravity.CENTER);putAction(reports,stats,8);add(page,reports,8);
   Set<String> seen=new HashSet<>();
   for(int i=0;i<a.length();i++){final int k=i;JSONObject o=a.optJSONObject(i);if(o==null)continue;
    String name=stockName(o);if(!seen.add(stockKey(o)))continue;
@@ -1120,8 +1138,9 @@ static final String STOCK="local.doseclock.STOCK";
    View symbol=new Pill(cabinetDisplayShape(this,o),MedicineAppearance.color(o),visualForm,MedicineAppearance.bottleColor(o));
    LinearLayout.LayoutParams symbolSize=new LinearLayout.LayoutParams(dp(48),dp(48));symbolSize.setMarginEnd(dp(12));top.addView(symbol,symbolSize);
    LinearLayout words=col();TextView title=t(name,18,FG,true);add(words,title,4);
-   stockSummary(words,o);top.addView(words,new LinearLayout.LayoutParams(0,-2,1));
+   boolean large=tightActions();if(!large)stockSummary(words,o);top.addView(words,new LinearLayout.LayoutParams(0,-2,1));
    ImageView arrow=pillChevron(false);top.addView(arrow,new LinearLayout.LayoutParams(dp(28),dp(32)));add(p,top,0);
+   if(large){LinearLayout summary=col();summary.setPadding(0,dp(6),0,0);stockSummary(summary,o);add(p,summary,0);}
    p.setMinimumHeight(dp(64));p.setFocusable(true);p.setBackground(new RippleDrawable(ColorStateList.valueOf(RIPPLE),framed(SUR,EDGE,20),box(Color.WHITE,20)));
    p.setOnClickListener(v->{MotionFeedback.tap(v);View previous=currentPageView();listY=scrollY();packExpansion.clear();detailStock=k;draw();animatePageChange(previous,1,false);});
    rowMotion(p);add(page,p,9);
@@ -1959,16 +1978,18 @@ static final String STOCK="local.doseclock.STOCK";
     if(matches.isEmpty()){Toast.makeText(this,label(R.string.plan_match_no_results),Toast.LENGTH_LONG).show();return;}
     ArrayList<PlanProduct> snapshot=new ArrayList<>(matches);
     String[] choices=new String[snapshot.size()];for(int i=0;i<choices.length;i++)choices[i]=snapshot.get(i).label;
-    pillDialog().setTitle(label(R.string.plan_match_choose)).setItems(choices,(p,i)->{
+    AlertDialog chooser=pillDialog().setTitle(label(R.string.plan_match_choose)).setItems(choices,null).setNegativeButton(label(R.string.hp_cancel_13),null).create();
+    showStep(dialogFor(name),chooser);
+    chooser.getListView().setOnItemClickListener((list,item,i,id)->{
      PlanProduct choice=snapshot.get(i);
-     pillDialog().setTitle(label(R.string.plan_match_verify)).setMessage(choice.label+"\n\n"+label(R.string.plan_match_verify_hint))
+     showStep(chooser,pillDialog().setTitle(label(R.string.plan_match_verify)).setMessage(choice.label+"\n\n"+label(R.string.plan_match_verify_hint))
       .setNegativeButton(label(R.string.hp_cancel_13),null)
-      .setPositiveButton(label(R.string.hp_confirm_250),(dialog,n)->{name.setText(choice.name);selected[0]=choice.details;selected[1]=choice.name;queried[0]=choice.name;match.setText(choice.label);}).show();
-    }).setNegativeButton(label(R.string.hp_cancel_13),null).show();
+      .setPositiveButton(label(R.string.hp_confirm_250),(dialog,n)->{name.setText(choice.name);selected[0]=choice.details;selected[1]=choice.name;queried[0]=choice.name;match.setText(choice.label);chooser.dismiss();}).create());
+    });
    }),4);
    check.setOnCheckedChangeListener((b,on)->{detail.setVisibility(on?View.VISIBLE:View.GONE);if(on&&!queried[0].equals(name.getText().toString().trim()))lookup.run();});
   }
-  AlertDialog d=pillDialog().setTitle(label(R.string.plan_import_select)).setView(sc)
+  AlertDialog d=formDialog().setTitle(label(R.string.plan_import_select)).setView(sc)
    .setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(label(R.string.plan_import_create),null).create();d.show();
   d.getButton(-1).setOnClickListener(v->{
    ArrayList<ImportCandidate> candidates=new ArrayList<>();
@@ -2055,11 +2076,17 @@ static final String STOCK="local.doseclock.STOCK";
   StringBuilder msg=new StringBuilder(getString(R.string.plan_doc_import_compare,fresh.size(),shared.size(),conflicts.size(),already)).append("\n\n");
   LinkedHashSet<String> names=new LinkedHashSet<>();for(ImportCandidate c:shared.keySet())names.add(c.name);for(ImportCandidate c:conflicts)names.add(c.name);for(String name:names)msg.append("• ").append(hideNames()?label(R.string.hp_hidden_188):PrescriptionFields.displayName(name)).append("\n");
   msg.append("\n").append(label(R.string.plan_doc_overlap_hint));
-  pillDialog().setTitle(label(R.string.plan_doc_compare_title)).setMessage(msg.toString())
+  AlertDialog comparison=pillDialog().setTitle(label(R.string.plan_doc_compare_title)).setMessage(msg.toString())
    .setNegativeButton(label(R.string.hp_cancel_13),null)
    .setPositiveButton(label(R.string.plan_doc_without_duplicates),(d,w)->finish.accept(false))
-   .setNeutralButton(label(R.string.plan_doc_add_separately),(d,w)->pillDialog().setTitle(label(R.string.plan_doc_add_separately)).setMessage(label(R.string.plan_doc_separate_warning))
-    .setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(label(R.string.hp_confirm_250),(dd,ww)->finish.accept(true)).show()).show();
+   .setNeutralButton(label(R.string.plan_doc_add_separately),null).create();
+  showStep(selection,comparison);
+  comparison.getButton(DialogInterface.BUTTON_NEUTRAL).setOnClickListener(v->{
+   AlertDialog confirmation=pillDialog().setTitle(label(R.string.plan_doc_add_separately)).setMessage(label(R.string.plan_doc_separate_warning))
+    .setNegativeButton(label(R.string.hp_cancel_13),null)
+    .setPositiveButton(label(R.string.hp_confirm_250),(dd,ww)->{finish.accept(true);comparison.dismiss();}).create();
+   showStep(comparison,confirmation);
+  });
  }
  static final class PlanProduct {
   final String name,label,details;final boolean cabinet;final int fit;
@@ -2172,16 +2199,17 @@ static final String STOCK="local.doseclock.STOCK";
   if(newMed&&ref!=null&&newAppearance.form.equals("unknown")&&CatalogPack.isSachet(ref))newAppearance.form="sachet";
   if(newMed&&ref!=null)newAppearance.suggestCategory(MedicineClassification.category(ref));
   if(newMed&&ref==null&&ocr!=null&&newAppearance.form.equals("unknown")&&explicitForm(ocr[2]).equals("sachet"))newAppearance.form="sachet";
-  if(newMed){add(fields,medicineVisualEditor(newShape,newShapeChanged,newAppearance,"unknown"),8);
-   add(fields,t(label(R.string.med_appearance_category),13,SUB,true),2);add(fields,MedicineAppearance.categoryPicker(this,newAppearance),8);suggestMedicineGroup(drugName,newAppearance);add(fields,t(label(R.string.med_appearance_group_hint),12,SUB,false),4);
+  final LinearLayout appearanceFields=col();
+  if(newMed){add(appearanceFields,medicineVisualEditor(newShape,newShapeChanged,newAppearance,"unknown"),8);
+   add(appearanceFields,t(label(R.string.med_appearance_category),13,SUB,true),2);add(appearanceFields,MedicineAppearance.categoryPicker(this,newAppearance),8);suggestMedicineGroup(drugName,newAppearance);add(appearanceFields,t(label(R.string.med_appearance_group_hint),12,SUB,false),4);
   }
   if(newMed&&info!=0)add(fields,t(label(info),13,ref==null?SUB:MINT,true),8);
   if(newMed&&pending!=null){
    LinearLayout actions=row();
    share(actions,btn(label(R.string.hp_view_photo_65),false,()->showPackagePhoto(pending)),0);
    if(ocrLines!=null&&ocrLines.length>0)share(actions,btn(label(R.string.cab_pick_name_line),false,()->{
-    pillDialog().setTitle(label(R.string.cab_pick_name_line)).setItems(ocrLines,(dlg,i)->drugName.setText(ocrLines[i]))
-     .setNegativeButton(label(R.string.hp_cancel_13),null).show();
+    showStep(stockDialog,pillDialog().setTitle(label(R.string.cab_pick_name_line)).setItems(ocrLines,(dlg,i)->drugName.setText(ocrLines[i]))
+     .setNegativeButton(label(R.string.hp_cancel_13),null).create());
    }),8);
    add(fields,actions,7);
   }
@@ -2237,15 +2265,14 @@ static final String STOCK="local.doseclock.STOCK";
   }
   unknownAmount.setOnCheckedChangeListener((check,unknownNow)->{if(unknownNow)q.setText("");changeLabels.run();});
   changeLabels.run();
-  unitButton.setOnClickListener(v->pillDialog().setTitle(label(R.string.measure_label)).setSingleChoiceItems(unitNames,Arrays.asList(unitOptions).indexOf(unit[0]),(dialog,which)->{
+  unitButton.setOnClickListener(v->selectInline(unitButton,unitNames,Arrays.asList(unitOptions).indexOf(unit[0]),which->{
    String next=unitOptions[which];
    if(!next.equals(unit[0])){
     unit[0]=next;unknownAmount.setChecked(false);estimate.setChecked(false);ratio[0]="";ratio[1]="";
     pack.setText(StockMeasure.input(StockMeasure.measured(next)?StockMeasure.explicit(sizeHint,next):found,next));q.setText("");
     changeLabels.run();
    }
-   dialog.dismiss();
-  }).setNegativeButton(label(R.string.hp_cancel_13),null).show());
+  }));
   LinearLayout expiryRow=row(),expiryColumn=col();share(expiryRow,expiryColumn,0);
   EditText expiry=field(expiryColumn,label(R.string.hp_expires_mm_yyyy_or_dd_mm_yyyy_108),displayPackExpiry(codes!=null&&!codes.expiry.isEmpty()?codes.expiry:initial.optString("pack_expiry")));
   TextView magnify=btn(label(R.string.hp_magnify_109),false,this::openExpiryMagnifier);magnify.setContentDescription(label(R.string.hp_magnify_the_expiry_date_on_the_pack_110));
@@ -2253,16 +2280,20 @@ static final String STOCK="local.doseclock.STOCK";
   CheckBox unknown=new CheckBox(this);unknown.setText(label(R.string.hp_expiry_not_known_yet_111));unknown.setChecked(!scanned&&initial.optString("pack_expiry").isEmpty()&&(codes==null||codes.expiry.isEmpty()));add(fields,unknown,6);
   if(scanned||StockMeasure.measured(unit[0]))add(fields,btn(label(R.string.hp_use_full_pack_quantity_112),false,()->{unknownAmount.setChecked(false);q.setText(pack.getText().toString().trim());}),8);
   add(fields,t(newMed?label(R.string.cab_stock_only):scanned?label(R.string.hp_this_pack_will_be_added_to_your_stock_if_it_s_open_113):label(R.string.hp_only_this_pack_will_change_no_new_entry_will_be_cre_114),12,SUB,false),8);
+  if(newMed){
+   appearanceFields.setVisibility(restored!=null&&restored.getBoolean("appearanceOpen")?View.VISIBLE:View.GONE);
+   add(fields,disclosure(label(R.string.redesign_appearance_details),appearanceFields),3);add(fields,appearanceFields,6);
+  }
   JSONObject previousProfile=initial.optJSONObject("product_profile");
   LinearLayout purchaseFields=col();purchaseFields.setVisibility(View.GONE);
-  TextView purchaseToggle=packAction(label(R.string.recap_purchase_details),MINT,()->purchaseFields.setVisibility(purchaseFields.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE));
+  View purchaseToggle=disclosure(label(R.string.recap_purchase_details),purchaseFields);
   add(fields,purchaseToggle,3);add(fields,purchaseFields,5);
   EditText cost=field(purchaseFields,label(R.string.recap_price_paid),initial.optString("recap_price"));
   cost.setInputType(android.text.InputType.TYPE_CLASS_NUMBER|android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
   final String[] currency={initial.optString("recap_currency","RUB")};
   if(!Arrays.asList(PURCHASE_CURRENCIES).contains(currency[0]))currency[0]="RUB";
   TextView currencyButton=btn(label(R.string.recap_currency)+": "+currency[0],false,()->{});
-  currencyButton.setOnClickListener(v->pillDialog().setTitle(label(R.string.recap_currency)).setItems(PURCHASE_CURRENCIES,(dia,i)->{currency[0]=PURCHASE_CURRENCIES[i];currencyButton.setText(label(R.string.recap_currency)+": "+currency[0]);}).setNegativeButton(label(R.string.hp_cancel_13),null).show());
+  currencyButton.setOnClickListener(v->selectInline(currencyButton,PURCHASE_CURRENCIES,Arrays.asList(PURCHASE_CURRENCIES).indexOf(currency[0]),i->{currency[0]=PURCHASE_CURRENCIES[i];currencyButton.setText(label(R.string.recap_currency)+": "+currency[0]);}));
   add(purchaseFields,currencyButton,6);
   EditText purchaseDate=dateField(purchaseFields,label(R.string.recap_purchase_date),initial.optString("recap_date"));
   add(purchaseFields,btn(label(R.string.recap_purchase_today),false,()->purchaseDate.setText(LocalDate.now().toString())),5);
@@ -2273,17 +2304,17 @@ static final String STOCK="local.doseclock.STOCK";
    if(restored.getBoolean("recapPurchaseOpen",false))purchaseFields.setVisibility(View.VISIBLE);
   }
   LinearLayout optional=col();optional.setVisibility(View.VISIBLE);
-  TextView editInfo=packAction(label(R.string.pack_fields_optional),MINT,()->optional.setVisibility(optional.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE));if(!newMed)add(fields,editInfo,1);add(fields,optional,5);
+  View editInfo=disclosure(label(R.string.pack_fields_optional),optional);if(!newMed)add(fields,editInfo,1);add(fields,optional,5);
   String[] known=ref!=null?new String[]{ref[0],ref[2],ref[3],ref[4],CatalogPack.volume(ref)}:ocr;
   EditText[] profileFields=new EditText[PROFILE_KEYS.length];
   for(int i=0;i<PROFILE_KEYS.length;i++){
    profileFields[i]=newMed&&(i==0||i==3)?null:field(optional,label(PROFILE_LABELS[i]),known!=null?known[i]:previousProfile==null?"":previousProfile.optString(PROFILE_KEYS[i]));
   }
-  AlertDialog d=pillDialog().setTitle(newMed?label(R.string.hp_add_a_medication_to_stock_33):(scanned?label(R.string.hp_new_pack_115):label(R.string.hp_edit_pack_69)+displayPackNumber(o,packIndex))+" · "+stockName(o)).setView(sc).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(newMed?label(R.string.hp_add_34):scanned?label(R.string.hp_add_pack_116):label(R.string.hp_save_changes_117),null).create();d.show();
+  AlertDialog d=formDialog().setTitle(newMed?label(R.string.hp_add_a_medication_to_stock_33):(scanned?label(R.string.hp_new_pack_115):label(R.string.hp_edit_pack_69)+displayPackNumber(o,packIndex))+" · "+stockName(o)).setView(sc).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(newMed?label(R.string.hp_add_34):scanned?label(R.string.hp_add_pack_116):label(R.string.hp_save_changes_117),null).create();d.show();
   EditText[] entries={pack,q,expiry,profileFields[0],profileFields[1],profileFields[2],profileFields[3],profileFields[4],drugName};
   if(restored!=null){for(int i=0;i<entries.length;i++)if(entries[i]!=null&&restored.containsKey("field"+i))entries[i].setText(restored.getString("field"+i));if(restored.containsKey("unknown"))unknown.setChecked(restored.getBoolean("unknown"));unknownAmount.setChecked(restored.getBoolean("measureUnknown",unknownAmount.isChecked()));}
   stockDialog=d;
-  stockDraft=()->{Bundle state=new Bundle();state.putInt("k",k);state.putInt("packIndex",packIndex);state.putInt("found",found);state.putBoolean("scanned",scanned);state.putBoolean("unknown",unknown.isChecked());state.putString("measureUnit",unit[0]);state.putBoolean("measureUnknown",unknownAmount.isChecked());state.putBoolean("measureEstimated",estimate.isChecked());state.putString("measureRatio",ratio[0]);state.putString("measureBottleMl",ratio[1]);state.putString("photo",pending);state.putString("suggested",suggested);state.putStringArray("catalogRef",ref);state.putStringArray("photoFields",ocr);state.putStringArray("photoLines",ocrLines);state.putInt("catalogInfo",info);state.putInt("cabShape",newShape[0]);state.putBoolean("cabShapeChanged",newShapeChanged[0]);state.putString("recapColor",newAppearance.color);state.putString("recapCategory",newAppearance.category);state.putBoolean("categoryManual",newAppearance.categoryManual);state.putBoolean("categorySuggested",newAppearance.categorySuggested);state.putString("recapForm",newAppearance.form);state.putString("recapBottle",newAppearance.bottle);state.putBoolean("recapAppearanceChanged",newAppearance.changed()||(restored!=null&&restored.getBoolean("recapAppearanceChanged")));state.putString("recapPrice",cost.getText().toString());state.putString("recapDate",purchaseDate.getText().toString());state.putString("recapCurrency",currency[0]);state.putBoolean("recapPurchaseOpen",purchaseFields.getVisibility()==View.VISIBLE);if(codes!=null)codes.save(state);for(int i=0;i<entries.length;i++)if(entries[i]!=null)state.putString("field"+i,entries[i].getText().toString());return state;};
+  stockDraft=()->{Bundle state=new Bundle();state.putInt("k",k);state.putInt("packIndex",packIndex);state.putInt("found",found);state.putBoolean("scanned",scanned);state.putBoolean("unknown",unknown.isChecked());state.putString("measureUnit",unit[0]);state.putBoolean("measureUnknown",unknownAmount.isChecked());state.putBoolean("measureEstimated",estimate.isChecked());state.putString("measureRatio",ratio[0]);state.putString("measureBottleMl",ratio[1]);state.putString("photo",pending);state.putString("suggested",suggested);state.putStringArray("catalogRef",ref);state.putStringArray("photoFields",ocr);state.putStringArray("photoLines",ocrLines);state.putInt("catalogInfo",info);state.putInt("cabShape",newShape[0]);state.putBoolean("cabShapeChanged",newShapeChanged[0]);state.putString("recapColor",newAppearance.color);state.putString("recapCategory",newAppearance.category);state.putBoolean("categoryManual",newAppearance.categoryManual);state.putBoolean("categorySuggested",newAppearance.categorySuggested);state.putString("recapForm",newAppearance.form);state.putString("recapBottle",newAppearance.bottle);state.putBoolean("recapAppearanceChanged",newAppearance.changed()||(restored!=null&&restored.getBoolean("recapAppearanceChanged")));state.putString("recapPrice",cost.getText().toString());state.putString("recapDate",purchaseDate.getText().toString());state.putString("recapCurrency",currency[0]);state.putBoolean("recapPurchaseOpen",purchaseFields.getVisibility()==View.VISIBLE);state.putBoolean("appearanceOpen",appearanceFields.getVisibility()==View.VISIBLE);if(codes!=null)codes.save(state);for(int i=0;i<entries.length;i++)if(entries[i]!=null)state.putString("field"+i,entries[i].getText().toString());return state;};
   if(codes!=null&&codes.recognized())add(fields,t(codes.display(this),13,SUB,false),8);
   final boolean[] savedPhoto={false};
   d.setOnDismissListener(ignored->{if(stockDialog==d){stockDialog=null;stockDraft=null;}
@@ -2319,9 +2350,9 @@ static final String STOCK="local.doseclock.STOCK";
       }
      }
      if(!typedName.equals(confirmedMerge[0])){
-      pillDialog().setTitle(label(R.string.cab_existing_title)).setMessage(label(R.string.cab_existing_msg))
+      showStep(d,pillDialog().setTitle(label(R.string.cab_existing_title)).setMessage(label(R.string.cab_existing_msg))
        .setPositiveButton(label(R.string.hp_add_pack_116),(dlg,which)->{confirmedMerge[0]=typedName;d.getButton(-1).performClick();})
-       .setNegativeButton(label(R.string.hp_cancel_13),null).show();return;
+       .setNegativeButton(label(R.string.hp_cancel_13),null).create());return;
      }
     }
    }
@@ -2435,15 +2466,15 @@ static final String STOCK="local.doseclock.STOCK";
    public void afterTextChanged(android.text.Editable e){}
   };
   used.addTextChangedListener(watcher);toolVolume.addTextChangedListener(watcher);update.run();
-  measureButton.setOnClickListener(v->pillDialog().setTitle(label(R.string.measure_total_unit)).setSingleChoiceItems(options,selected[0],(dialog,i)->{
-   if(i!=selected[0]){
-    selected[0]=i;used.setText("");measureButton.setText(options[i]);
-    toolLabel.setVisibility(i==3?View.VISIBLE:View.GONE);toolVolume.setVisibility(i==3?View.VISIBLE:View.GONE);
-    update.run();
-   }
-   dialog.dismiss();
-  }).setNegativeButton(label(R.string.hp_cancel_13),null).show());
-  AlertDialog d=pillDialog().setTitle(label(R.string.measure_volume_calc)).setView(fields).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(R.string.pill_ok,null).create();d.show();
+  measureButton.setOnClickListener(v->{
+   PopupMenu menu=new PopupMenu(this,measureButton);
+   for(int n=0;n<options.length;n++)menu.getMenu().add(0,n,n,options[n]);
+   menu.setOnMenuItemClickListener(item->{int i=item.getItemId();
+    if(i!=selected[0]){selected[0]=i;used.setText("");measureButton.setText(options[i]);
+     toolLabel.setVisibility(i==3?View.VISIBLE:View.GONE);toolVolume.setVisibility(i==3?View.VISIBLE:View.GONE);update.run();}
+    return true;});menu.show();
+  });
+  AlertDialog d=pillDialog().setTitle(label(R.string.measure_volume_calc)).setView(fields).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(R.string.pill_ok,null).create();showStep(stockDialog,d);
   d.getButton(-1).setOnClickListener(v->{
    if(selected[0]==3&&StockMeasure.read(toolVolume.getText().toString(),StockMeasure.ML)<=0){toolVolume.setError(label(R.string.measure_labeled_cup_ml));return;}
    int n=amount.getAsInt();
@@ -2467,7 +2498,7 @@ static final String STOCK="local.doseclock.STOCK";
   EditText per=field(fields,label(R.string.measure_per_use)+" ("+amountText(0,unit).substring(2)+")",suggested);
   times.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
   per.setInputType(android.text.InputType.TYPE_CLASS_NUMBER|(StockMeasure.scaled(unit)?android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL:0));
-  AlertDialog d=pillDialog().setTitle(label(R.string.measure_used)).setView(fields).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(R.string.pill_ok,null).create();d.show();
+  AlertDialog d=pillDialog().setTitle(label(R.string.measure_used)).setView(fields).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(R.string.pill_ok,null).create();showStep(stockDialog,d);
   d.getButton(-1).setOnClickListener(v->{
    int count=StockMeasure.read(times.getText().toString(),StockMeasure.PCS);
    int dose=StockMeasure.read(per.getText().toString(),unit);
@@ -2483,7 +2514,7 @@ static final String STOCK="local.doseclock.STOCK";
   EditText coefficient=field(fields,label(R.string.measure_drops_per_ml),ratio[0]);
   int numeric=android.text.InputType.TYPE_CLASS_NUMBER|android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL;
   volume.setInputType(numeric);coefficient.setInputType(numeric);
-  AlertDialog d=pillDialog().setTitle(label(R.string.measure_calc_drops)).setView(fields).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(R.string.pill_ok,null).create();d.show();
+  AlertDialog d=pillDialog().setTitle(label(R.string.measure_calc_drops)).setView(fields).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(R.string.pill_ok,null).create();showStep(stockDialog,d);
   d.getButton(-1).setOnClickListener(v->{
    int ml=StockMeasure.read(volume.getText().toString(),StockMeasure.ML),r=StockMeasure.read(coefficient.getText().toString(),StockMeasure.ML);
    int total=StockMeasure.estimateDrops(ml,r);
@@ -2538,7 +2569,7 @@ static final String STOCK="local.doseclock.STOCK";
  private Bundle restoreStockDraft,cabLookup,restoreCabLookup;
  private boolean scanningPackage,packStateSaved;
  private static final java.util.concurrent.ExecutorService PACK_OCR=java.util.concurrent.Executors.newSingleThreadExecutor();
- @Override protected void onSaveInstanceState(Bundle b){b.putInt("courseRow",courseRow);b.putBoolean("allTab",all);b.putString("selectedDay",selected.toString());b.putBoolean("reopenSettings",reopenSettings);rememberScroll();b.putString("resumeKey",resumeKey);b.putInt("resumeY",resumeY);b.putInt("detailStock",detailStock);b.putBoolean("recapOpen",recapOpen);b.putInt("recapYear",recapYear);b.putInt("listY",listY);b.putBoolean("courseJustEnded",courseJustEnded);
+ @Override protected void onSaveInstanceState(Bundle b){b.putInt("courseRow",courseRow);b.putBoolean("allTab",all);b.putString("selectedDay",selected.toString());b.putBoolean("reopenSettings",reopenSettings);rememberScroll();b.putString("resumeKey",resumeKey);b.putInt("resumeY",resumeY);saveViewportState(b);b.putInt("detailStock",detailStock);b.putBoolean("recapOpen",recapOpen);b.putInt("recapYear",recapYear);b.putInt("listY",listY);b.putBoolean("courseJustEnded",courseJustEnded);
   packStateSaved=true;b.putBoolean("scheduleFromNewPack",scheduleFromNewPack);b.putBoolean("stockTab",stockTab);b.putInt("scanK",scanK);b.putInt("scanPackIndex",scanPackIndex);b.putString("photoToken",photoToken);b.putString("scanSource",scanSource);b.putString("scanSuggested",scanSuggested);b.putBoolean("scanCodeOnly",scanCodeOnly);b.putBoolean("manualCodeCrop",manualCodeCrop);
   b.putParcelable("cropSelection",cropView==null?cropSelection:cropView.selection());b.putParcelable("confirmedCrop",confirmedCrop);
   b.putString("expiryZoomToken",expiryZoomToken);
@@ -2779,7 +2810,7 @@ static final String STOCK="local.doseclock.STOCK";
    @Override public boolean onScale(ScaleGestureDetector d){float scale=Math.min(5,Math.max(1,image.getScaleX()*d.getScaleFactor()));image.setPivotX(d.getFocusX());image.setPivotY(d.getFocusY());image.setScaleX(scale);image.setScaleY(scale);return true;}
   });image.setOnTouchListener((v,e)->{pinch.onTouchEvent(e);return true;});
   AlertDialog dlg=pillDialog().setTitle(title).setView(image).setPositiveButton(label(R.string.hp_close_98),null).create();
-  dlg.setOnDismissListener(v->{image.setImageDrawable(null);b.recycle();});dlg.show();
+  showStep(stockDialog,dlg,()->{image.setImageDrawable(null);b.recycle();});
  }
  PhotoPack readCabinetPhoto(File photo)throws IOException{
   Bitmap b=packageBitmap(Uri.fromFile(photo),2200);TessBaseAPI tess=null;
@@ -2961,12 +2992,12 @@ static final String STOCK="local.doseclock.STOCK";
    int issue=i.getIntExtra(CabinetAudit.NOTE,-1);
    pendingAudit=issue>=0&&issue<CabinetAudit.COUNT?issue:Math.floorMod(CabinetAudit.prefs(this).getInt("next_note",1)-1,CabinetAudit.COUNT);
    setIntent(new Intent(this,Main.class));
-   all=false;stockTab=true;detailStock=-1;resumeKey="";resumeY=0;backgroundAt=0;focusLiveTime="";courseJustEnded=endedCourse();return;
+   all=false;stockTab=true;detailStock=-1;recapOpen=false;viewportPositions.remove("cabinet:-1");resumeKey="";resumeY=0;backgroundAt=0;focusLiveTime="";courseJustEnded=endedCourse();return;
   }
   if(i==null||!OPEN_LIVE.equals(i.getAction()))return;
   long now=System.currentTimeMillis(),at=i.getLongExtra("live_at",0);
   if(at<=0||at<now-LIVE_WINDOW||at>now+LIVE_WINDOW||at!=nextUpcoming(this,now))at=nextUpcoming(this,now);
-  all=false;stockTab=false;detailStock=-1;resumeKey="";resumeY=0;focusLiveTime="";
+  all=false;stockTab=false;detailStock=-1;recapOpen=false;resumeKey="";resumeY=0;focusLiveTime="";
   if(at==Long.MAX_VALUE){selected=LocalDate.now();return;}
   ZonedDateTime point=Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault());
   selected=point.toLocalDate();focusLiveTime=point.format(CLOCK);
@@ -3012,11 +3043,11 @@ static final String STOCK="local.doseclock.STOCK";
    alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,at+LIVE_WINDOW,refresh);
   }catch(SecurityException ignored){}
  }
- void liveControls(LinearLayout panel){
+ void liveControls(LinearLayout panel,Runnable refresh){
   if(Build.VERSION.SDK_INT<36)return;
   entryRule(panel);
   Switch toggle=new Switch(this);toggle.setMinHeight(dp(48));toggle.setTextSize(15);toggle.setPaddingRelative(dp(9),0,dp(9),0);toggle.setSwitchPadding(dp(10));toggle.setText(label(R.string.hp_dose_time_in_now_bar_177));toggle.setTextColor(FG);toggle.setChecked(prefs(this).getBoolean("live_dose",true));
-  toggle.setOnCheckedChangeListener((w,on)->{prefs(this).edit().putBoolean("live_dose",on).apply();syncLive(this);draw();});add(panel,toggle,0);
+  toggle.setOnCheckedChangeListener((w,on)->{prefs(this).edit().putBoolean("live_dose",on).apply();syncLive(this);draw();refresh.run();});add(panel,toggle,0);
   TextView info=t(label(R.string.hp_from_20_minutes_before_to_20_minutes_after_a_dose_n_178),13,SUB,false);info.setPaddingRelative(dp(9),0,dp(9),dp(6));add(panel,info,0);
   NotificationManager n=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
   if(toggle.isChecked()&&!n.canPostPromotedNotifications())add(panel,entryAction(label(R.string.hp_allow_live_notifications_179),15,()->{
@@ -3055,6 +3086,7 @@ static final String STOCK="local.doseclock.STOCK";
  private static boolean releaseInFlight=false;
  private static final java.util.ArrayList<java.lang.ref.WeakReference<Main>> releaseWaiters=new java.util.ArrayList<>();
  private View releaseBanner;
+ private FrameLayout releaseHost;
  private TextView releaseStatus;
  private TextView releaseCheckButton,releaseOpenButton;
  private boolean releaseForeground=false;
@@ -3102,12 +3134,12 @@ static final String STOCK="local.doseclock.STOCK";
   if(releaseForeground)renderReleaseBanner(true);
  }
  private void renderReleaseBanner(boolean animate){
-  if(page==null)return;
+  if(releaseHost==null)return;
   String v=availableRelease();
   boolean show=!v.isEmpty()&&!v.equals(releasePrefs().getString("dismissed",""));
-  if(!show){if(releaseBanner!=null&&releaseBanner.getParent()==page)page.removeView(releaseBanner);releaseBanner=null;return;}
-  if(releaseBanner!=null&&releaseBanner.getParent()==page&&v.equals(releaseBanner.getTag()))return;
-  if(releaseBanner!=null&&releaseBanner.getParent()==page)page.removeView(releaseBanner);
+  if(!show){if(releaseBanner!=null&&releaseBanner.getParent()==releaseHost)releaseHost.removeView(releaseBanner);releaseBanner=null;return;}
+  if(releaseBanner!=null&&releaseBanner.getParent()==releaseHost&&v.equals(releaseBanner.getTag()))return;
+  if(releaseBanner!=null&&releaseBanner.getParent()==releaseHost)releaseHost.removeView(releaseBanner);
   final int fill=night()?0xff59451f:0xffffefb8,ink=night()?0xffffedb8:0xff49370d,edge=night()?0xff967942:0xffe6c46b;
   LinearLayout card=col();card.setTag(v);card.setPadding(dp(14),dp(10),dp(14),dp(10));card.setBackground(framed(fill,edge,16));
   LinearLayout heading=row();TextView title=t(getString(R.string.app_update_available,v),16,ink,true);if(Build.VERSION.SDK_INT>=28)title.setAccessibilityHeading(true);
@@ -3119,7 +3151,9 @@ static final String STOCK="local.doseclock.STOCK";
   TextView action=t(label(R.string.app_update_open),14,ink,true);action.setMinHeight(dp(48));action.setGravity(Gravity.CENTER);action.setPadding(dp(8),dp(6),dp(8),dp(6));action.setFocusable(true);
   action.setBackground(new RippleDrawable(ColorStateList.valueOf(0x3049370d),framed(fill,edge,12),box(Color.WHITE,12)));
   action.setOnClickListener(x->{MotionFeedback.tap(x);openReleasePage();});touchMotion(action);add(card,action,0);
-  LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.topMargin=dp(4);lp.bottomMargin=dp(12);page.addView(card,0,lp);releaseBanner=card;
+  FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(-1,-2,Gravity.TOP);
+  lp.setMargins(dp(18),dp(4),dp(18),0);card.setElevation(dp(5));card.setClickable(true);
+  releaseHost.addView(card,lp);releaseBanner=card;
   if(animate&&motion()){card.setAlpha(0f);card.setTranslationY(-dp(6));card.animate().alpha(1f).translationY(0f).setDuration(180).setInterpolator(SOFT_EASE).start();}
  }
  private boolean reopenSettings;
@@ -3129,16 +3163,33 @@ static final String STOCK="local.doseclock.STOCK";
   d.dismiss();reopenSettings=true;recreate();
  }
  private void settingChoices(LinearLayout panel,int title,String key,String[] values,int[] labels,AlertDialog d){
-  add(panel,t(label(title),16,FG,true),4);
-  RadioGroup group=new RadioGroup(this);group.setOrientation(RadioGroup.VERTICAL);
-  String value=prefs(this).getString(key,Copy.SYSTEM);
-  for(int i=0;i<values.length;i++){
-   RadioButton b=new RadioButton(this);b.setId(View.generateViewId());b.setText(label(labels[i]));b.setTextColor(FG);
-   b.setButtonTintList(ColorStateList.valueOf(MINT));b.setMinHeight(dp(48));b.setTag(values[i]);group.addView(b,new RadioGroup.LayoutParams(-1,-2));
-   if(values[i].equals(value))group.check(b.getId());
-  }
-  group.setOnCheckedChangeListener((g,id)->{View v=g.findViewById(id);if(v!=null)chooseSetting(key,(String)v.getTag(),d);});
-  add(panel,group,12);
+  String chosen=prefs(this).getString(key,Copy.SYSTEM);int index=Arrays.asList(values).indexOf(chosen);
+  if(index<0)index=0;final int current=index;
+  LinearLayout line=row();line.setMinimumHeight(dp(52));line.setFocusable(true);line.setPaddingRelative(dp(8),dp(4),dp(6),dp(4));
+  LinearLayout words=col();add(words,t(label(title),16,FG,true),2);add(words,t(label(labels[current]),14,SUB,false),0);share(line,words,0);
+  line.addView(pillChevron(false),new LinearLayout.LayoutParams(dp(28),dp(28)));
+  String[] names=Arrays.stream(labels).mapToObj(this::label).toArray(String[]::new);
+  line.setContentDescription(label(title)+": "+names[current]);
+  entryFeedback(line,()->selectInline(line,names,current,i->chooseSetting(key,values[i],d)));
+  add(panel,line,6);entryRule(panel);
+ }
+ private void openGithub(){
+  try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/sirdimitry/happy-pills")));}
+  catch(ActivityNotFoundException e){Toast.makeText(this,label(R.string.hp_no_browser_available_209),Toast.LENGTH_SHORT).show();}
+ }
+ private void openReminderSettings(){
+  LinearLayout panel=col();panel.setPadding(dp(18),0,dp(18),dp(8));ScrollView scroll=new ScrollView(this);scroll.addView(panel);
+  AlertDialog d=pillDialog().setTitle(label(R.string.entries_reminders)).setView(scroll).setPositiveButton(label(R.string.hp_close_98),null).create();
+  Runnable refresh=()->{d.dismiss();new Handler(Looper.getMainLooper()).post(this::openReminderSettings);};
+  deliveryControls(panel,d,refresh);liveControls(panel,refresh);entryRule(panel);
+  add(panel,entryAction(label(R.string.hp_test_notification_210),15,this::testEntryNotification),0);
+  d.show();
+ }
+ private void openBackupSettings(){
+  LinearLayout panel=col();panel.setPadding(dp(18),0,dp(18),dp(8));
+  AlertDialog d=pillDialog().setTitle(label(R.string.entries_backups)).setView(panel).setPositiveButton(label(R.string.hp_close_98),null).create();
+  add(panel,entryAction(label(R.string.hp_save_a_backup_15),15,()->{d.dismiss();backupPicker(true);}),0);
+  entryRule(panel);add(panel,entryAction(label(R.string.hp_open_a_backup_16),15,()->{d.dismiss();backupPicker(false);}),0);d.show();
  }
  private void openSettings(){
   LinearLayout fields=col();fields.setPadding(dp(20),dp(10),dp(20),0);
@@ -3150,6 +3201,9 @@ static final String STOCK="local.doseclock.STOCK";
   audit.setOnCheckedChangeListener((v,checked)->{CabinetAudit.prefs(this).edit().putBoolean(CabinetAudit.ENABLED,checked).apply();CabinetAudit.schedule(this);});
   add(fields,audit,9);
   add(fields,btn(label(R.string.catalog_settings),false,()->{d.dismiss();openCatalogSettings();}),10);
+  add(fields,btn(label(R.string.entries_reminders),false,()->{d.dismiss();openReminderSettings();}),8);
+  add(fields,btn(label(R.string.entries_backups),false,()->{d.dismiss();openBackupSettings();}),8);
+  add(fields,entryAction(label(R.string.hp_happy_pills_on_github_208),14,this::openGithub),8);
   add(fields,t(getString(R.string.app_version,installedVersion()),15,SUB,true),8);
   releaseStatus=t("",14,SUB,false);releaseStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
   String available=availableRelease();if(!available.isEmpty())releaseStatus.setText(getString(R.string.app_update_available,available));
@@ -3176,8 +3230,8 @@ static final String STOCK="local.doseclock.STOCK";
   b.setContentDescription(label(R.string.settings));b.setFocusable(true);
   b.setOnClickListener(v->{MotionFeedback.tap(v);openSettings();});iconMotion(b);return b;
  }
- public void onCreate(Bundle b){super.onCreate(b);applyPalette();if(b!=null){courseRow=b.getInt("courseRow",-1);stockTab=b.getBoolean("stockTab");all=b.getBoolean("allTab");detailStock=b.getInt("detailStock",-1);recapOpen=b.getBoolean("recapOpen",false);recapYear=b.getInt("recapYear",LocalDate.now().getYear());listY=b.getInt("listY");courseJustEnded=b.getBoolean("courseJustEnded");resumeKey=b.getString("resumeKey","");resumeY=b.getInt("resumeY");reopenSettings=b.getBoolean("reopenSettings");try{selected=LocalDate.parse(b.getString("selectedDay",""));}catch(RuntimeException invalid){}scanK=b.getInt("scanK",-1);photoToken=b.getString("photoToken");}restorePackState(b);if(b==null){defaultTab();selectLive(getIntent());}getWindow().getDecorView().setSystemUiVisibility(night()?0:View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);getWindow().setStatusBarColor(BG);getWindow().setNavigationBarColor(BG);channel(this);rows(this);migratePrescriptionDocuments();removeDuplicatePrescriptionDrafts();}
- public void onResume(){super.onResume();releaseForeground=true;sync(this);syncLive(this);CatalogUpdate.schedule(this,false);CabinetAudit.schedule(this);if(scanK<0&&focusLiveTime.isEmpty()){boolean ended=endedCourse();if((ended&&!courseJustEnded)||(backgroundAt>0&&android.os.SystemClock.elapsedRealtime()-backgroundAt>=30*60*1000L))defaultTab();courseJustEnded=ended;}draw();if(where().equals(resumeKey))restoreScroll(resumeY);resumePackState();if(reopenSettings){reopenSettings=false;openSettings();}showAuditCard();checkAppRelease(false);}
+ public void onCreate(Bundle b){super.onCreate(b);applyPalette();if(b!=null){courseRow=b.getInt("courseRow",-1);stockTab=b.getBoolean("stockTab");all=b.getBoolean("allTab");detailStock=b.getInt("detailStock",-1);recapOpen=b.getBoolean("recapOpen",false);recapYear=b.getInt("recapYear",LocalDate.now().getYear());listY=b.getInt("listY");courseJustEnded=b.getBoolean("courseJustEnded");resumeKey=b.getString("resumeKey","");resumeY=b.getInt("resumeY");reopenSettings=b.getBoolean("reopenSettings");try{selected=LocalDate.parse(b.getString("selectedDay",""));}catch(RuntimeException invalid){}scanK=b.getInt("scanK",-1);photoToken=b.getString("photoToken");}restoreViewportState(b);restorePackState(b);if(b==null){defaultTab();selectLive(getIntent());}getWindow().getDecorView().setSystemUiVisibility(night()?0:View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);getWindow().setStatusBarColor(BG);getWindow().setNavigationBarColor(BG);channel(this);rows(this);migratePrescriptionDocuments();removeDuplicatePrescriptionDrafts();}
+ public void onResume(){super.onResume();releaseForeground=true;sync(this);syncLive(this);CatalogUpdate.schedule(this,false);CabinetAudit.schedule(this);courseJustEnded=endedCourse();draw();resumePackState();if(reopenSettings){reopenSettings=false;openSettings();}showAuditCard();checkAppRelease(false);}
  public void onRequestPermissionsResult(int r,String[] p,int[] g){super.onRequestPermissionsResult(r,p,g);sync(this);syncLive(this);draw();}
  int dp(float x){return (int)(getResources().getDisplayMetrics().density*x+.5f);}
  static final int PANEL_RADIUS=24,ROW_RADIUS=15;
@@ -3187,9 +3241,35 @@ static final String STOCK="local.doseclock.STOCK";
   TextView title=t(value.toString(),21,FG,true);title.setPadding(dp(22),dp(20),dp(22),dp(12));
   if(Build.VERSION.SDK_INT>=28)title.setAccessibilityHeading(true);return title;
  }
- AlertDialog.Builder pillDialog(){return new PillDialogBuilder();}
+ private final Set<AlertDialog> dialogRegistry=Collections.newSetFromMap(new WeakHashMap<AlertDialog,Boolean>());
+ AlertDialog dialogFor(View anchor){
+  if(anchor==null)return null;View root=anchor.getRootView();
+  for(AlertDialog d:dialogRegistry)if(d.getWindow()!=null&&d.getWindow().getDecorView()==root)return d;
+  return null;
+ }
+ void selectInline(View anchor,CharSequence[] choices,int current,java.util.function.IntConsumer chosen){
+  PopupMenu menu=new PopupMenu(this,anchor);
+  for(int n=0;n<choices.length;n++){MenuItem item=menu.getMenu().add(1,n,n,choices[n]);if(current>=0){item.setCheckable(true);item.setChecked(n==current);}}
+  if(current>=0)menu.getMenu().setGroupCheckable(1,true,true);
+  menu.setOnMenuItemClickListener(item->{chosen.accept(item.getItemId());return true;});
+  menu.show();
+ }
+ AlertDialog.Builder pillDialog(){return new PillDialogBuilder(false);}
+ AlertDialog.Builder formDialog(){return new PillDialogBuilder(true);}
+ void showStep(AlertDialog parent,AlertDialog child){showStep(parent,child,()->{});}
+ void showStep(AlertDialog parent,AlertDialog child,Runnable onDismiss){
+  if(parent==null){child.setOnDismissListener(ignored->onDismiss.run());child.show();return;}
+  View decor=parent.getWindow()==null?null:parent.getWindow().getDecorView();
+  parent.hide();
+  child.setOnDismissListener(ignored->{
+   onDismiss.run();
+   if(!isFinishing()&&!isDestroyed()&&decor!=null&&decor.isAttachedToWindow())parent.show();
+  });
+  try{child.show();}catch(RuntimeException failure){if(decor!=null&&decor.isAttachedToWindow())parent.show();throw failure;}
+ }
  final class PillDialogBuilder extends AlertDialog.Builder {
-  PillDialogBuilder(){super(Main.this,R.style.PillDialogTheme);}
+  final boolean form;
+  PillDialogBuilder(boolean full){super(Main.this,R.style.PillDialogTheme);form=full;}
   @Override public AlertDialog.Builder setTitle(CharSequence value){
    return super.setCustomTitle(panelHeading(value));
   }
@@ -3211,10 +3291,11 @@ static final String STOCK="local.doseclock.STOCK";
    };
    return super.setAdapter(adapter,selected);
   }
-  @Override public AlertDialog create(){AlertDialog dlg=super.create();skinDialog(dlg);return dlg;}
+  @Override public AlertDialog create(){AlertDialog dlg=super.create();skinDialog(dlg,form);dialogRegistry.add(dlg);return dlg;}
   @Override public AlertDialog show(){AlertDialog dlg=create();dlg.show();return dlg;}
  }
- void skinDialog(AlertDialog dialog){
+ void skinDialog(AlertDialog dialog){skinDialog(dialog,false);}
+ void skinDialog(AlertDialog dialog,boolean form){
   Window w=dialog.getWindow();if(w==null)return;
   w.setBackgroundDrawable(new InsetDrawable(framed(SUR,EDGE,PANEL_RADIUS),dp(1)));
   w.setDimAmount(.58f);w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
@@ -3225,8 +3306,9 @@ static final String STOCK="local.doseclock.STOCK";
     if(!dialog.isShowing()||decor.getWidth()==0)return true;
     decor.getViewTreeObserver().removeOnPreDrawListener(this);
     int avail=getResources().getDisplayMetrics().widthPixels-dp(36);
-    int width=Math.max(dp(1),Math.min(dp(490),avail));
-    if(w.getAttributes().width!=width){w.setLayout(width,WindowManager.LayoutParams.WRAP_CONTENT);}
+    int width=Math.max(dp(1),Math.min(dp(form?600:490),form?getResources().getDisplayMetrics().widthPixels:avail));
+    int height=form?WindowManager.LayoutParams.MATCH_PARENT:WindowManager.LayoutParams.WRAP_CONTENT;
+    if(w.getAttributes().width!=width||w.getAttributes().height!=height){w.setLayout(width,height);}
     TextView message=dialog.findViewById(android.R.id.message);
     if(message!=null){message.setTextColor(SUB);message.setTextSize(15);message.setLineSpacing(dp(2),1f);}
     ListView list=dialog.getListView();
@@ -3239,7 +3321,9 @@ static final String STOCK="local.doseclock.STOCK";
     for(int key:new int[]{DialogInterface.BUTTON_NEGATIVE,DialogInterface.BUTTON_NEUTRAL,DialogInterface.BUTTON_POSITIVE}){
      Button b=dialog.getButton(key);if(b==null||b.getVisibility()!=View.VISIBLE)continue;
      boolean main=key==DialogInterface.BUTTON_POSITIVE;
-     b.setAllCaps(false);b.setTextSize(14);b.setMinHeight(dp(48));b.setMinWidth(dp(70));b.setPadding(dp(12),0,dp(12),0);
+     b.setAllCaps(false);b.setTextSize(14);b.setMinHeight(dp(48));
+      b.setMinWidth(Math.max(dp(80),(int)Math.ceil(b.getPaint().measureText(b.getText().toString()))+dp(28)));
+      b.setPadding(dp(14),0,dp(14),0);
      b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
      int[][] states={{-android.R.attr.state_enabled},{}};
      b.setTextColor(new ColorStateList(states,new int[]{SUB,main?ONACCENT:FG}));
@@ -3299,6 +3383,15 @@ static final String STOCK="local.doseclock.STOCK";
 
  FrameLayout dayStage;LinearLayout dayPanel, previewPanel;int previewStep, moveToken;boolean sliding;
  final LinkedHashMap<LocalDate,Float> shownProgress=new LinkedHashMap<>();
+ View disclosure(String title,LinearLayout content){
+  LinearLayout line=row();line.setMinimumHeight(dp(48));line.setPaddingRelative(dp(8),dp(2),dp(4),dp(2));line.setFocusable(true);
+  TextView text=t(title,15,FG,true);share(line,text,0);ImageView arrow=pillChevron(content.getVisibility()==View.VISIBLE);
+  line.addView(arrow,new LinearLayout.LayoutParams(dp(28),dp(30)));
+  Runnable update=()->{boolean open=content.getVisibility()==View.VISIBLE;chevronTo(arrow,open,false);line.setContentDescription(title+", "+label(open?R.string.hp_collapse_227:R.string.hp_expand_226));};
+  content.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->update.run());update.run();
+  entryFeedback(line,()->{boolean open=content.getVisibility()!=View.VISIBLE;content.setVisibility(open?View.VISIBLE:View.GONE);update.run();chevronTo(arrow,open,true);});
+  return line;
+ }
  View currentPageView(){return page==null?null:(View)page.getParent();}
  void removePreview(){
   if(dayStage!=null&&previewPanel!=null)dayStage.removeView(previewPanel);
@@ -3576,14 +3669,16 @@ static final String STOCK="local.doseclock.STOCK";
   });
  }
  void openMainTab(int tab,boolean swipe){
-  int from=stockTab?2:all?1:0;View old=currentPageView();
+  int from=stockTab?2:all?1:0;
+  if(tab==from){if(tab==2&&hasNestedScreen())closeStockDetail();return;}
+  View old=currentPageView();
   int direction=Integer.signum(tab-from)*(old!=null&&old.getLayoutDirection()==View.LAYOUT_DIRECTION_RTL?-1:1);
   if(dayPanel!=null){dayPanel.setTranslationX(0);dayPanel.setAlpha(1);removePreview();}
-  stockTab=tab==2;all=tab==1;recapOpen=false;
-  if(stockTab)detailStock=-1;
+  stockTab=tab==2;all=tab==1;
   draw();animatePageChange(old,direction,swipe);
  }
  void draw(){
+  saveViewport();displayedKey=where();
   if(revealedDraft!=null){revealedDraft.front.animate().cancel();revealedDraft=null;}swipeDraftRows.clear();
   if(tabSlide!=null){android.animation.ValueAnimator previous=tabSlide;tabSlide=null;previous.cancel();}
   syncSystemBack();
@@ -3605,7 +3700,7 @@ static final String STOCK="local.doseclock.STOCK";
   mast.addView(eye,new LinearLayout.LayoutParams(dp(48),dp(48)));
   LinearLayout.LayoutParams settingsParams=new LinearLayout.LayoutParams(dp(48),dp(48));settingsParams.setMarginStart(dp(6));
   mast.addView(settingsIcon(),settingsParams);add(header,mast,10);
-  FrameLayout content=new FrameLayout(this);content.setClipChildren(true);content.setClipToPadding(true);
+  FrameLayout content=new FrameLayout(this);releaseHost=content;content.setClipChildren(true);content.setClipToPadding(true);
   shell.addView(content,new LinearLayout.LayoutParams(-1,0,1));
   DayScroll s=new DayScroll();s.setBackgroundColor(BG);s.setFillViewport(true);
   content.addView(s,new FrameLayout.LayoutParams(-1,-1));
@@ -3616,7 +3711,7 @@ static final String STOCK="local.doseclock.STOCK";
   share(nav,navItem(1,label(R.string.hp_all_entries_195),all&&!stockTab),4);
   share(nav,navItem(2,label(R.string.hp_cabinet_196),stockTab),4);
   add(shell,nav,0);setContentView(shell);
-  shell.requestApplyInsets();renderReleaseBanner(false);
+  shell.requestApplyInsets();renderReleaseBanner(false);restoreScroll(viewportPositions.getOrDefault(displayedKey,0));
   if(!notifyAllowed(this)||!allowed(this)){LinearLayout p=col();p.setPadding(dp(14),dp(14),dp(14),dp(14));p.setBackground(box(SUR,20));add(p,t(label(R.string.hp_reminders_aren_t_ready_197),17,WARN,true),4);add(p,t(label(R.string.hp_allow_notifications_and_exact_alarms_to_receive_on_198),14,SUB,false),8);
    if(!notifyAllowed(this))add(p,btn(label(R.string.hp_allow_notifications_199),true,()->{if(Build.VERSION.SDK_INT>=33&&!prefs(this).getBoolean("asked",false)){prefs(this).edit().putBoolean("asked",true).apply();requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},7);}else startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName()));}),8);
    if(!allowed(this))add(p,btn(label(R.string.hp_allow_exact_alarms_200),true,()->startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,Uri.parse("package:"+getPackageName())))),0);add(page,p,16);}
@@ -3662,7 +3757,7 @@ static final String STOCK="local.doseclock.STOCK";
    if(lastPeriod!=section){group=entrySection(label(PERIOD_LABELS[section]),periodFills[section]);lastPeriod=section;lastTime=null;}
    if(lastTime!=null)entryRule(group);
    if(!time.equals(lastTime)){
-    TextView stamp=t(time,13,MINT,true);stamp.setPadding(dp(9),dp(5),dp(9),0);if(Build.VERSION.SDK_INT>=28)stamp.setAccessibilityHeading(true);
+    TextView stamp=t(time,13,SUB,true);stamp.setPadding(dp(9),dp(5),dp(9),0);if(Build.VERSION.SDK_INT>=28)stamp.setAccessibilityHeading(true);
     add(group,stamp,0);lastTime=time;
    }
    entryItem(group,item);
@@ -3685,15 +3780,6 @@ static final String STOCK="local.doseclock.STOCK";
   if(scheduled.isEmpty()&&drafts.isEmpty()){
    LinearLayout empty=cabinetCard();add(empty,t(label(R.string.entries_empty),16,FG,true),0);add(page,empty,14);
   }
-  LinearLayout reminders=entrySection(label(R.string.entries_reminders),SUR);
-  deliveryControls(reminders);liveControls(reminders);entryRule(reminders);
-  add(reminders,entryAction(label(R.string.hp_test_notification_210),15,this::testEntryNotification),0);
-  LinearLayout backups=entrySection(label(R.string.entries_backups),SUR);
-  add(backups,entryAction(label(R.string.hp_save_a_backup_15),15,()->backupPicker(true)),0);
-  entryRule(backups);add(backups,entryAction(label(R.string.hp_open_a_backup_16),15,()->backupPicker(false)),0);
-  add(page,entryAction(label(R.string.hp_happy_pills_on_github_208),14,()->{try{
-   startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/sirdimitry/happy-pills")));
-  }catch(ActivityNotFoundException e){Toast.makeText(this,label(R.string.hp_no_browser_available_209),Toast.LENGTH_SHORT).show();}}),8);
   add(page,t(label(R.string.hp_illustrations_are_for_reference_only_check_the_medi_214),13,SUB,false),0);
  }
 
@@ -3832,7 +3918,7 @@ static final String STOCK="local.doseclock.STOCK";
  void pickClockField(EditText time){
   LocalTime current=LocalTime.now();try{current=LocalTime.parse(time.getText().toString().trim());}catch(RuntimeException ignored){}
   TimePickerDialog picker=new TimePickerDialog(this,(view,h,m)->time.setText(String.format(Locale.ROOT,"%02d:%02d",h,m)),current.getHour(),current.getMinute(),true);
-  skinDialog(picker);picker.show();
+  skinDialog(picker);showStep(dialogFor(time),picker);
  }
  void suggestMorningEvening(String source,ArrayList<EditText> timeFields){
   if(timeFields.size()!=2)return;
@@ -3848,7 +3934,7 @@ static final String STOCK="local.doseclock.STOCK";
   String dinner=before?prefs(this).getString("meal_dinner_start","20:00"):after?prefs(this).getString("meal_dinner_end",""):relation.isEmpty()?"20:00":"";
   EditText first=timeField(fields,label(morningLabel),breakfast);add(fields,btn(label(R.string.plan_pick_time),false,()->pickClockField(first)),6);
   EditText second=timeField(fields,label(eveningLabel),dinner);add(fields,btn(label(R.string.plan_pick_time),false,()->pickClockField(second)),6);
-  AlertDialog d=pillDialog().setTitle(label(R.string.plan_morning_evening)).setView(fields).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(label(R.string.plan_use_times),null).create();d.show();
+  AlertDialog d=pillDialog().setTitle(label(R.string.plan_morning_evening)).setView(fields).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(label(R.string.plan_use_times),null).create();showStep(dialogFor(timeFields.get(0)),d);
   d.getButton(-1).setOnClickListener(v->{
    String a=first.getText().toString().trim(),b=second.getText().toString().trim();
    String x=PrescriptionFields.applyMealOffset(a,offset),y=PrescriptionFields.applyMealOffset(b,offset);
@@ -3902,7 +3988,7 @@ static final String STOCK="local.doseclock.STOCK";
   String raw=first.optString("note").replaceAll("(?im)^\\s*(?:При[её]м|Intake)\\s+\\d+\\s+(?:из|of)\\s+\\d+\\s*$","").trim();add(outer,t(raw,13,SUB,false),10);
   Switch on=new Switch(this);on.setText(label(R.string.hp_enable_confirmed_reminder_261));on.setChecked(false);add(outer,on,8);
   final String snapshot=rows(this).toString();
-  AlertDialog d=pillDialog().setTitle(PrescriptionFields.displayName(first.optString("name"))).setView(scroll).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(label(R.string.hp_save_264),null)
+  AlertDialog d=formDialog().setTitle(PrescriptionFields.displayName(first.optString("name"))).setView(scroll).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(label(R.string.hp_save_264),null)
    .setNeutralButton(label(R.string.plan_group_individual),(dlg,i)->chooseIndividualPrescriptionIntake(entries)).create();d.show();
   d.getButton(-1).setOnClickListener(v->{
    String n=name.getText().toString().trim(),amount=dose.getText().toString().trim(),st=start.getText().toString().trim(),en=end.getText().toString().trim();
@@ -4020,7 +4106,11 @@ static final String STOCK="local.doseclock.STOCK";
   };
   icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
   chip.addView(icon,new LinearLayout.LayoutParams(dp(28),dp(28)));
-  TextView caption=t(title,13,selected?MINT:SUB,selected);caption.setGravity(Gravity.CENTER);caption.setMinLines(getResources().getConfiguration().fontScale>=1.25f?2:1);caption.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);caption.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+  TextView caption=t(title,13,selected?MINT:SUB,selected);caption.setGravity(Gravity.CENTER);
+  float usable=dp((getResources().getConfiguration().screenWidthDp-32)/3f-8);
+  if(kind==0&&caption.getPaint().measureText(title)>usable)caption.setText(label(R.string.redesign_schedule_short));
+  if(kind==1&&caption.getPaint().measureText(title)>usable)caption.setText(label(R.string.redesign_entries_short));
+  caption.setMinLines(getResources().getConfiguration().fontScale>=1.25f?2:1);caption.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);caption.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
   add(chip,caption,0);
   chip.setOnClickListener(v->{MotionFeedback.tick(v);openMainTab(kind,false);});MotionFeedback.bind(chip,MotionFeedback.NAV);
   return chip;
@@ -4079,7 +4169,6 @@ static final String STOCK="local.doseclock.STOCK";
    add(next,reminder,4);
    LinearLayout namesRow=row();share(namesRow,privateText(android.text.TextUtils.join(" + ",names),15,FG,false),0);
    ImageView nextChevron=pillChevron(false);namesRow.addView(nextChevron,new LinearLayout.LayoutParams(dp(26),dp(28)));add(next,namesRow,1);
-   add(next,t(label(R.string.redesign_next_open),13,MINT,true),0);
    next.setContentDescription(label(R.string.hp_next_dose_222)+upcoming+label(R.string.hp_go_to_medications_223));
    next.setFocusable(true);next.setOnClickListener(v->{if(nextLabel[0]!=null){MotionFeedback.tap(v);Rect r=new Rect();nextLabel[0].getDrawingRect(r);page.offsetDescendantRectToMyCoords(nextLabel[0],r);if(motion()){sc.smoothScrollTo(0,r.top-dp(10));nextLabel[0].postDelayed(()->{if(nextLabel[0].isShown())MotionFeedback.pulse(nextLabel[0]);},260);}else sc.scrollTo(0,r.top-dp(10));}});rowMotion(next);add(host,next,15);
   }
@@ -4097,7 +4186,7 @@ static final String STOCK="local.doseclock.STOCK";
    if(hasCard){View rule=new View(this);rule.setBackgroundColor(EDGE);LinearLayout.LayoutParams line=new LinearLayout.LayoutParams(-1,dp(1));line.setMargins(dp(5),dp(2),dp(5),dp(2));group.addView(rule,line);}
    if(!when.equals(clock)){
     clock=when;boolean isNext=when.equals(upcoming);
-    TextView label=t(isNext?when+label(R.string.hp_next_224):when,13,isNext?MINT:SUB,true);label.setPadding(dp(5),dp(3),0,dp(1));if(Build.VERSION.SDK_INT>=28)label.setAccessibilityHeading(true);
+    TextView label=t(when,13,isNext?MINT:SUB,true);label.setPadding(dp(5),dp(3),0,dp(1));if(Build.VERSION.SDK_INT>=28)label.setAccessibilityHeading(true);
     add(group,label,2);if(isNext)nextLabel[0]=label;
     if(when.equals(focus)){sc.post(()->{if(!label.isAttachedToWindow())return;Rect r=new Rect();label.getDrawingRect(r);sc.offsetDescendantRectToMyCoords(label,r);sc.scrollTo(0,r.top-dp(10));focusLiveTime="";});}
    }
@@ -4167,7 +4256,11 @@ static final String STOCK="local.doseclock.STOCK";
   if(!grouped||done||!active)add(copy,t(active?(grouped?(quickIntake(o)?o.optString("time")+" · ":"")+label(R.string.hp_taken_228):o.optString("time")+(done?label(R.string.hp_taken_229):"")):label(R.string.hp_draft_no_reminders_230),12,active?MINT:WARN,true),3);
   add(copy,privateText(o.optBoolean("prescription_import")?PrescriptionFields.displayName(o.optString("name")):o.optString("name"),19,FG,true),3);
   if(!o.optString("dose").isEmpty())add(copy,t(o.optString("dose"),14,SUB,false),0);
-  add(card,r,grouped?4:8);
+  if(!historical){
+    r.setMinimumHeight(dp(48));r.setFocusable(true);r.setContentDescription((hideNames()?label(R.string.hp_hidden_188):o.optString("name"))+(o.optString("dose").isEmpty()?"":", "+o.optString("dose"))+", "+label(R.string.hp_edit_67));
+    entryFeedback(r,()->edit(o));
+   }
+   add(card,r,grouped?4:8);
   String note=o.optString("note");if(o.optBoolean("prescription_import")){String hint=PrescriptionFields.mealHint(note);if(!hint.isEmpty())add(card,privateText(hint,13,SUB,false),grouped?5:10);}else if(!grouped||!note.isEmpty())add(card,t(note,14,SUB,false),grouped?5:10);
   if(historical){
    if(quickIntake(o)&&done)add(card,entryAction(label(R.string.hp_undo_231),14,()->undoQuickIntake(id,date,()->{syncStock(this);draw();})),0);
@@ -4487,7 +4580,7 @@ static final String STOCK="local.doseclock.STOCK";
  void pickReviewDate(EditText target,java.util.function.Consumer<LocalDate> result){
   LocalDate date=LocalDate.now();try{date=DateTimeEntry.parseDate(target.getText().toString().trim(),russianDates());}catch(RuntimeException ignored){}
   DatePickerDialog picker=new DatePickerDialog(this,R.style.PillDialogTheme,(view,y,m,d)->result.accept(LocalDate.of(y,m+1,d)),date.getYear(),date.getMonthValue()-1,date.getDayOfMonth());
-  skinDialog(picker);picker.show();
+  skinDialog(picker);showStep(dialogFor(target),picker);
  }
  void lockLinkedMedicineName(LinearLayout outer,EditText field,String name){
   if(cabinetIndex(stocks(this),name)<0)return;
@@ -4506,7 +4599,7 @@ static final String STOCK="local.doseclock.STOCK";
    TextView pickTime=btn(label(R.string.plan_pick_time),false,()->{
     LocalTime current=LocalTime.now();try{current=LocalTime.parse(time.getText().toString().trim());}catch(RuntimeException ignored){}
     TimePickerDialog picker=new TimePickerDialog(this,(view,h,m)->time.setText(String.format(Locale.ROOT,"%02d:%02d",h,m)),current.getHour(),current.getMinute(),true);
-    skinDialog(picker);picker.show();
+    skinDialog(picker);showStep(dialogFor(time),picker);
    });outer.addView(pickTime,outer.indexOfChild(time)+1,new LinearLayout.LayoutParams(-1,-2));
    int duration=PrescriptionFields.durationDays(o.optString("note"));
    TextView pickStart=btn(label(R.string.plan_pick_start),false,()->pickReviewDate(start,date->start.setText(date.toString())));outer.addView(pickStart,outer.indexOfChild(start)+1,new LinearLayout.LayoutParams(-1,-2));
@@ -4522,7 +4615,7 @@ static final String STOCK="local.doseclock.STOCK";
   if(imported&&!o.optBoolean("on"))watchCourseDates(start,end,noEnd,PrescriptionFields.durationDays(o.optString("note")));
   final int[] shape={rowDisplayShape(this,o)};
   Switch on=new Switch(this);on.setText(label(R.string.hp_enable_confirmed_reminder_261));on.setChecked(o.optBoolean("on"));add(outer,on,8);
-  AlertDialog.Builder editor=pillDialog().setTitle(prev==null?label(R.string.hp_new_dose_262):label(R.string.hp_edit_dose_263)).setView(sc).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(label(R.string.hp_save_264),null);
+  AlertDialog.Builder editor=formDialog().setTitle(prev==null?label(R.string.hp_new_dose_262):label(R.string.hp_edit_dose_263)).setView(sc).setNegativeButton(label(R.string.hp_cancel_13),null).setPositiveButton(label(R.string.hp_save_264),null);
   if(prev!=null&&!protectedAnyDraft(o,prefs(this).getAll()))editor.setNeutralButton(label(R.string.plan_delete_draft),(dialog,i)->deletePrescriptionDraft(o.optInt("id")));
   AlertDialog d=editor.create();d.show();
   d.getButton(-1).setOnClickListener(v->{String n=name.getText().toString().trim(), amt=dose.getText().toString().trim(),ti=time.getText().toString().trim(),st=start.getText().toString().trim(),en=end.getText().toString().trim();

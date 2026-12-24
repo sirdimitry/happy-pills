@@ -190,12 +190,10 @@ public final class MedicineAppearance {
             v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
             CharSequence[] labels=new CharSequence[ids.length];
             for(int i=0;i<ids.length;i++)labels[i]=host.label(ids[i]);
-            host.pillDialog().setTitle(host.label(title))
-                .setSingleChoiceItems(labels,index(group?state.category:state.form,codes),(dialog,which)->{
-                    if(group){state.category=codes[which];state.categoryManual=true;state.categorySuggested=false;}else{state.form=codes[which];if(state.onFormChange!=null)state.onFormChange.run();}
-                    refresh.run();dialog.dismiss();
-                    line.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_SELECTED);
-                }).setNegativeButton(host.label(R.string.hp_cancel_13),null).show();
+            host.selectInline(line,labels,index(group?state.category:state.form,codes),which->{
+                if(group){state.category=codes[which];state.categoryManual=true;state.categorySuggested=false;}else{state.form=codes[which];if(state.onFormChange!=null)state.onFormChange.run();}
+                refresh.run();line.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_SELECTED);
+            });
         });
         host.rowMotion(line);return line;
     }
